@@ -44,7 +44,7 @@ Tailwind está configurado en `tailwind.config.cjs`. Los colores `nequi.purple`,
 
 Cada cuenta pertenece a un usuario mediante `userId`. Los movimientos se consultan por `accountId`; para el historial de un usuario se obtienen sus cuentas y luego los movimientos de esas cuentas. `js/api.js` centraliza las funciones de lectura y escritura para que las vistas no usen `fetch` directamente.
 
-Demo de ingreso: `laura@demo.com` / `Demo1234*`. Para validar el bloqueo de cuenta se puede usar `mateo@demo.com` / `Demo1234*` (tiene una cuenta bloqueada). El registro menor corresponde a `menor@demo.com`.
+Demo de ingreso: `laura@demo.com` / `Demo1234*`. El historial de la cuenta de ahorros de Laura tiene más de 10 movimientos ficticios para poder recorrer y revisar la paginación. Para validar el bloqueo de cuenta se puede usar `mateo@demo.com` / `Demo1234*` (tiene una cuenta bloqueada). El registro menor corresponde a `menor@demo.com`.
 
 ## Convenciones de integración
 
