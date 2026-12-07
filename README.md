@@ -17,10 +17,25 @@ Prototipo académico de banca digital con una experiencia web inspirada en la or
 - Terminal 1, en la raíz del repositorio: `npm install`.
 - Terminal 2, en la raíz del repositorio: `npm --prefix api install`.
 - Generar el CSS de utilidades: `npm run build:css`.
-- Levantar la web y JSON Server: `npm run dev`.
+- Levantar la web y la API simulada local: `npm run dev`.
 - Abrir `http://localhost:8080`.
 
 La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server usa la versión fija `0.17.4` en `api/package.json`, porque la guía requiere mantener estable el comportamiento de sus filtros.
+
+## Publicar la API en Railway
+
+GitHub Pages solo sirve el frontend estático; necesita una API pública para leer y guardar datos. Railway aloja esa API para que las personas que visitan GitHub Pages no tengan que iniciar el servidor en sus equipos. El backend continúa usando JSON Server, acorde con el alcance académico.
+
+1. En Railway, conecta el repositorio y selecciona la rama integrada que quieras desplegar (recomendado: `main`).
+2. En el servicio, abre **Settings → Build → Root Directory** y establece `/api`.
+3. Deja que Railway detecte la instalación de dependencias. Usa `npm start` como Start Command.
+4. En **Settings → Networking → Public Networking**, genera un dominio público. El dominio configurado para este proyecto es `https://bancaweb-production.up.railway.app`.
+5. `js/config.js` selecciona `http://localhost:3000` en desarrollo local y `https://bancaweb-production.up.railway.app` en el frontend desplegado.
+6. Confirma y publica los cambios del frontend. GitHub Pages servirá las páginas estáticas y estas consultarán la API alojada en Railway.
+
+Railway asigna el puerto mediante `PORT`; `api/server.js` lo lee y escucha en `0.0.0.0`. Si necesitas que los cambios al JSON sobrevivan a redeploys, adjunta un Volume al servicio con un punto de montaje. El servidor usa `RAILWAY_VOLUME_MOUNT_PATH` cuando existe y copia allí la semilla la primera vez. Sin Volume, el almacenamiento del contenedor puede reiniciarse al desplegar de nuevo.
+
+La API demo no tiene autenticación de servidor y JSON Server permite operaciones de escritura; solo se debe exponer información ficticia. No usar datos personales ni bancarios reales.
 
 ## Estructura compartida
 
