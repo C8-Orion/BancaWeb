@@ -1,0 +1,91 @@
+/* COPIA RECORTADA de tu styles.css, solo para probar estas dos pantallas.
+   En tu repo ya existe el styles.css completo: NO subas este. */
+:root {
+  color-scheme: light;
+  --brand-purple: #200043;
+  --brand-pink: #da0081;
+  --brand-lilac: #f3eafa;
+  --brand-coral: #ff5277;
+  --ink: #241b2e;
+  --muted: #766d7e;
+  --surface: #fff;
+  --page: #f7f4f8;
+  --border: #e9e3ec;
+  --success: #16865b;
+  --danger: #c23b52;
+  --radius-card: 22px;
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: var(--page); color: var(--ink); }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--brand-purple); font-size: 20px; font-weight: 800; letter-spacing: -.7px; }
+.brand-light { font-weight: 500; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px 12px 12px 4px; background: var(--brand-pink); color: white; font-size: 23px; font-weight: 800; }
+h1 { margin: 20px 0 16px; color: var(--brand-purple); font-size: clamp(38px, 5vw, 58px); line-height: 1.08; letter-spacing: -2px; }
+.button { min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; border: 0; border-radius: 14px; text-decoration: none; font-weight: 700; cursor: pointer; }
+.button-primary { background: var(--brand-pink); color: #fff; box-shadow: 0 7px 18px #da008128; }
+.button-primary:hover { background: #bd006f; }
+.button-small { min-height: 40px; padding: 0 17px; border-radius: 12px; font-size: 14px; }
+.text-link { color: var(--brand-purple); font-size: 14px; font-weight: 700; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 250px 1fr; }
+.side-nav { padding: 26px 18px; background: var(--brand-purple); color: #fff; }
+.side-nav .brand { color: #fff; }
+.side-nav nav { display: grid; gap: 7px; margin-top: 38px; }
+.side-nav nav a { padding: 12px 14px; border-radius: 12px; color: #eee3f4; text-decoration: none; font-size: 14px; }
+.side-nav nav a[aria-current="page"], .side-nav nav a:hover { background: #ffffff20; color: #fff; }
+.app-main { min-width: 0; padding: 32px clamp(20px, 4vw, 54px); }
+.page-heading { margin: 0 0 22px; color: var(--brand-purple); font-size: clamp(24px, 3vw, 34px); }
+.panel { padding: 22px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); box-shadow: 0 8px 25px #32134308; }
+.muted { color: var(--muted); }
+.amount-in { color: var(--success); }
+.amount-out { color: var(--danger); }
+.history-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.history-eyebrow { margin: 0 0 7px; color: var(--brand-pink); font-size: 11px; font-weight: 800; letter-spacing: 1.4px; }
+.history-heading .page-heading { margin: 0; }
+.history-intro { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.history-action { flex: 0 0 auto; }
+.history-panel { margin-bottom: 20px; }
+.history-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.history-panel-heading h2 { margin: 0; color: var(--brand-purple); font-size: 17px; }
+.history-panel-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.table-scroll { width: 100%; overflow-x: auto; }
+.history-table { width: 100%; border-collapse: collapse; text-align: left; }
+.history-table th { padding: 12px 10px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .35px; text-transform: uppercase; white-space: nowrap; }
+.history-table td { padding: 14px 10px; border-bottom: 1px solid #f0edf2; color: var(--ink); font-size: 12px; vertical-align: middle; }
+.history-table tbody tr:last-child td { border-bottom: 0; }
+.history-table .movement-cell { min-width: 190px; }
+.movement-title { display: block; font-weight: 700; }
+.movement-description { display: block; max-width: 280px; margin-top: 4px; overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.account-number { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.type-chip { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; background: #f4eff7; color: var(--brand-purple); font-size: 10px; white-space: nowrap; }
+.type-chip.income { background: #e9f6ef; color: #16744e; }
+.type-chip.expense { background: #fff0f2; color: #b4354e; }
+.amount-column { text-align: right !important; }
+.history-table td.amount-column { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.history-feedback { padding: 22px 15px; border-radius: 14px; background: #faf7fb; color: var(--muted); font-size: 13px; text-align: center; }
+.history-feedback.error { background: #fff0f2; color: #a72d45; }
+.history-feedback[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .app-shell { display: block; padding-bottom: 68px; }
+  .side-nav { position: fixed; z-index: 5; inset: auto 0 0; padding: 8px 10px; }
+  .side-nav > .brand { display: none; }
+  .side-nav nav { display: flex; justify-content: space-around; gap: 2px; margin: 0; }
+  .side-nav nav a { padding: 10px 7px; font-size: 11px; text-align: center; }
+  .side-nav nav a span { display: block; margin-bottom: 2px; font-size: 17px; }
+  .app-main { padding: 23px 16px; }
+  .history-heading { align-items: flex-start; }
+  .history-action { min-height: 40px; padding: 0 12px; font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .panel { padding: 17px; }
+  .history-heading { flex-direction: column; gap: 15px; }
+  .history-action { width: auto; }
+}
