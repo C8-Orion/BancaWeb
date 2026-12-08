@@ -1,0 +1,236 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Laura Gómez",
+      "document": "1000000001",
+      "birthDate": "1998-05-14",
+      "email": "laura@correo.com",
+      "phone": "3000000001",
+      "password": "Demo1234*",
+      "role": "client",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Mateo Ruiz",
+      "document": "1000000002",
+      "birthDate": "1995-02-20",
+      "email": "mateo@correo.com",
+      "phone": "3000000002",
+      "password": "Demo1234*",
+      "role": "client",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Sara Pérez",
+      "document": "1000000003",
+      "birthDate": "2000-09-03",
+      "email": "sara@correo.com",
+      "phone": "3000000003",
+      "password": "Demo1234*",
+      "role": "client",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "accounts": [
+    {
+      "id": 1,
+      "userId": 1,
+      "number": "4001234567",
+      "type": "savings",
+      "balance": 1850000,
+      "status": "active",
+      "createdAt": "2026-01-10T10:05:00Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "number": "4001234568",
+      "type": "checking",
+      "balance": 420000,
+      "status": "active",
+      "createdAt": "2026-01-10T10:05:00Z"
+    },
+    {
+      "id": 3,
+      "userId": 2,
+      "number": "4007654321",
+      "type": "savings",
+      "balance": 950000,
+      "status": "active",
+      "createdAt": "2026-01-10T10:05:00Z"
+    },
+    {
+      "id": 4,
+      "userId": 2,
+      "number": "4007654322",
+      "type": "checking",
+      "balance": 300000,
+      "status": "active",
+      "createdAt": "2026-01-10T10:05:00Z"
+    },
+    {
+      "id": 5,
+      "userId": 3,
+      "number": "4005550001",
+      "type": "savings",
+      "balance": 700000,
+      "status": "blocked",
+      "createdAt": "2026-01-10T10:05:00Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1,
+      "accountId": 1,
+      "type": "deposit",
+      "amount": 2000000,
+      "description": "Abono inicial",
+      "targetAccount": null,
+      "balanceAfter": 2000000,
+      "date": "2026-11-20T10:10:00Z"
+    },
+    {
+      "id": 2,
+      "accountId": 1,
+      "type": "withdrawal",
+      "amount": 150000,
+      "description": "Compra de mercado",
+      "targetAccount": null,
+      "balanceAfter": 1850000,
+      "date": "2026-11-21T13:20:00Z"
+    },
+    {
+      "id": 3,
+      "accountId": 2,
+      "type": "transfer_in",
+      "amount": 500000,
+      "description": "Transferencia recibida",
+      "targetAccount": null,
+      "balanceAfter": 500000,
+      "date": "2026-11-22T08:15:00Z"
+    },
+    {
+      "id": 4,
+      "accountId": 2,
+      "type": "withdrawal",
+      "amount": 180000,
+      "description": "Pago de servicios",
+      "targetAccount": null,
+      "balanceAfter": 320000,
+      "date": "2026-11-23T09:30:00Z"
+    },
+    {
+      "id": 5,
+      "accountId": 1,
+      "type": "transfer_in",
+      "amount": 250000,
+      "description": "Transferencia recibida",
+      "targetAccount": null,
+      "balanceAfter": 2100000,
+      "date": "2026-11-24T11:00:00Z"
+    },
+    {
+      "id": 6,
+      "accountId": 1,
+      "type": "transfer_out",
+      "amount": 250000,
+      "description": "Transferencia a Mateo Ruiz",
+      "targetAccount": "4007654321",
+      "balanceAfter": 1850000,
+      "date": "2026-11-24T11:05:00Z"
+    },
+    {
+      "id": 7,
+      "accountId": 2,
+      "type": "deposit",
+      "amount": 100000,
+      "description": "Abono",
+      "targetAccount": null,
+      "balanceAfter": 420000,
+      "date": "2026-11-27T09:45:00Z"
+    },
+    {
+      "id": 8,
+      "accountId": 3,
+      "type": "deposit",
+      "amount": 700000,
+      "description": "Abono inicial",
+      "targetAccount": null,
+      "balanceAfter": 700000,
+      "date": "2026-11-18T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "accountId": 3,
+      "type": "transfer_in",
+      "amount": 250000,
+      "description": "Transferencia de Laura Gómez",
+      "targetAccount": "4001234567",
+      "balanceAfter": 950000,
+      "date": "2026-11-24T11:05:00Z"
+    },
+    {
+      "id": 10,
+      "accountId": 4,
+      "type": "deposit",
+      "amount": 500000,
+      "description": "Abono inicial",
+      "targetAccount": null,
+      "balanceAfter": 500000,
+      "date": "2026-11-18T10:30:00Z"
+    },
+    {
+      "id": 11,
+      "accountId": 4,
+      "type": "withdrawal",
+      "amount": 200000,
+      "description": "Retiro en cajero",
+      "targetAccount": null,
+      "balanceAfter": 300000,
+      "date": "2026-11-19T12:00:00Z"
+    },
+    {
+      "id": 12,
+      "accountId": 5,
+      "type": "deposit",
+      "amount": 900000,
+      "description": "Abono inicial",
+      "targetAccount": null,
+      "balanceAfter": 900000,
+      "date": "2026-11-15T10:00:00Z"
+    },
+    {
+      "id": 13,
+      "accountId": 5,
+      "type": "withdrawal",
+      "amount": 100000,
+      "description": "Retiro",
+      "targetAccount": null,
+      "balanceAfter": 800000,
+      "date": "2026-11-16T10:00:00Z"
+    },
+    {
+      "id": 14,
+      "accountId": 5,
+      "type": "withdrawal",
+      "amount": 150000,
+      "description": "Pago de arriendo",
+      "targetAccount": null,
+      "balanceAfter": 650000,
+      "date": "2026-11-17T10:00:00Z"
+    },
+    {
+      "id": 15,
+      "accountId": 5,
+      "type": "deposit",
+      "amount": 50000,
+      "description": "Abono",
+      "targetAccount": null,
+      "balanceAfter": 700000,
+      "date": "2026-11-18T15:00:00Z"
+    }
+  ]
+}

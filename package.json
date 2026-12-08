@@ -1,0 +1,17 @@
+{
+  "name": "bancaweb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototipo académico de banca web de Somos Orion",
+  "scripts": {
+    "dev": "concurrently -k \"npm:serve:web\" \"npm:serve:api\"",
+    "serve:web": "http-server . -p 8080 -c-1",
+    "serve:api": "npm --prefix api run dev",
+    "build:css": "tailwindcss -i ./css/tailwind.css -o ./css/tailwind-built.css"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.2",
+    "http-server": "14.1.1",
+    "tailwindcss": "3.4.17"
+  }
+}
