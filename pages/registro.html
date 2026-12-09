@@ -10,9 +10,79 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script type="module" src="../js/auth.js"></script>
 </head>
-<body>
-  <main class="app-main">
-    <h1 class="page-heading">Crear cuenta</h1>
+<!-- Fondo morado de marca; la tarjeta blanca queda centrada en pantalla -->
+<body class="min-h-screen bg-nequi-purple">
+  <main class="mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-4 py-8">
+
+    <section class="rounded-card bg-white p-6 shadow-2xl sm:p-10" aria-labelledby="register-title">
+
+      <!-- Logo: reutiliza las clases .brand y .brand-mark de styles.css -->
+      <a class="brand" href="../index.html" aria-label="BancaWeb, inicio">
+        <span class="brand-mark">b</span><span>Banca<span class="brand-light">Web</span></span>
+      </a>
+
+      <!-- Las clases de Tailwind pisan los estilos globales de h1 definidos en styles.css -->
+      <h1 id="register-title" class="m-0 mt-6 text-3xl font-extrabold leading-tight tracking-normal text-nequi-purple">
+        Crea tu cuenta
+      </h1>
+      <p class="mt-2 text-sm text-[color:var(--muted)]">
+        Completa tus datos para empezar a usar BancaWeb.
+      </p>
+
+      <!-- novalidate: las validaciones las hace auth.js con mensajes propios.
+           2 columnas desde 640px; en móvil, una sola columna. -->
+      <form id="register-form" novalidate class="mt-8 grid gap-x-5 sm:grid-cols-2">
+
+        <!-- .form-field (styles.css) ya da estilo a label, input y foco.
+             Cada <p data-error-for="..."> muestra el error de su campo desde JS. -->
+        <div class="form-field sm:col-span-2">
+          <label for="name">Nombre completo</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Laura Gómez" required>
+          <p data-error-for="name" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="document">Número de documento</label>
+          <input id="document" name="document" type="text" inputmode="numeric" autocomplete="off" placeholder="1000000001" required>
+          <p data-error-for="document" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="birthDate">Fecha de nacimiento</label>
+          <input id="birthDate" name="birthDate" type="date" autocomplete="bday" required>
+          <p data-error-for="birthDate" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="correo@ejemplo.com" required>
+          <p data-error-for="email" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="phone">Teléfono</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="3000000000" required>
+          <p data-error-for="phone" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+        </div>
+
+        <div class="form-field sm:col-span-2">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required>
+          <!-- Pista fija: la regla de contraseña se implementa en el commit 2 -->
+          <p class="text-xs text-[color:var(--muted)]">Mínimo 8 caracteres, con mayúscula, minúscula y número.</p>
+          <p data-error-for="password" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+        </div>
+
+        <!-- .button .button-primary vienen de styles.css (fucsia de marca) -->
+        <button type="submit" class="button button-primary mt-2 w-full sm:col-span-2">Crear cuenta</button>
+      </form>
+
+      <p class="mt-6 text-center text-sm text-[color:var(--muted)]">
+        ¿Ya tienes cuenta?
+        <a class="text-link" href="./login.html">Inicia sesión</a>
+      </p>
+      <p class="mt-4 text-center text-xs text-[color:var(--muted)]">Prototipo académico. Todos los datos son ficticios.</p>
+    </section>
   </main>
 </body>
 </html>
