@@ -1,4 +1,4 @@
-import { getUsers } from "./api.js"; // todas las peticiones HTTP pasan por api.js
+import { getUsers, createUser } from "./api.js"; // todas las peticiones HTTP pasan por api.js
 
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
@@ -93,6 +93,21 @@ const DUPLICATE_MESSAGES = {
   document: "Este documento ya está registrado."
 };
 
+// Arma el objeto que se guarda, siguiendo el contrato de la colección users (README).
+// No se envía "id": JSON Server asigna el siguiente id numérico automáticamente.
+function buildNewUser(form) {
+  return {
+    name: form.elements.name.value.trim().replace(/\s+/g, " "), // quita espacios repetidos
+    document: form.elements.document.value.trim(),
+    birthDate: form.elements.birthDate.value,                   // formato YYYY-MM-DD
+    email: normalizeEmail(form.elements.email.value),           // siempre en minúsculas
+    phone: form.elements.phone.value.trim(),
+    password: form.elements.password.value,                     // prototipo académico: texto plano
+    role: "client",                                             // todo registro público es cliente
+    createdAt: new Date().toISOString()
+  };
+}
+
 /* ------------------------------------------------------------------
    2. UTILIDADES DE INTERFAZ
 ------------------------------------------------------------------ */
@@ -140,13 +155,13 @@ function initRegisterForm(form) {
     });
   });
 
-    // async: ahora el envío espera la respuesta del servidor
-  form.addEventListener("submit", async (event) => {
+   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!validateRegisterForm(form)) return;
 
     const submitButton = form.querySelector('button[type="submit"]');
-    submitButton.disabled = true; // evita doble clic mientras se consulta
+    submitButton.disabled = true; // evita doble clic mientras se consulta y se guarda
+    let registered = false;       // si se registró, el botón queda bloqueado hasta redirigir
 
     try {
       const duplicates = await findDuplicates({
@@ -156,25 +171,35 @@ function initRegisterForm(form) {
       const duplicatedFields = Object.keys(duplicates).filter((field) => duplicates[field]);
 
       if (duplicatedFields.length > 0) {
-        // Se muestran todos los duplicados a la vez y se enfoca el primero
         duplicatedFields.forEach((field) => showFieldError(form, field, DUPLICATE_MESSAGES[field]));
         form.elements[duplicatedFields[0]].focus();
         return; // no se registra; el finally reactiva el botón
       }
 
-      // TEMPORAL: en el siguiente commit aquí se guarda el usuario.
-      console.info("[registro] sin duplicados");
+      // Todo es válido y no hay duplicados: se guarda en JSON Server (POST /users)
+      await createUser(buildNewUser(form));
+      registered = true;
+
+      // Se espera a que la persona cierre el aviso antes de cambiar de página
+      await Swal.fire({
+        icon: "success",
+        title: "¡Registro exitoso!",
+        text: "Tu cuenta fue creada. Ahora inicia sesión.",
+        confirmButtonText: "Ir a iniciar sesión",
+        confirmButtonColor: "#da0081" // --brand-pink
+      });
+      window.location.href = "./login.html";
     } catch (error) {
-      // Servidor caído o sin conexión
+      // Servidor caído o sin conexión: no se creó nada
       console.error(error);
       Swal.fire({
         icon: "error",
         title: "No pudimos completar el registro",
         text: "Verifica tu conexión e inténtalo de nuevo.",
-        confirmButtonColor: "#da0081" // --brand-pink
+        confirmButtonColor: "#da0081"
       });
     } finally {
-      submitButton.disabled = false; // se ejecuta siempre, haya éxito, duplicado o error
+      if (!registered) submitButton.disabled = false; // solo se reactiva si no hubo registro
     }
   });
 }
