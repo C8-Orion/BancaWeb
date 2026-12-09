@@ -42,6 +42,11 @@ export function validateBirthDate(value) {
   return "";
 }
 
+// Regla de negocio: solo se registran personas de 18 años o más.
+// calculateAge compara año, mes y día: quien cumple 18 mañana todavía es menor.
+export const MIN_AGE = 18;
+export const isAdult = (birthDate) => calculateAge(birthDate) >= MIN_AGE;
+
 export function validateEmail(value) {
   const email = value.trim();
   if (!email) return "Ingresa tu correo electrónico.";
@@ -175,6 +180,19 @@ function initRegisterForm(form) {
    form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!validateRegisterForm(form)) return;
+
+    // Menor de edad: se avisa y se corta aquí. No se hace NINGUNA petición al servidor,
+    // así que no se consulta ni se crea ningún usuario.
+    if (!isAdult(form.elements.birthDate.value)) {
+      Swal.fire({
+        icon: "info",
+        title: "Aún no puedes registrarte",
+        text: "Para abrir una cuenta debes tener 18 años o más. Acércate a la oficina más cercana y recibe asesoría.",
+        confirmButtonText: "Entendido",
+        confirmButtonColor: "#da0081" // --brand-pink
+      });
+      return;
+    }
 
     const submitButton = form.querySelector('button[type="submit"]');
     submitButton.disabled = true; // evita doble clic mientras se consulta y se guarda
