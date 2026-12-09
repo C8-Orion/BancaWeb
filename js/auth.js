@@ -1,4 +1,5 @@
 import { getUsers, createUser } from "./api.js"; // todas las peticiones HTTP pasan por api.js
+import { calculateAge } from "./utils.js"; // utilidad compartida: solo se importa, no se modifica
 
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
@@ -15,6 +16,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;   // algo@dominio.ext
 const DOCUMENT_REGEX = /^\d{6,10}$/;                // solo dígitos, entre 6 y 10
 const PHONE_REGEX = /^3\d{9}$/;                     // celular colombiano: 10 dígitos que empiezan por 3
 const NAME_REGEX = /^[\p{L}\s'.-]+$/u;              // letras (con tildes), espacios y . ' -
+const MAX_AGE = 120;                                // por encima de esto la fecha se considera un error de digitación
 
 export function validateName(value) {
   const name = value.trim();
@@ -30,9 +32,13 @@ export function validateDocument(value) {
   return "";
 }
 
-// Aquí solo exigimos que haya una fecha. La fecha futura y la mayoría de edad se validan en BAN-14.
+// calculateAge devuelve -1 si la fecha es inválida o futura (ver utils.js).
+// La mayoría de edad NO se valida aquí: se bloquea con un aviso aparte (parte B).
 export function validateBirthDate(value) {
   if (!value) return "Selecciona tu fecha de nacimiento.";
+  const age = calculateAge(value);
+  if (age < 0) return "Ingresa una fecha de nacimiento válida que no sea futura.";
+  if (age > MAX_AGE) return "Revisa la fecha de nacimiento: no parece válida.";
   return "";
 }
 
@@ -111,6 +117,15 @@ function buildNewUser(form) {
 /* ------------------------------------------------------------------
    2. UTILIDADES DE INTERFAZ
 ------------------------------------------------------------------ */
+// Fecha local de hoy en formato YYYY-MM-DD (el que usa <input type="date">).
+// No se usa toISOString(): devuelve la fecha en UTC y puede salir un día corrida.
+function todayISO() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
 // Muestra u oculta el error de un campo y marca el input como inválido
 function showFieldError(form, fieldName, message) {
   const input = form.elements[fieldName];
@@ -154,6 +169,8 @@ function initRegisterForm(form) {
       if (input.getAttribute("aria-invalid") === "true") validateField(form, fieldName);
     });
   });
+
+    form.elements.birthDate.max = todayISO(); // el calendario ya no deja elegir días futuros
 
    form.addEventListener("submit", async (event) => {
     event.preventDefault();
