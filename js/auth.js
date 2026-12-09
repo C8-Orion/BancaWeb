@@ -1,3 +1,5 @@
+import { getUsers } from "./api.js"; // todas las peticiones HTTP pasan por api.js
+
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
 // Commit actual: solo validaciones del registro. Duplicados y guardado llegan en los siguientes commits.
@@ -69,6 +71,29 @@ const REGISTER_VALIDATORS = {
 };
 
 /* ------------------------------------------------------------------
+   1.1 DETECCIÓN DE DUPLICADOS
+------------------------------------------------------------------ */
+// Normaliza el correo (sin espacios y en minúsculas) para comparar y guardar siempre igual.
+// El filtro de JSON Server distingue mayúsculas, por eso se guarda en minúsculas.
+export const normalizeEmail = (value) => value.trim().toLowerCase();
+
+// Pregunta a JSON Server si ya existe un usuario con ese correo o documento.
+// getUsers({ campo: valor }) genera GET /users?campo=valor (filtro exacto).
+// Las dos consultas corren en paralelo con Promise.all.
+export async function findDuplicates({ email, document }) {
+  const [byEmail, byDocument] = await Promise.all([
+    getUsers({ email: normalizeEmail(email) }),
+    getUsers({ document: document.trim() })
+  ]);
+  return { email: byEmail.length > 0, document: byDocument.length > 0 };
+}
+
+const DUPLICATE_MESSAGES = {
+  email: "Este correo ya está registrado. Inicia sesión o usa otro.",
+  document: "Este documento ya está registrado."
+};
+
+/* ------------------------------------------------------------------
    2. UTILIDADES DE INTERFAZ
 ------------------------------------------------------------------ */
 // Muestra u oculta el error de un campo y marca el input como inválido
@@ -115,13 +140,42 @@ function initRegisterForm(form) {
     });
   });
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault(); // evita que el navegador recargue la página con los datos en la URL
+    // async: ahora el envío espera la respuesta del servidor
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!validateRegisterForm(form)) return;
 
-    if (!validateRegisterForm(form)) return; // hay errores: no se continúa
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true; // evita doble clic mientras se consulta
 
-    // TEMPORAL: en los commits siguientes aquí se revisan duplicados y se guarda el usuario.
-    console.info("[registro] formulario válido");
+    try {
+      const duplicates = await findDuplicates({
+        email: form.elements.email.value,
+        document: form.elements.document.value
+      });
+      const duplicatedFields = Object.keys(duplicates).filter((field) => duplicates[field]);
+
+      if (duplicatedFields.length > 0) {
+        // Se muestran todos los duplicados a la vez y se enfoca el primero
+        duplicatedFields.forEach((field) => showFieldError(form, field, DUPLICATE_MESSAGES[field]));
+        form.elements[duplicatedFields[0]].focus();
+        return; // no se registra; el finally reactiva el botón
+      }
+
+      // TEMPORAL: en el siguiente commit aquí se guarda el usuario.
+      console.info("[registro] sin duplicados");
+    } catch (error) {
+      // Servidor caído o sin conexión
+      console.error(error);
+      Swal.fire({
+        icon: "error",
+        title: "No pudimos completar el registro",
+        text: "Verifica tu conexión e inténtalo de nuevo.",
+        confirmButtonColor: "#da0081" // --brand-pink
+      });
+    } finally {
+      submitButton.disabled = false; // se ejecuta siempre, haya éxito, duplicado o error
+    }
   });
 }
 
