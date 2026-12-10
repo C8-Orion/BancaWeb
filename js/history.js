@@ -1,4 +1,5 @@
 import { getAccountsByUser, getTransactionsByUser } from "./api.js";
+import { verifyActiveUser } from "./account-helpers.js";
 import { formatDate, formatMoney, readSession } from "./utils.js";
 
 const PAGE_SIZE = 10;
@@ -11,10 +12,7 @@ const TYPE_LABELS = {
   other: "Movimiento"
 };
 
-// Acceso temporal para revisar el historial mientras se desarrolla el login.
-// Si hay una sesión real, se usa esa; de lo contrario, se carga el usuario demo.
-const DEMO_USER = { id: 1, name: "Laura Gómez", email: "laura@demo.com" };
-const session = readSession() || DEMO_USER;
+const session = readSession();
 const form = document.querySelector("#history-filters");
 const accountFilter = document.querySelector("#account-filter");
 const typeFilter = document.querySelector("#type-filter");
@@ -200,13 +198,12 @@ function applyFilters() {
 
 async function loadHistory() {
   if (!session?.id) {
-    showFeedback("No encontramos un usuario de prueba válido para cargar el historial.", { error: true });
-    countElement.textContent = "No se pudo identificar al usuario";
-    tableWrap.hidden = true;
+    window.location.replace("./login.html");
     return;
   }
 
   try {
+    if (!await verifyActiveUser(session.id)) return;
     [accounts, transactions] = await Promise.all([
       getAccountsByUser(session.id),
       getTransactionsByUser(session.id)

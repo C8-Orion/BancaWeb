@@ -1,5 +1,5 @@
 import { createPocket, getPockets, updatePocket } from "./api.js";
-import { getUserId } from "./account-helpers.js";
+import { getUserId, verifyActiveUser } from "./account-helpers.js";
 import { formatMoney } from "./utils.js";
 
 const userId = getUserId();
@@ -36,7 +36,9 @@ function render() {
 }
 
 async function load() {
+  if (!userId) return;
   try {
+    if (!await verifyActiveUser(userId)) return;
     pockets = await getPockets({ userId });
     pockets.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     render();

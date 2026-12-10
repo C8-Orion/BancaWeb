@@ -1,6 +1,6 @@
 import { getAccountsByUser, getAccounts, createAccount, updateAccount, getTransactions } from "./api.js";
 import {
-  getUserId, formatMoney, accountCard, transactionsTable, statusChip,
+  getUserId, verifyActiveUser, formatMoney, accountCard, transactionsTable, statusChip,
   sortByDate, showError, ACCOUNT_TYPES,
 } from "./account-helpers.js";
 
@@ -140,6 +140,8 @@ async function openAccount() {
 async function init() {
   if (!userId) return;
   try {
+    const user = await verifyActiveUser(userId);
+    if (!user) return;
     accounts = await getAccountsByUser(userId);
     await render();
     $("new-account").addEventListener("click", openAccount);

@@ -1,5 +1,5 @@
-import { getUserById, getAccountsByUser, getTransactionsByUser } from "./api.js";
-import { getUserId, formatMoney, accountCard, transactionsTable, showError } from "./account-helpers.js";
+import { getAccountsByUser, getTransactionsByUser } from "./api.js";
+import { getUserId, verifyActiveUser, formatMoney, accountCard, transactionsTable, showError } from "./account-helpers.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -61,7 +61,8 @@ async function init() {
 
   try {
     // 1. Pedimos los datos al servidor (getTransactionsByUser ya los trae ordenados)
-    const user = await getUserById(userId);
+    const user = await verifyActiveUser(userId);
+    if (!user) return;
     const accounts = await getAccountsByUser(userId);
     const transactions = await getTransactionsByUser(userId);
     renderCashflowChart(transactions);
@@ -74,6 +75,7 @@ async function init() {
 
     // 3. Mostramos todo en la página
     $("greeting").textContent = "Hola, " + user.name.split(" ")[0];
+    $("admin-shortcut")?.classList.toggle("hidden", user.role !== "admin");
     $("total-balance").textContent = formatMoney(total);
     $("account-count").textContent = "En " + accounts.length + (accounts.length === 1 ? " cuenta" : " cuentas");
 

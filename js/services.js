@@ -1,5 +1,5 @@
 import { createTransaction, getAccountsByUser, getServices, updateAccount } from "./api.js";
-import { ACCOUNT_TYPES, formatMoney, getUserId } from "./account-helpers.js";
+import { ACCOUNT_TYPES, formatMoney, getUserId, verifyActiveUser } from "./account-helpers.js";
 
 const userId = getUserId();
 const form = document.querySelector("#service-payment-form");
@@ -92,7 +92,9 @@ form.addEventListener("submit", async (event) => {
 });
 
 async function init() {
+  if (!userId) return;
   try {
+    if (!await verifyActiveUser(userId)) return;
     [services, accounts] = await Promise.all([getServices(), getAccountsByUser(userId)]);
     renderCatalog();
     renderAccounts();
