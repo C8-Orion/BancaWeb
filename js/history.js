@@ -71,13 +71,14 @@ function populateAccountFilter() {
 
 function showFeedback(message, { error = false } = {}) {
   feedbackElement.textContent = message;
-  feedbackElement.classList.toggle("error", error);
+  feedbackElement.className = error
+    ? "rounded-xl bg-red-50 px-4 py-5 text-center text-sm text-red-700"
+    : "rounded-xl bg-nequi-page px-4 py-5 text-center text-sm text-nequi-muted";
   feedbackElement.hidden = false;
 }
 
 function clearFeedback() {
   feedbackElement.hidden = true;
-  feedbackElement.classList.remove("error");
   feedbackElement.textContent = "";
 }
 
@@ -100,7 +101,9 @@ function renderRow(transaction) {
   const account = accountForTransaction(transaction);
   const isIncome = type === "deposit" || type === "transfer_in";
   const sign = isIncome ? "+" : "−";
-  const typeClass = isIncome ? "income" : "expense";
+  const typeClasses = isIncome
+    ? "bg-emerald-50 text-emerald-700"
+    : "bg-red-50 text-red-700";
   const label = TYPE_LABELS[type] || TYPE_LABELS.other;
   const description = transaction.description || label;
   const date = Number.isNaN(new Date(transaction.date).getTime())
@@ -108,12 +111,12 @@ function renderRow(transaction) {
     : formatDate(transaction.date, { dateStyle: "medium", timeStyle: "short" });
   const number = account?.number ? `••${String(account.number).slice(-4)}` : "Cuenta";
 
-  return `<tr>
-    <td>${escapeHTML(date)}</td>
-    <td class="movement-cell"><span class="movement-title">${escapeHTML(label)}</span><span class="movement-description" title="${escapeHTML(description)}">${escapeHTML(description)}</span></td>
-    <td><span class="account-number">${escapeHTML(number)}</span></td>
-    <td><span class="type-chip ${typeClass}">${escapeHTML(label)}</span></td>
-    <td class="amount-column ${isIncome ? "amount-in" : "amount-out"}">${sign}${escapeHTML(formatMoney(transaction.amount))}</td>
+  return `<tr class="border-b border-nequi-border last:border-0">
+    <td class="whitespace-nowrap px-2.5 py-3 text-xs text-nequi-muted">${escapeHTML(date)}</td>
+    <td class="px-2.5 py-3"><span class="block text-xs font-bold text-nequi-ink">${escapeHTML(label)}</span><span class="mt-0.5 block max-w-64 truncate text-[11px] text-nequi-muted" title="${escapeHTML(description)}">${escapeHTML(description)}</span></td>
+    <td class="whitespace-nowrap px-2.5 py-3 text-xs text-nequi-muted">${escapeHTML(number)}</td>
+    <td class="px-2.5 py-3"><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${typeClasses}">${escapeHTML(label)}</span></td>
+    <td class="whitespace-nowrap px-2.5 py-3 text-right text-xs font-bold ${isIncome ? "text-emerald-700" : "text-red-700"}">${sign}${escapeHTML(formatMoney(transaction.amount))}</td>
   </tr>`;
 }
 

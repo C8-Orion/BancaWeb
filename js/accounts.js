@@ -41,20 +41,20 @@ async function render() {
 
   const blocked = account.status === "blocked";
   $("detail").innerHTML = `
-    <div class="detail-top">
+    <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
       <div>
-        <h2 class="detail-title">Cuenta ${ACCOUNT_TYPES[account.type]}</h2>
-        <p class="account-number">Número ${account.number}</p>
-        <p class="detail-balance">${formatMoney(account.balance)}</p>
+        <h2 class="m-0 text-lg font-bold text-nequi-purple">Cuenta ${ACCOUNT_TYPES[account.type]}</h2>
+        <p class="account-number mt-1 text-sm">Número ${account.number}</p>
+        <p class="mt-4 text-3xl font-extrabold tracking-tight text-nequi-purple">${formatMoney(account.balance)}</p>
       </div>
-      <div class="detail-actions">
+      <div class="flex flex-col items-start gap-3 sm:items-end">
         ${statusChip(account)}
-        <button type="button" id="toggle-status" class="button button-small ${blocked ? "button-primary" : "button-outline"}">
+        <button type="button" id="toggle-status" class="inline-flex min-h-10 items-center justify-center rounded-xl px-4 text-sm font-bold transition ${blocked ? "bg-nequi-pink text-white hover:bg-[#bd006f]" : "border border-nequi-pink bg-white text-nequi-pink hover:bg-nequi-lilac"}">
           ${blocked ? "Desbloquear cuenta" : "Bloquear cuenta"}
         </button>
       </div>
     </div>
-    ${blocked ? `<div class="history-feedback error" role="status">
+    ${blocked ? `<div class="history-feedback error mt-4" role="status">
       Esta cuenta está bloqueada: no permite depósitos, retiros ni transferencias.</div>` : ""}`;
   $("toggle-status").addEventListener("click", () => toggleStatus(account));
 
