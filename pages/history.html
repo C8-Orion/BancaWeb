@@ -78,7 +78,12 @@
             <h2 class="m-0 text-base font-bold text-nequi-purple" id="results-title">Tu actividad reciente</h2>
             <p class="mt-1 text-xs text-nequi-muted" id="result-count" aria-live="polite">Cargando movimientos…</p>
           </div>
-          <span class="text-xs text-nequi-muted">Valores en pesos colombianos</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs text-nequi-muted">Valores en pesos colombianos</span>
+            <button class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50" id="export-csv" type="button" disabled>
+              <span aria-hidden="true">↓</span> Descargar CSV
+            </button>
+          </div>
         </div>
 
         <div id="history-feedback" class="hidden rounded-xl bg-nequi-page px-4 py-5 text-center text-sm text-nequi-muted" role="status" aria-live="polite" hidden></div>

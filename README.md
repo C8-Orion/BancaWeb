@@ -25,6 +25,7 @@ La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server 
 ## Módulos opcionales
 
 - **Gráfica de ingresos y gastos:** Chart.js `4.6.3`, cargado desde jsDelivr en el dashboard. Agrupa movimientos de los últimos seis meses en ingresos y gastos.
+- **Exportación del extracto:** el historial descarga un CSV UTF-8 con los movimientos que coinciden con los filtros actuales.
 
 ## Publicar la API en Railway
 
