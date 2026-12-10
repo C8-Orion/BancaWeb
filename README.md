@@ -30,6 +30,7 @@ La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server 
 - **Bolsillos y metas:** JSON Server persiste el objetivo, el avance registrado, el usuario y la fecha opcional. Los aportes son de demostración y no debitan cuentas ni generan transacciones.
 - **Pago de servicios:** el catálogo vive en `services` dentro de `db.json`. Un pago reduce una cuenta activa y crea un egreso `service_payment`; como JSON Server no soporta transacciones atómicas, el frontend intenta restaurar el saldo si falla la creación del movimiento.
 - **Panel de administración:** lista usuarios, permite buscar y actualizar `users.status`, y muestra transacciones con el titular asociado. Es solo una pantalla académica: JSON Server no autentica roles ni restringe permisos; sus acciones no son seguras para datos reales.
+- **Modo oscuro:** el control está disponible en las pantallas de la aplicación y de acceso. La preferencia se guarda en `localStorage` y usa los mismos tokens semánticos de Tailwind con valores adaptados al tema.
 
 ## Publicar la API en Railway
 

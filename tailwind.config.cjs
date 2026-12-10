@@ -9,11 +9,11 @@ module.exports = {
           pink: "#da0081",
           lilac: "#f3eafa",
           coral: "#ff5277",
-          page: "#f7f4f8",
-          surface: "#ffffff",
-          ink: "#241b2e",
-          muted: "#766d7e",
-          border: "#e9e3ec",
+          page: "rgb(var(--page-rgb) / <alpha-value>)",
+          surface: "rgb(var(--surface-rgb) / <alpha-value>)",
+          ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+          muted: "rgb(var(--muted-rgb) / <alpha-value>)",
+          border: "rgb(var(--border-rgb) / <alpha-value>)",
           success: "#16865b",
           danger: "#c23b52"
         }
