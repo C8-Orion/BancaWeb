@@ -49,7 +49,9 @@ js/utils.js             Sesión, edad, montos y fechas
 pages/                  Vistas de cada módulo
 ```
 
-Tailwind está configurado en `tailwind.config.cjs`. Los colores `nequi.purple`, `nequi.pink`, `nequi.lilac` y `nequi.coral` son referencias de marca para el prototipo. Los estilos propios y tokens compartidos están en `css/styles.css`.
+TailwindCSS es el sistema principal para layout, espaciado, tipografía, color y estados responsive. La paleta compartida está en `tailwind.config.cjs` bajo `nequi.*`; utilízala con clases como `bg-nequi-purple`, `text-nequi-ink` y `border-nequi-border`. `css/styles.css` queda para variables de marca y detalles visuales propios que no encajan bien en utilidades.
+
+Después de cambiar o agregar clases Tailwind, ejecuta `npm run build:css`. El CSS se genera minificado en `css/tailwind-built.css`; debe publicarse junto con el HTML para que GitHub Pages pueda cargar las utilidades. Las vistas cargan primero Tailwind y luego `styles.css` para que los ajustes específicos tengan prioridad.
 
 ## Contrato de datos
 
