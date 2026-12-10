@@ -62,18 +62,17 @@ export function statusChip(account) {
 }
 
 // Tarjeta de una cuenta (se usa con accounts.map(accountCard))
-export function accountCard(account, index) {
+export function accountCard(account) {
   return `
     <a href="./accounts.html#${account.id}"
-       class="account-card animate__animated animate__fadeInUp"
-       style="animation-delay:${index * 80}ms">
-      <div class="account-card-top">
-        <span class="account-card-type">Cuenta ${ACCOUNT_TYPES[account.type]}</span>
+       class="group block rounded-card border border-nequi-border bg-nequi-surface p-5 text-nequi-ink no-underline shadow-sm transition duration-200 hover:-translate-y-1 hover:border-nequi-pink hover:shadow-lg animate__animated animate__fadeInUp">
+      <div class="flex items-center justify-between gap-3">
+        <span class="text-sm font-extrabold text-nequi-purple">Cuenta ${ACCOUNT_TYPES[account.type]}</span>
         ${statusChip(account)}
       </div>
-      <p class="account-number">${maskNumber(account.number)}</p>
-      <p class="account-card-label">Saldo disponible</p>
-      <p class="account-card-balance">${formatMoney(account.balance)}</p>
+      <p class="account-number mt-1.5 text-xs">${maskNumber(account.number)}</p>
+      <p class="mb-1 mt-5 text-xs text-nequi-muted">Saldo disponible</p>
+      <p class="m-0 text-2xl font-extrabold tracking-tight text-nequi-purple">${formatMoney(account.balance)}</p>
     </a>`;
 }
 
