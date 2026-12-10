@@ -44,6 +44,17 @@
         <div class="history-feedback">Cargando cuentas…</div>
       </section>
 
+      <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="cashflow-title">
+        <div class="mb-4">
+          <h2 class="m-0 text-base font-bold text-nequi-purple" id="cashflow-title">Ingresos y gastos</h2>
+          <p class="mt-1 text-xs text-nequi-muted">Comparativo de los últimos seis meses</p>
+        </div>
+        <div class="relative h-64 w-full md:h-72">
+          <canvas id="cashflow-chart" aria-label="Gráfica de ingresos y gastos por mes" role="img"></canvas>
+        </div>
+        <p class="sr-only" id="cashflow-summary" aria-live="polite"></p>
+      </section>
+
       <section class="mb-5 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6">
         <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
@@ -60,6 +71,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
   <script type="module" src="../js/dashboard.js"></script>
 </body>
 </html>

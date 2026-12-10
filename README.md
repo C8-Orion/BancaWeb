@@ -22,6 +22,10 @@ Prototipo académico de banca digital con una experiencia web inspirada en la or
 
 La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server usa la versión fija `0.17.4` en `api/package.json`, porque la guía requiere mantener estable el comportamiento de sus filtros.
 
+## Módulos opcionales
+
+- **Gráfica de ingresos y gastos:** Chart.js `4.6.3`, cargado desde jsDelivr en el dashboard. Agrupa movimientos de los últimos seis meses en ingresos y gastos.
+
 ## Publicar la API en Railway
 
 GitHub Pages solo sirve el frontend estático; necesita una API pública para leer y guardar datos. Railway aloja esa API para que las personas que visitan GitHub Pages no tengan que iniciar el servidor en sus equipos. El backend continúa usando JSON Server, acorde con el alcance académico.
