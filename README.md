@@ -27,6 +27,7 @@ La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server 
 - **Gráfica de ingresos y gastos:** Chart.js `4.6.3`, cargado desde jsDelivr en el dashboard. Agrupa movimientos de los últimos seis meses en ingresos y gastos.
 - **Exportación del extracto:** el historial descarga un CSV UTF-8 con los movimientos que coinciden con los filtros actuales.
 - **Simulador de crédito y CDT:** calcula cuota fija con tasa efectiva anual y rendimiento compuesto por días; es ilustrativo y no persiste datos.
+- **Bolsillos y metas:** JSON Server persiste el objetivo, el avance registrado, el usuario y la fecha opcional. Los aportes son de demostración y no debitan cuentas ni generan transacciones.
 
 ## Publicar la API en Railway
 
@@ -62,6 +63,7 @@ Después de cambiar o agregar clases Tailwind, ejecuta `npm run build:css`. El C
 ## Contrato de datos
 
 - **`users`**: `id`, `name`, `document`, `birthDate` (`YYYY-MM-DD`), `email`, `phone`, `password`, `role`, `createdAt`. IDs numéricos. El usuario demo menor de edad existe solo para probar la validación; el flujo de registro no debe crear usuarios menores.
+- **`pockets`**: `id`, `userId`, `name`, `targetAmount`, `savedAmount`, `dueDate` (fecha `YYYY-MM-DD` o `null`) y `createdAt`. Módulo opcional de seguimiento; no mueve saldos de `accounts`.
 - **`accounts`**: `id`, `userId`, `number`, `type` (`savings` o `checking`), `balance` (número en COP), `status` (`active` o `blocked`), `createdAt`.
 - **`transactions`**: `id`, `accountId`, `type` (`deposit`, `withdrawal`, `transfer_in`, `transfer_out`), `amount` (positivo en COP; apertura en cero solo para el asiento semilla de apertura), `description`, `targetAccount` (número de cuenta o `null`), `balanceAfter`, `date` (ISO 8601).
 
