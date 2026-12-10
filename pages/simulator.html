@@ -11,13 +11,33 @@
   <script type="module" src="../js/simulator.js"></script>
 </head>
 <body>
-  <div class="min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
-    <aside class="hidden bg-nequi-purple p-6 text-white md:block" aria-label="Navegación principal">
-      <a class="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white no-underline" href="../index.html"><span class="grid size-9 place-items-center rounded-xl rounded-bl-sm bg-nequi-pink text-2xl">b</span>BancaWeb</a>
-      <nav class="mt-10 grid gap-2">
-        <a class="rounded-xl px-3 py-3 text-sm text-nequi-lilac no-underline hover:bg-white/10 hover:text-white" href="./dashboard.html">Inicio</a>
-        <a class="rounded-xl px-3 py-3 text-sm text-nequi-lilac no-underline hover:bg-white/10 hover:text-white" href="./accounts.html">Cuentas</a>
-        <a class="rounded-xl px-3 py-3 text-sm text-nequi-lilac no-underline hover:bg-white/10 hover:text-white" href="./history.html">Movimientos</a>
+  <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
+        <aside class="app-sidebar" aria-label="Navegación principal">
+      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
+        <span class="sidebar-brand-mark" aria-hidden="true">b</span>
+        <span>Banca<span class="sidebar-brand-light">Web</span></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Secciones">
+        <a class="sidebar-link" href="./dashboard.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <span>Inicio</span>
+        </a>
+        <a class="sidebar-link" href="./accounts.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <span>Cuentas</span>
+        </a>
+        <a class="sidebar-link" href="./operations.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <span>Operaciones</span>
+        </a>
+        <a class="sidebar-link" href="./history.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <span>Historial</span>
+        </a>
+        <a class="sidebar-link" href="./profile.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <span>Perfil</span>
+        </a>
       </nav>
     </aside>
     <main class="mx-auto w-full max-w-6xl px-4 py-6 pb-24 md:px-8 md:py-10">

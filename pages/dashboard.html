@@ -10,18 +10,33 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
 </head>
 <body>
-  <div class="min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:pb-0">
-    <aside class="fixed inset-x-0 bottom-0 z-10 bg-nequi-purple p-2 text-white md:static md:min-h-screen md:p-6">
-      <a class="mb-8 hidden items-center gap-2.5 text-xl font-extrabold tracking-tight text-white no-underline md:inline-flex" href="../index.html">
-        <span class="grid size-9 place-items-center rounded-xl rounded-bl-sm bg-nequi-pink text-2xl font-extrabold text-white">b</span>
-        <span>Banca<span class="font-medium">Web</span></span>
+  <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:pb-0">
+        <aside class="app-sidebar" aria-label="Navegación principal">
+      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
+        <span class="sidebar-brand-mark" aria-hidden="true">b</span>
+        <span>Banca<span class="sidebar-brand-light">Web</span></span>
       </a>
-      <nav class="flex justify-around gap-1 md:mt-10 md:grid md:gap-2" aria-label="Navegación principal">
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./dashboard.html" aria-current="page"><span class="md:mr-2" aria-hidden="true">⌂</span>Inicio</a>
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./accounts.html"><span class="md:mr-2" aria-hidden="true">▭</span>Cuentas</a>
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./operations.html"><span class="md:mr-2" aria-hidden="true">⇄</span>Operaciones</a>
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./history.html"><span class="md:mr-2" aria-hidden="true">☰</span>Historial</a>
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./profile.html"><span class="md:mr-2" aria-hidden="true">☺</span>Perfil</a>
+      <nav class="sidebar-nav" aria-label="Secciones">
+        <a class="sidebar-link" href="./dashboard.html" aria-current="page">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <span>Inicio</span>
+        </a>
+        <a class="sidebar-link" href="./accounts.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <span>Cuentas</span>
+        </a>
+        <a class="sidebar-link" href="./operations.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <span>Operaciones</span>
+        </a>
+        <a class="sidebar-link" href="./history.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <span>Historial</span>
+        </a>
+        <a class="sidebar-link" href="./profile.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <span>Perfil</span>
+        </a>
       </nav>
     </aside>
     <main class="min-w-0 px-4 py-6 md:px-6 lg:px-10 lg:py-8">
