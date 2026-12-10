@@ -1,6 +1,7 @@
-import { getAccounts, getTransactions, getUsers, updateUser } from "./api.js";
-import { formatDate, formatMoney } from "./utils.js";
+import { getAccounts, getTransactions, getUserById, getUsers, updateUser } from "./api.js";
+import { clearSession, formatDate, formatMoney, readSession } from "./utils.js";
 
+const adminPanel = document.querySelector("#admin-panel");
 const clientList = document.querySelector("#client-list");
 const transactionList = document.querySelector("#transaction-list");
 const clientCount = document.querySelector("#client-count");
@@ -9,6 +10,7 @@ const search = document.querySelector("#client-search");
 let clients = [];
 let transactions = [];
 let accounts = [];
+let refreshing = false;
 
 const labels = {
   deposit: "Depósito",
@@ -44,7 +46,7 @@ function renderClients(query = "") {
 
 function renderTransactions() {
   const sorted = [...transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
-  transactionCount.textContent = `${sorted.length} transacciones ficticias`;
+  transactionCount.textContent = `${sorted.length} transacciones registradas`;
   transactionList.innerHTML = sorted.map((transaction) => {
     const account = accounts.find((item) => String(item.id) === String(transaction.accountId));
     const client = clients.find((item) => String(item.id) === String(account?.userId));
@@ -83,6 +85,40 @@ clientList.addEventListener("click", async (event) => {
 search.addEventListener("input", () => renderClients(search.value));
 
 async function init() {
+  const session = readSession();
+  if (!session?.id) {
+    window.location.replace("./login.html");
+    return;
+  }
+
+  try {
+    const signedInUser = await getUserById(session.id);
+    if (signedInUser.role !== "admin" || signedInUser.status === "blocked") {
+      if (signedInUser.status === "blocked") clearSession();
+      window.location.replace("./dashboard.html");
+      return;
+    }
+
+    adminPanel.hidden = false;
+    document.querySelector("#admin-logout").addEventListener("click", () => {
+      clearSession();
+      window.location.replace("./login.html");
+    });
+
+    await refreshData();
+    window.setInterval(refreshData, 5000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshData();
+    });
+  } catch (error) {
+    console.error("No se pudo verificar el acceso al panel:", error);
+    window.location.replace("./login.html");
+  }
+}
+
+async function refreshData() {
+  if (refreshing) return;
+  refreshing = true;
   try {
     const [users, allAccounts, allTransactions] = await Promise.all([getUsers(), getAccounts(), getTransactions()]);
     clients = users.filter((user) => user.role === "client");
@@ -95,6 +131,8 @@ async function init() {
     clientCount.textContent = "No se pudo cargar la información";
     transactionCount.textContent = "No se pudo cargar la información";
     clientList.innerHTML = `<p class="text-sm text-red-700" role="alert">Verifica que la API esté disponible e intenta recargar.</p>`;
+  } finally {
+    refreshing = false;
   }
 }
 

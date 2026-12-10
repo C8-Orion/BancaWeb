@@ -1,9 +1,9 @@
 import { getUsers, createUser } from "./api.js"; // todas las peticiones HTTP pasan por api.js
-import { calculateAge } from "./utils.js"; // utilidad compartida: solo se importa, no se modifica
+import { calculateAge, saveSession } from "./utils.js"; // utilidades compartidas
 
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
-// Commit actual: solo validaciones del registro. Duplicados y guardado llegan en los siguientes commits.
+// El registro crea clientes y el inicio de sesión redirige según el rol guardado en la API.
 
 /* ------------------------------------------------------------------
    1. REGLAS DE VALIDACIÓN
@@ -115,6 +115,7 @@ function buildNewUser(form) {
     phone: form.elements.phone.value.trim(),
     password: form.elements.password.value,                     // prototipo académico: texto plano
     role: "client",                                             // todo registro público es cliente
+    status: "active",
     createdAt: new Date().toISOString()
   };
 }
@@ -267,12 +268,39 @@ const LOGIN_VALIDATORS = {
 function initLoginForm(form) {
   bindLiveValidation(form, LOGIN_VALIDATORS);
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault(); // evita la recarga con el correo y la contraseña en la URL
     if (!validateForm(form, LOGIN_VALIDATORS)) return;
 
-    // TEMPORAL: en el siguiente commit aquí se autentica y se guarda la sesión.
-    console.info("[login] formulario válido");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const formError = form.querySelector("[data-form-error]");
+    const email = normalizeEmail(form.elements.email.value);
+    const password = form.elements.password.value;
+    submitButton.disabled = true;
+    formError.textContent = "";
+
+    try {
+      const matches = await getUsers({ email });
+      const user = matches.find((candidate) => candidate.password === password);
+
+      if (!user) {
+        formError.textContent = "El correo o la contraseña no son correctos.";
+        return;
+      }
+
+      if (user.status === "blocked") {
+        formError.textContent = "Tu usuario está bloqueado. Comunícate con soporte.";
+        return;
+      }
+
+      saveSession(user);
+      window.location.href = user.role === "admin" ? "./admin.html" : "./dashboard.html";
+    } catch (error) {
+      console.error("No se pudo iniciar sesión:", error);
+      formError.textContent = "No pudimos conectar con el servicio. Intenta de nuevo.";
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 }
 

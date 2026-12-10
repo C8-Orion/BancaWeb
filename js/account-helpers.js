@@ -1,17 +1,39 @@
 // Funciones compartidas por dashboard.js y accounts.js (M2 y M3)
+import { getUserById } from "./api.js";
 import { SESSION_KEY, CURRENCY, LOCALE } from "./config.js";
+import { clearSession } from "./utils.js";
 
-const DEMO_MODE = true; // sin sesión usa al usuario 1. Ponlo en false cuando el login esté integrado
+const DEMO_MODE = false;
 
-// Devuelve el id del usuario que inició sesión
+// Devuelve el id del usuario autenticado; si no existe sesión, redirige al login.
 export function getUserId() {
-  const saved = sessionStorage.getItem(SESSION_KEY) ?? localStorage.getItem(SESSION_KEY);
+  const saved = localStorage.getItem(SESSION_KEY) ?? sessionStorage.getItem(SESSION_KEY);
   if (saved) {
-    const data = JSON.parse(saved);
-    return data.userId ?? data.id ?? data; // sirve si se guardó el usuario completo o solo su id
+    try {
+      const data = JSON.parse(saved);
+      return data.userId ?? data.id ?? data; // sirve si se guardó el usuario completo o solo su id
+    } catch {
+      clearSession();
+    }
   }
-  if (DEMO_MODE) return 1;
   window.location.replace("./login.html");
+  return null;
+}
+
+export async function verifyActiveUser(userId) {
+  const user = await getUserById(userId);
+  if (user.status === "blocked") {
+    clearSession();
+    await window.Swal?.fire({
+      icon: "warning",
+      title: "Usuario bloqueado",
+      text: "Tu acceso fue bloqueado por administración. Inicia sesión con otro usuario.",
+      confirmButtonColor: "#da0081"
+    });
+    window.location.replace("./login.html");
+    return null;
+  }
+  return user;
 }
 
 export function formatMoney(value) {

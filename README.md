@@ -29,7 +29,8 @@ La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server 
 - **Simulador de crédito y CDT:** calcula cuota fija con tasa efectiva anual y rendimiento compuesto por días; es ilustrativo y no persiste datos.
 - **Bolsillos y metas:** JSON Server persiste el objetivo, el avance registrado, el usuario y la fecha opcional. Los aportes son de demostración y no debitan cuentas ni generan transacciones.
 - **Pago de servicios:** el catálogo vive en `services` dentro de `db.json`. Un pago reduce una cuenta activa y crea un egreso `service_payment`; como JSON Server no soporta transacciones atómicas, el frontend intenta restaurar el saldo si falla la creación del movimiento.
-- **Panel de administración:** lista usuarios, permite buscar y actualizar `users.status`, y muestra transacciones con el titular asociado. Es solo una pantalla académica: JSON Server no autentica roles ni restringe permisos; sus acciones no son seguras para datos reales.
+- **Panel de administración:** el usuario con rol `admin` puede listar y buscar clientes, bloquearlos o desbloquearlos, y consultar todas las transacciones. El panel actualiza sus datos automáticamente cada cinco segundos.
+- **Acceso de demostración:** el rol se valida desde el frontend y JSON Server no ofrece autorización de servidor; usa únicamente los datos ficticios incluidos.
 - **Modo oscuro:** el control está disponible en las pantallas de la aplicación y de acceso. La preferencia se guarda en `localStorage` y usa los mismos tokens semánticos de Tailwind con valores adaptados al tema.
 
 ## Publicar la API en Railway
@@ -73,7 +74,7 @@ Después de cambiar o agregar clases Tailwind, ejecuta `npm run build:css`. El C
 
 Cada cuenta pertenece a un usuario mediante `userId`. Los movimientos se consultan por `accountId`; para el historial de un usuario se obtienen sus cuentas y luego los movimientos de esas cuentas. `js/api.js` centraliza las funciones de lectura y escritura para que las vistas no usen `fetch` directamente.
 
-Demo de ingreso: `laura@demo.com` / `Demo1234*`. El historial de la cuenta de ahorros de Laura tiene más de 10 movimientos ficticios para poder recorrer y revisar la paginación. Para validar el bloqueo de cuenta se puede usar `mateo@demo.com` / `Demo1234*` (tiene una cuenta bloqueada). El registro menor corresponde a `menor@demo.com`.
+Demo cliente: `laura@demo.com` / `Demo1234*`. Demo administrador: `admin@bancaweb.demo` / `Admin1234*`. El servidor agrega de forma idempotente la cuenta administradora al iniciar, también cuando el volumen de Railway ya contiene una base de datos. El historial de la cuenta de ahorros de Laura tiene más de 10 movimientos ficticios para poder recorrer y revisar la paginación. Para validar el bloqueo de cuenta se puede usar `mateo@demo.com` / `Demo1234*` (tiene una cuenta bloqueada). El registro menor corresponde a `menor@demo.com`.
 
 ## Convenciones de integración
 

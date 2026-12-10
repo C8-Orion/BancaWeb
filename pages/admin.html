@@ -41,17 +41,14 @@
         </a>
       </nav>
     </aside>
-    <main class="mx-auto w-full max-w-7xl px-4 py-6 pb-24 md:px-8 md:py-10">
+    <main id="admin-panel" class="mx-auto w-full max-w-7xl px-4 py-6 pb-24 md:px-8 md:py-10" hidden>
       <header class="mb-6">
         <a class="mb-3 inline-block text-sm font-semibold text-nequi-purple no-underline hover:text-nequi-pink" href="./dashboard.html">← Volver al resumen</a>
-        <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">HERRAMIENTAS DE DEMO</p>
+        <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">ADMINISTRACIÓN</p>
         <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl">Panel de administración</h1>
-        <p class="mt-2 text-sm text-nequi-muted">Consulta clientes, cambia su estado y revisa transacciones ficticias.</p>
+        <p class="mt-2 text-sm text-nequi-muted">Administra los clientes y consulta todas las transacciones.</p>
+        <button class="mt-4 min-h-10 rounded-xl border border-nequi-border px-4 text-sm font-bold text-nequi-purple hover:border-nequi-pink hover:text-nequi-pink" id="admin-logout" type="button">Cerrar sesión</button>
       </header>
-
-      <aside class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="note">
-        Este panel es académico. JSON Server no autentica roles ni aplica permisos: no publicar con datos reales ni usarlo para administrar una banca real.
-      </aside>
 
       <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="clients-title">
         <div class="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><h2 class="m-0 text-lg font-bold text-nequi-purple" id="clients-title">Clientes</h2><p class="mt-1 text-xs text-nequi-muted" id="client-count" aria-live="polite">Cargando clientes…</p></div><input class="min-h-10 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="client-search" type="search" placeholder="Buscar nombre o correo" aria-label="Buscar clientes"></div>
