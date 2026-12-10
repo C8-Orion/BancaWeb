@@ -1,5 +1,5 @@
 import { getUsers, createUser } from "./api.js"; // todas las peticiones HTTP pasan por api.js
-import { calculateAge, saveSession } from "./utils.js"; // utilidades compartidas: solo se importan
+import { calculateAge, saveSession, clearSession } from "./utils.js"; // utilidades compartidas: solo se importan
 
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
@@ -332,3 +332,29 @@ function initLoginForm(form) {
 // auth.js se carga en login.html y registro.html: cada formulario se inicia solo si existe
 const loginForm = document.querySelector("#login-form");
 if (loginForm) initLoginForm(loginForm);
+
+/* ------------------------------------------------------------------
+   5. CIERRE DE SESIÓN (BAN-16)
+------------------------------------------------------------------ */
+// Pide confirmación, borra la sesión y lleva al login.
+// Devuelve true si se cerró la sesión y false si la persona canceló.
+// Requiere que la página cargue SweetAlert2 (Swal es global).
+export async function confirmLogout() {
+  const { isConfirmed } = await Swal.fire({
+    icon: "question",
+    title: "¿Cerrar sesión?",
+    text: "Tendrás que iniciar sesión de nuevo para volver a entrar.",
+    showCancelButton: true,
+    confirmButtonText: "Sí, cerrar sesión",
+    cancelButtonText: "Cancelar",
+    confirmButtonColor: "#da0081", // --brand-pink
+    focusCancel: true              // el foco empieza en "Cancelar": evita cerrar sesión sin querer con Enter
+  });
+
+  if (!isConfirmed) return false;
+
+  clearSession(); // borra bancaweb-session de localStorage y sessionStorage
+  // replace (en vez de href): "Atrás" no vuelve a una página que ya no es accesible
+  window.location.replace("./login.html");
+  return true;
+}
