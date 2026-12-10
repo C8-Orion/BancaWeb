@@ -98,6 +98,9 @@
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <span class="text-xs text-nequi-muted">Valores en pesos colombianos</span>
+            <button class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50" id="export-pdf" type="button" disabled>
+              <span aria-hidden="true">↓</span> Descargar PDF
+            </button>
             <button class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50" id="export-csv" type="button" disabled>
               <span aria-hidden="true">↓</span> Descargar CSV
             </button>
@@ -131,5 +134,6 @@
       <p class="mt-4 text-center text-[10px] text-nequi-muted">Prototipo académico. Todos los datos son ficticios.</p>
     </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 </body>
 </html>

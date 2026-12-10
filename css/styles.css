@@ -536,3 +536,59 @@ button, input, select, textarea { font: inherit; }
 
 :root.dark .theme-toggle, :root.dark .theme-toggle-floating { color: #f3eafa; }
 :root.dark .page-placeholder { background: var(--surface); }
+
+.landing-header .theme-toggle {
+  width: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  border-color: var(--border);
+  background: var(--page);
+  color: var(--brand-purple);
+  font-size: 11px;
+}
+.landing-header .theme-toggle:hover { border-color: var(--brand-pink); background: var(--brand-lilac); }
+.landing-header .theme-icon { width: 16px; height: 16px; }
+
+:root.dark .landing-page { background: var(--page); color: var(--ink); }
+:root.dark .landing-header { background: #211a27; border-color: var(--border); }
+:root.dark .landing-nav a { color: #d8cedd; }
+:root.dark .landing-section h2,
+:root.dark .landing-page .brand { color: var(--ink); }
+:root.dark .feature-card,
+:root.dark .experience-card-main,
+:root.dark .experience-float,
+:root.dark .landing-phone { background: #2b2232; border-color: var(--border); color: var(--ink); }
+:root.dark .feature-card-pink { background: linear-gradient(145deg, #332335, #2b2232 70%); }
+:root.dark .feature-card-lilac { background: linear-gradient(145deg, #30263b, #2b2232 70%); }
+:root.dark .feature-card-yellow { background: linear-gradient(145deg, #332d25, #2b2232 70%); }
+:root.dark .feature-card-mint { background: linear-gradient(145deg, #22332c, #2b2232 70%); }
+:root.dark .feature-card { border-color: var(--border); }
+:root.dark .feature-card h3,
+:root.dark .experience-card-main > strong,
+:root.dark .experience-float b,
+:root.dark .landing-phone-greeting,
+:root.dark .landing-phone-title { color: var(--ink); }
+:root.dark .feature-number { color: #b9a9c3; }
+:root.dark .landing-ribbon { background: #30243a; }
+:root.dark .ribbon-inner { color: #f0e7f5; }
+:root.dark .landing-quote-section { background: #1b1520; }
+:root.dark .landing-help { background: #30243a; }
+:root.dark .help-steps a { background: #251d2b; border-color: var(--border); color: var(--ink); }
+:root.dark .experience-list { color: #ded5e4; }
+:root.dark .experience-chart { border-color: var(--border); background: repeating-linear-gradient(to bottom, transparent 0 24px, #45384e 25px 26px); }
+:root.dark .landing-phone-top,
+:root.dark .landing-phone-actions { color: #d4c9da; }
+:root.dark .landing-phone-divider,
+:root.dark .landing-mini-row { border-color: var(--border); }
+:root.dark .landing-phone-actions i,
+:root.dark .mini-icon { background: #41334d; }
+:root.dark .landing-avatar { background: #4a2942; }
+:root.dark .landing-login { color: #fff; }
+:root.dark .landing-header .theme-toggle { background: #2b2232; border-color: var(--border); color: var(--ink); }
+
+@media (max-width: 767px) {
+  .landing-header .theme-toggle { width: 38px; min-height: 36px; padding: 0; justify-content: center; }
+  .landing-header .theme-toggle span { display: none; }
+  .landing-header .theme-icon { width: 17px; height: 17px; }
+}
