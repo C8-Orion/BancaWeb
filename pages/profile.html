@@ -8,6 +8,10 @@
   <title>Mi perfil | BancaWeb</title>
   <link rel="stylesheet" href="../css/tailwind-built.css">
   <link rel="stylesheet" href="../css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- La guardia va antes que profile.js: redirige al login si no hay sesión -->
+  <script type="module" src="../js/guard.js"></script>
+  <script type="module" src="../js/profile.js"></script>
 </head>
 <body>
   <div class="app-layout">
