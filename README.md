@@ -26,6 +26,7 @@ La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server 
 
 - **Gráfica de ingresos y gastos:** Chart.js `4.6.3`, cargado desde jsDelivr en el dashboard. Agrupa movimientos de los últimos seis meses en ingresos y gastos.
 - **Exportación del extracto:** el historial descarga un CSV UTF-8 con los movimientos que coinciden con los filtros actuales.
+- **Simulador de crédito y CDT:** calcula cuota fija con tasa efectiva anual y rendimiento compuesto por días; es ilustrativo y no persiste datos.
 
 ## Publicar la API en Railway
 
