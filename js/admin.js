@@ -84,7 +84,10 @@ search.addEventListener("input", () => renderClients(search.value));
 
 async function init() {
   try {
-    [clients, accounts, transactions] = await Promise.all([getUsers(), getAccounts(), getTransactions()]);
+    const [users, allAccounts, allTransactions] = await Promise.all([getUsers(), getAccounts(), getTransactions()]);
+    clients = users.filter((user) => user.role === "client");
+    accounts = allAccounts;
+    transactions = allTransactions;
     renderClients();
     renderTransactions();
   } catch (error) {
