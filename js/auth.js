@@ -143,17 +143,18 @@ function showFieldError(form, fieldName, message) {
   input.style.borderColor = message ? "var(--danger)" : "";
 }
 
-// Valida un solo campo y pinta su error. Devuelve true si es válido.
-function validateField(form, fieldName) {
-  const message = REGISTER_VALIDATORS[fieldName](form.elements[fieldName].value);
+// Valida un solo campo con el mapa de validadores del formulario que corresponda.
+// Antes dependía de REGISTER_VALIDATORS; ahora sirve para registro y login.
+function validateField(form, validators, fieldName) {
+  const message = validators[fieldName](form.elements[fieldName].value);
   showFieldError(form, fieldName, message);
   return message === "";
 }
 
-// Valida todos los campos. Si alguno falla, enfoca el primero con error.
-function validateRegisterForm(form) {
-  const invalidFields = Object.keys(REGISTER_VALIDATORS)
-    .filter((fieldName) => !validateField(form, fieldName));
+// Valida todos los campos del mapa. Si alguno falla, enfoca el primero con error.
+function validateForm(form, validators) {
+  const invalidFields = Object.keys(validators)
+    .filter((fieldName) => !validateField(form, validators, fieldName));
 
   if (invalidFields.length > 0) {
     form.elements[invalidFields[0]].focus();
@@ -162,24 +163,28 @@ function validateRegisterForm(form) {
   return true;
 }
 
+// Validación en vivo: al salir de un campo se valida; mientras se corrige, el error se actualiza.
+function bindLiveValidation(form, validators) {
+  Object.keys(validators).forEach((fieldName) => {
+    const input = form.elements[fieldName];
+    input.addEventListener("blur", () => validateField(form, validators, fieldName));
+    input.addEventListener("input", () => {
+      if (input.getAttribute("aria-invalid") === "true") validateField(form, validators, fieldName);
+    });
+  });
+}
+
 /* ------------------------------------------------------------------
    3. FORMULARIO DE REGISTRO
 ------------------------------------------------------------------ */
 function initRegisterForm(form) {
-  Object.keys(REGISTER_VALIDATORS).forEach((fieldName) => {
-    const input = form.elements[fieldName];
-    // Al salir del campo se valida; al escribir, se quita el error mientras se corrige
-    input.addEventListener("blur", () => validateField(form, fieldName));
-    input.addEventListener("input", () => {
-      if (input.getAttribute("aria-invalid") === "true") validateField(form, fieldName);
-    });
-  });
+    bindLiveValidation(form, REGISTER_VALIDATORS);
 
     form.elements.birthDate.max = todayISO(); // el calendario ya no deja elegir días futuros
 
    form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!validateRegisterForm(form)) return;
+      if (!validateForm(form, REGISTER_VALIDATORS)) return;
 
     // Menor de edad: se avisa y se corta aquí. No se hace NINGUNA petición al servidor,
     // así que no se consulta ni se crea ningún usuario.
