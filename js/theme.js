@@ -15,6 +15,7 @@
     const label = button.querySelector("span");
     const sidebar = document.querySelector(".app-sidebar");
     const brand = sidebar && sidebar.querySelector(".sidebar-brand");
+    const landingHeader = document.querySelector(".landing-header");
     const mobile = window.matchMedia("(max-width: 767px)");
 
     function syncLabel() {
@@ -25,10 +26,16 @@
     }
 
     function placeButton() {
-      if (sidebar && brand && !mobile.matches) {
+      if (landingHeader) {
+        button.classList.remove("theme-toggle-floating");
+        button.classList.add("landing-theme-toggle");
+        landingHeader.append(button);
+      } else if (sidebar && brand && !mobile.matches) {
+        button.classList.remove("landing-theme-toggle");
         button.classList.remove("theme-toggle-floating");
         brand.insertAdjacentElement("afterend", button);
       } else {
+        button.classList.remove("landing-theme-toggle");
         button.classList.add("theme-toggle-floating");
         document.body.append(button);
       }
