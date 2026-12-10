@@ -7,6 +7,7 @@ const TYPE_LABELS = {
   withdrawal: "Retiro",
   transfer_in: "Transferencia recibida",
   transfer_out: "Transferencia enviada",
+  service_payment: "Pago de servicio",
   other: "Movimiento"
 };
 
@@ -42,7 +43,7 @@ function escapeHTML(value) {
 
 function normalizedType(transaction) {
   const type = String(transaction.type || "").toLowerCase();
-  if (type === "transfer_in" || type === "transfer_out") return type;
+  if (["transfer_in", "transfer_out", "service_payment"].includes(type)) return type;
 
   // Compatibilidad con movimientos semilla que describen transferencias
   // como depósitos/retiros mientras el módulo de operaciones adopta el contrato.

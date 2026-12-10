@@ -39,6 +39,7 @@ const MOVEMENT_TYPES = {
   withdrawal: { label: "Retiro", income: false },
   transfer_in: { label: "Transferencia recibida", income: true },
   transfer_out: { label: "Transferencia enviada", income: false },
+  service_payment: { label: "Pago de servicio", income: false },
 };
 
 // Ordena del más reciente al más antiguo
