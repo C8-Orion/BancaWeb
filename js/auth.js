@@ -247,3 +247,35 @@ function initRegisterForm(form) {
 // auth.js se carga también en login.html: solo se inicia si existe el formulario de registro
 const registerForm = document.querySelector("#register-form");
 if (registerForm) initRegisterForm(registerForm);
+
+/* ------------------------------------------------------------------
+   4. FORMULARIO DE INICIO DE SESIÓN
+------------------------------------------------------------------ */
+// En el login solo se exige que la contraseña no esté vacía. Las reglas de complejidad
+// aplican al crearla (registro), no al escribirla aquí.
+export function validateLoginPassword(value) {
+  if (!value) return "Ingresa tu contraseña.";
+  return "";
+}
+
+// Reutiliza validateEmail del registro para el formato del correo
+const LOGIN_VALIDATORS = {
+  email: validateEmail,
+  password: validateLoginPassword
+};
+
+function initLoginForm(form) {
+  bindLiveValidation(form, LOGIN_VALIDATORS);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault(); // evita la recarga con el correo y la contraseña en la URL
+    if (!validateForm(form, LOGIN_VALIDATORS)) return;
+
+    // TEMPORAL: en el siguiente commit aquí se autentica y se guarda la sesión.
+    console.info("[login] formulario válido");
+  });
+}
+
+// auth.js se carga en login.html y registro.html: cada formulario se inicia solo si existe
+const loginForm = document.querySelector("#login-form");
+if (loginForm) initLoginForm(loginForm);
