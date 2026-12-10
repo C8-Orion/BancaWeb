@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../js/theme.js"></script>
+<title>Cuentas | BancaWeb</title>
+  <link rel="stylesheet" href="../css/tailwind-built.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
+</head>
+<body>
+  <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:pb-0">
+        <aside class="app-sidebar" aria-label="Navegación principal">
+      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
+        <span class="sidebar-brand-mark" aria-hidden="true">b</span>
+        <span>Banca<span class="sidebar-brand-light">Web</span></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Secciones">
+        <a class="sidebar-link" href="./dashboard.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <span>Inicio</span>
+        </a>
+        <a class="sidebar-link" href="./accounts.html" aria-current="page">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <span>Cuentas</span>
+        </a>
+        <a class="sidebar-link" href="./operations.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <span>Operaciones</span>
+        </a>
+        <a class="sidebar-link" href="./history.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <span>Historial</span>
+        </a>
+        <a class="sidebar-link" href="./profile.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <span>Perfil</span>
+        </a>
+      </nav>
+    </aside>
+    <main class="min-w-0 px-4 py-6 md:px-6 lg:px-10 lg:py-8">
+      <div id="list-view">
+        <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">CUENTAS</p>
+            <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl">Mis cuentas</h1>
+            <p class="mt-2 text-sm text-nequi-muted">Consulta tus cuentas, abre una nueva o bloquea la que quieras proteger.</p>
+          </div>
+          <button type="button" id="new-account" class="inline-flex min-h-10 items-center justify-center rounded-xl bg-nequi-pink px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#bd006f]">Abrir cuenta nueva</button>
+        </header>
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" id="accounts" aria-live="polite">
+          <div class="history-feedback">Cargando cuentas…</div>
+        </section>
+      </div>
+
+      <div id="detail-view" hidden>
+        <a class="mb-4 inline-block text-sm font-semibold text-nequi-purple no-underline hover:text-nequi-pink" href="./accounts.html">← Volver a mis cuentas</a>
+        <section class="rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm animate__animated md:p-6" id="detail-card" aria-live="polite">
+          <div id="detail"></div>
+        </section>
+        <section class="mt-5 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6">
+          <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <h2 class="m-0 text-base font-bold text-nequi-purple">Movimientos de la cuenta</h2>
+              <p class="mt-1 text-xs text-nequi-muted">Del más reciente al más antiguo</p>
+            </div>
+          </div>
+          <div id="detail-transactions"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="../js/accounts.js"></script>
+</body>
+</html>

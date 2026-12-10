@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../js/theme.js"></script>
+<meta name="theme-color" content="#200043">
+  <title>Bolsillos y metas | BancaWeb</title>
+  <link rel="stylesheet" href="../css/tailwind-built.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="../js/pockets.js"></script>
+</head>
+<body>
+  <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
+        <aside class="app-sidebar" aria-label="Navegación principal">
+      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
+        <span class="sidebar-brand-mark" aria-hidden="true">b</span>
+        <span>Banca<span class="sidebar-brand-light">Web</span></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Secciones">
+        <a class="sidebar-link" href="./dashboard.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <span>Inicio</span>
+        </a>
+        <a class="sidebar-link" href="./accounts.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <span>Cuentas</span>
+        </a>
+        <a class="sidebar-link" href="./operations.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <span>Operaciones</span>
+        </a>
+        <a class="sidebar-link" href="./history.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <span>Historial</span>
+        </a>
+        <a class="sidebar-link" href="./profile.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <span>Perfil</span>
+        </a>
+      </nav>
+    </aside>
+    <main class="mx-auto w-full max-w-6xl px-4 py-6 pb-24 md:px-8 md:py-10">
+      <header class="mb-7">
+        <a class="mb-3 inline-block text-sm font-semibold text-nequi-purple no-underline hover:text-nequi-pink" href="./dashboard.html">← Volver al resumen</a>
+        <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">AHORRO A TU RITMO</p>
+        <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl">Bolsillos y metas</h1>
+        <p class="mt-2 max-w-2xl text-sm text-nequi-muted">Crea objetivos, registra aportes y sigue tu avance. Los aportes son un simulador de metas y no mueven el saldo de tus cuentas.</p>
+      </header>
+
+      <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-5 shadow-sm md:p-6" aria-labelledby="new-pocket-title">
+        <h2 class="m-0 text-base font-bold text-nequi-purple" id="new-pocket-title">Crear una meta</h2>
+        <form id="pocket-form" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="grid gap-1.5 sm:col-span-2"><label class="text-xs font-bold" for="pocket-name">Nombre de la meta</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="pocket-name" name="name" maxlength="48" placeholder="Viaje, computador…" required></div>
+          <div class="grid gap-1.5"><label class="text-xs font-bold" for="pocket-target">Monto objetivo (COP)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="pocket-target" name="targetAmount" type="number" min="10000" max="2000000000" step="10000" required></div>
+          <div class="grid gap-1.5"><label class="text-xs font-bold" for="pocket-date">Fecha objetivo (opcional)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="pocket-date" name="dueDate" type="date"></div>
+          <div class="sm:col-span-2 lg:col-span-4"><button class="min-h-11 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white transition hover:bg-[#bd006f]" type="submit">Crear bolsillo</button></div>
+        </form>
+      </section>
+
+      <section aria-labelledby="pockets-title">
+        <div class="mb-4 flex items-end justify-between gap-3"><div><h2 class="m-0 text-lg font-bold text-nequi-purple" id="pockets-title">Mis metas</h2><p class="mt-1 text-xs text-nequi-muted" id="pocket-count" aria-live="polite">Cargando metas…</p></div></div>
+        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3" id="pocket-list" aria-live="polite"><p class="text-sm text-nequi-muted">Cargando bolsillos…</p></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

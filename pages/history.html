@@ -3,110 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#200043">
+    <script src="../js/theme.js"></script>
+<meta name="theme-color" content="#200043">
   <title>Movimientos | BancaWeb</title>
-  <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/tailwind-built.css">
+  <link rel="stylesheet" href="../css/styles.css">
   <script type="module" src="../js/history.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="side-nav" aria-label="Navegación principal">
-      <a class="brand" href="./dashboard.html" aria-label="BancaWeb, inicio">
-        <span class="brand-mark">b</span><span>Banca<span class="brand-light">Web</span></span>
+  <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:pb-0">
+        <aside class="app-sidebar" aria-label="Navegación principal">
+      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
+        <span class="sidebar-brand-mark" aria-hidden="true">b</span>
+        <span>Banca<span class="sidebar-brand-light">Web</span></span>
       </a>
-      <nav>
-        <a href="./dashboard.html"><span aria-hidden="true">⌂</span>Inicio</a>
-        <a href="./accounts.html"><span aria-hidden="true">▣</span>Mis cuentas</a>
-        <a href="./operations.html"><span aria-hidden="true">↗</span>Operaciones</a>
-        <a href="./history.html" aria-current="page"><span aria-hidden="true">↕</span>Movimientos</a>
-        <a href="./profile.html"><span aria-hidden="true">◉</span>Mi perfil</a>
+      <nav class="sidebar-nav" aria-label="Secciones">
+        <a class="sidebar-link" href="./dashboard.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <span>Inicio</span>
+        </a>
+        <a class="sidebar-link" href="./accounts.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <span>Cuentas</span>
+        </a>
+        <a class="sidebar-link" href="./operations.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <span>Operaciones</span>
+        </a>
+        <a class="sidebar-link" href="./history.html" aria-current="page">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <span>Historial</span>
+        </a>
+        <a class="sidebar-link" href="./profile.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <span>Perfil</span>
+        </a>
       </nav>
     </aside>
 
-    <main class="app-main">
-      <header class="history-heading">
+    <main class="min-w-0 px-4 py-6 md:px-6 lg:px-10 lg:py-8">
+      <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="history-eyebrow">TU ACTIVIDAD</p>
-          <h1 class="page-heading">Movimientos</h1>
-          <p class="history-intro">Consulta y filtra los movimientos de tus cuentas.</p>
-          <p class="history-demo-note">Vista temporal con usuario demo cuando no hay sesión iniciada.</p>
+          <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">TU ACTIVIDAD</p>
+          <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl">Movimientos</h1>
+          <p class="mt-2 text-sm text-nequi-muted">Consulta y filtra los movimientos de tus cuentas.</p>
+          <p class="mt-2 text-xs text-nequi-muted">Vista temporal con usuario demo cuando no hay sesión iniciada.</p>
         </div>
-        <a class="button button-primary history-action" href="./operations.html">Nueva operación <span aria-hidden="true">→</span></a>
+        <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white no-underline shadow-sm transition hover:bg-[#bd006f]" href="./operations.html">Nueva operación <span aria-hidden="true">→</span></a>
       </header>
 
-      <section class="panel history-panel" aria-labelledby="filter-title">
-        <div class="history-panel-heading">
+      <section class="mb-5 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="filter-title">
+        <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h2 id="filter-title">Filtrar movimientos</h2>
-            <p>Combina los filtros para encontrar un movimiento.</p>
+            <h2 class="m-0 text-base font-bold text-nequi-purple" id="filter-title">Filtrar movimientos</h2>
+            <p class="mt-1 text-xs text-nequi-muted">Combina los filtros para encontrar un movimiento.</p>
           </div>
-          <button class="text-button" id="clear-filters" type="button">Limpiar filtros</button>
+          <button class="rounded-lg border-0 bg-transparent px-0 py-2 text-xs font-bold text-nequi-pink hover:underline" id="clear-filters" type="button">Limpiar filtros</button>
         </div>
 
-        <form id="history-filters" class="history-filters">
-          <div class="form-field">
-            <label for="account-filter">Cuenta</label>
-            <select id="account-filter" name="account" disabled>
+        <form id="history-filters" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="grid gap-1.5">
+            <label class="text-xs font-bold text-nequi-ink" for="account-filter">Cuenta</label>
+            <select class="min-h-11 w-full rounded-xl border border-nequi-border bg-white px-3 py-2 text-sm text-nequi-ink focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20 disabled:opacity-60" id="account-filter" name="account" disabled>
               <option value="">Todas mis cuentas</option>
             </select>
           </div>
-          <div class="form-field">
-            <label for="type-filter">Tipo de movimiento</label>
-            <select id="type-filter" name="type">
+          <div class="grid gap-1.5">
+            <label class="text-xs font-bold text-nequi-ink" for="type-filter">Tipo de movimiento</label>
+            <select class="min-h-11 w-full rounded-xl border border-nequi-border bg-white px-3 py-2 text-sm text-nequi-ink focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="type-filter" name="type">
               <option value="">Todos los movimientos</option>
               <option value="deposit">Depósitos</option>
               <option value="withdrawal">Retiros</option>
               <option value="transfer_in">Transferencias recibidas</option>
               <option value="transfer_out">Transferencias enviadas</option>
+              <option value="service_payment">Pagos de servicios</option>
             </select>
           </div>
-          <div class="form-field">
-            <label for="date-from">Desde</label>
-            <input id="date-from" name="dateFrom" type="date">
+          <div class="grid gap-1.5">
+            <label class="text-xs font-bold text-nequi-ink" for="date-from">Desde</label>
+            <input class="min-h-11 w-full rounded-xl border border-nequi-border bg-white px-3 py-2 text-sm text-nequi-ink focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="date-from" name="dateFrom" type="date">
           </div>
-          <div class="form-field">
-            <label for="date-to">Hasta</label>
-            <input id="date-to" name="dateTo" type="date">
+          <div class="grid gap-1.5">
+            <label class="text-xs font-bold text-nequi-ink" for="date-to">Hasta</label>
+            <input class="min-h-11 w-full rounded-xl border border-nequi-border bg-white px-3 py-2 text-sm text-nequi-ink focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="date-to" name="dateTo" type="date">
           </div>
         </form>
       </section>
 
-      <section class="panel history-results" aria-labelledby="results-title">
-        <div class="history-panel-heading results-heading">
+      <section class="rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="results-title">
+        <div class="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h2 id="results-title">Tu actividad reciente</h2>
-            <p id="result-count" class="result-count" aria-live="polite">Cargando movimientos…</p>
+            <h2 class="m-0 text-base font-bold text-nequi-purple" id="results-title">Tu actividad reciente</h2>
+            <p class="mt-1 text-xs text-nequi-muted" id="result-count" aria-live="polite">Cargando movimientos…</p>
           </div>
-          <span class="history-period">Valores en pesos colombianos</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs text-nequi-muted">Valores en pesos colombianos</span>
+            <button class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50" id="export-pdf" type="button" disabled>
+              <span aria-hidden="true">↓</span> Descargar PDF
+            </button>
+            <button class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50" id="export-csv" type="button" disabled>
+              <span aria-hidden="true">↓</span> Descargar CSV
+            </button>
+          </div>
         </div>
 
-        <div id="history-feedback" class="history-feedback" role="status" aria-live="polite" hidden></div>
-        <div class="table-scroll" id="history-table-wrap">
-          <table class="history-table">
-            <thead>
+        <div id="history-feedback" class="hidden rounded-xl bg-nequi-page px-4 py-5 text-center text-sm text-nequi-muted" role="status" aria-live="polite" hidden></div>
+        <div class="w-full overflow-x-auto" id="history-table-wrap">
+          <table class="w-full min-w-[680px] border-collapse text-left">
+            <thead class="text-nequi-muted">
               <tr>
-                <th scope="col">Fecha</th>
-                <th scope="col">Movimiento</th>
-                <th scope="col">Cuenta</th>
-                <th scope="col">Tipo</th>
-                <th scope="col" class="amount-column">Monto</th>
+                <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-[10px] font-bold uppercase tracking-wide" scope="col">Fecha</th>
+                <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-[10px] font-bold uppercase tracking-wide" scope="col">Movimiento</th>
+                <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-[10px] font-bold uppercase tracking-wide" scope="col">Cuenta</th>
+                <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-[10px] font-bold uppercase tracking-wide" scope="col">Tipo</th>
+                <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-right text-[10px] font-bold uppercase tracking-wide" scope="col">Monto</th>
               </tr>
             </thead>
             <tbody id="history-rows"></tbody>
           </table>
         </div>
 
-        <nav class="history-pagination" aria-label="Paginación del historial">
+        <nav class="mt-4 flex flex-col gap-3 border-t border-nequi-border pt-4 text-xs text-nequi-muted sm:flex-row sm:items-center sm:justify-between" aria-label="Paginación del historial">
           <span id="page-summary">Página 1 de 1</span>
-          <div class="pagination-actions">
-            <button class="pagination-button" id="previous-page" type="button" disabled aria-label="Página anterior">← Anterior</button>
-            <button class="pagination-button" id="next-page" type="button" disabled aria-label="Página siguiente">Siguiente →</button>
+          <div class="flex gap-2">
+            <button class="min-h-9 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none" id="previous-page" type="button" disabled aria-label="Página anterior">← Anterior</button>
+            <button class="min-h-9 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none" id="next-page" type="button" disabled aria-label="Página siguiente">Siguiente →</button>
           </div>
         </nav>
       </section>
-      <p class="history-disclaimer">Prototipo académico. Todos los datos son ficticios.</p>
+      <p class="mt-4 text-center text-[10px] text-nequi-muted">Prototipo académico. Todos los datos son ficticios.</p>
     </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 </body>
 </html>

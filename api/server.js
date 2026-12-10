@@ -15,6 +15,25 @@ if (volumePath && !fs.existsSync(databasePath)) {
 }
 
 const router = jsonServer.router(databasePath);
+const adminEmail = "admin@bancaweb.demo";
+const adminUser = {
+  name: "Administración BancaWeb",
+  document: "9000000000",
+  birthDate: "1990-01-01",
+  email: adminEmail,
+  phone: "3000000000",
+  password: "Admin1234*",
+  role: "admin",
+  status: "active",
+  createdAt: "2026-12-10T00:00:00.000Z"
+};
+const seededAdmin = router.db.get("users").find({ email: adminEmail }).value();
+if (!seededAdmin) {
+  const users = router.db.get("users").value() || [];
+  const nextId = users.reduce((maximum, user) => Math.max(maximum, Number(user.id) || 0), 0) + 1;
+  router.db.get("users").push({ ...adminUser, id: nextId }).write();
+}
+
 server.use(jsonServer.defaults());
 server.use(router);
 

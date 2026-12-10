@@ -1,4 +1,5 @@
 import { getAccountsByUser, getTransactionsByUser } from "./api.js";
+import { verifyActiveUser } from "./account-helpers.js";
 import { formatDate, formatMoney, readSession } from "./utils.js";
 
 const PAGE_SIZE = 10;
@@ -7,13 +8,11 @@ const TYPE_LABELS = {
   withdrawal: "Retiro",
   transfer_in: "Transferencia recibida",
   transfer_out: "Transferencia enviada",
+  service_payment: "Pago de servicio",
   other: "Movimiento"
 };
 
-// Acceso temporal para revisar el historial mientras se desarrolla el login.
-// Si hay una sesión real, se usa esa; de lo contrario, se carga el usuario demo.
-const DEMO_USER = { id: 1, name: "Laura Gómez", email: "laura@demo.com" };
-const session = readSession() || DEMO_USER;
+const session = readSession();
 const form = document.querySelector("#history-filters");
 const accountFilter = document.querySelector("#account-filter");
 const typeFilter = document.querySelector("#type-filter");
@@ -27,6 +26,8 @@ const pageSummary = document.querySelector("#page-summary");
 const previousButton = document.querySelector("#previous-page");
 const nextButton = document.querySelector("#next-page");
 const clearButton = document.querySelector("#clear-filters");
+const exportButton = document.querySelector("#export-csv");
+const exportPdfButton = document.querySelector("#export-pdf");
 
 let accounts = [];
 let transactions = [];
@@ -41,7 +42,7 @@ function escapeHTML(value) {
 
 function normalizedType(transaction) {
   const type = String(transaction.type || "").toLowerCase();
-  if (type === "transfer_in" || type === "transfer_out") return type;
+  if (["transfer_in", "transfer_out", "service_payment"].includes(type)) return type;
 
   // Compatibilidad con movimientos semilla que describen transferencias
   // como depósitos/retiros mientras el módulo de operaciones adopta el contrato.
@@ -71,13 +72,14 @@ function populateAccountFilter() {
 
 function showFeedback(message, { error = false } = {}) {
   feedbackElement.textContent = message;
-  feedbackElement.classList.toggle("error", error);
+  feedbackElement.className = error
+    ? "rounded-xl bg-red-50 px-4 py-5 text-center text-sm text-red-700"
+    : "rounded-xl bg-nequi-page px-4 py-5 text-center text-sm text-nequi-muted";
   feedbackElement.hidden = false;
 }
 
 function clearFeedback() {
   feedbackElement.hidden = true;
-  feedbackElement.classList.remove("error");
   feedbackElement.textContent = "";
 }
 
@@ -100,7 +102,9 @@ function renderRow(transaction) {
   const account = accountForTransaction(transaction);
   const isIncome = type === "deposit" || type === "transfer_in";
   const sign = isIncome ? "+" : "−";
-  const typeClass = isIncome ? "income" : "expense";
+  const typeClasses = isIncome
+    ? "bg-emerald-50 text-emerald-700"
+    : "bg-red-50 text-red-700";
   const label = TYPE_LABELS[type] || TYPE_LABELS.other;
   const description = transaction.description || label;
   const date = Number.isNaN(new Date(transaction.date).getTime())
@@ -108,13 +112,147 @@ function renderRow(transaction) {
     : formatDate(transaction.date, { dateStyle: "medium", timeStyle: "short" });
   const number = account?.number ? `••${String(account.number).slice(-4)}` : "Cuenta";
 
-  return `<tr>
-    <td>${escapeHTML(date)}</td>
-    <td class="movement-cell"><span class="movement-title">${escapeHTML(label)}</span><span class="movement-description" title="${escapeHTML(description)}">${escapeHTML(description)}</span></td>
-    <td><span class="account-number">${escapeHTML(number)}</span></td>
-    <td><span class="type-chip ${typeClass}">${escapeHTML(label)}</span></td>
-    <td class="amount-column ${isIncome ? "amount-in" : "amount-out"}">${sign}${escapeHTML(formatMoney(transaction.amount))}</td>
+  return `<tr class="border-b border-nequi-border last:border-0">
+    <td class="whitespace-nowrap px-2.5 py-3 text-xs text-nequi-muted">${escapeHTML(date)}</td>
+    <td class="px-2.5 py-3"><span class="block text-xs font-bold text-nequi-ink">${escapeHTML(label)}</span><span class="mt-0.5 block max-w-64 truncate text-[11px] text-nequi-muted" title="${escapeHTML(description)}">${escapeHTML(description)}</span></td>
+    <td class="whitespace-nowrap px-2.5 py-3 text-xs text-nequi-muted">${escapeHTML(number)}</td>
+    <td class="px-2.5 py-3"><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${typeClasses}">${escapeHTML(label)}</span></td>
+    <td class="whitespace-nowrap px-2.5 py-3 text-right text-xs font-bold ${isIncome ? "text-emerald-700" : "text-red-700"}">${sign}${escapeHTML(formatMoney(transaction.amount))}</td>
   </tr>`;
+}
+
+function csvCell(value) {
+  let text = String(value ?? "");
+  if (/^[=+@\-\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function exportFilteredTransactions() {
+  const headers = ["Fecha", "Tipo", "Descripción", "Cuenta", "Dirección", "Monto COP"];
+  const rows = filteredTransactions.map((transaction) => {
+    const type = normalizedType(transaction);
+    const account = accountForTransaction(transaction);
+    const date = new Date(transaction.date);
+    const isIncome = type === "deposit" || type === "transfer_in";
+    return [
+      Number.isNaN(date.getTime()) ? "" : date.toISOString(),
+      TYPE_LABELS[type] || TYPE_LABELS.other,
+      transaction.description || TYPE_LABELS[type] || TYPE_LABELS.other,
+      account?.number || "",
+      isIncome ? "Ingreso" : "Gasto",
+      Number(transaction.amount) || 0
+    ];
+  });
+  const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+  const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `bancaweb-movimientos-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function pdfDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? "Fecha no disponible"
+    : formatDate(value, { dateStyle: "medium", timeStyle: "short" });
+}
+
+function exportFilteredTransactionsPdf() {
+  const JsPDF = window.jspdf?.jsPDF;
+  if (!JsPDF) {
+    showFeedback("No se pudo preparar el PDF. Recarga la página e inténtalo de nuevo.", { error: true });
+    return;
+  }
+
+  const documentPdf = new JsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+  const pageWidth = documentPdf.internal.pageSize.getWidth();
+  const pageHeight = documentPdf.internal.pageSize.getHeight();
+  const margin = 14;
+  const columns = [
+    { title: "Fecha", x: margin, width: 39 },
+    { title: "Movimiento", x: 55, width: 35 },
+    { title: "Descripción", x: 93, width: 105 },
+    { title: "Cuenta", x: 201, width: 29 },
+    { title: "Dirección", x: 232, width: 24 },
+    { title: "Monto (COP)", x: 258, width: pageWidth - margin - 258 }
+  ];
+  const activeFilters = [];
+  if (accountFilter.value) {
+    const account = accounts.find((item) => String(item.id) === accountFilter.value);
+    if (account) activeFilters.push(`Cuenta: ${accountLabel(account)}`);
+  }
+  if (typeFilter.value) activeFilters.push(`Tipo: ${TYPE_LABELS[typeFilter.value] || typeFilter.value}`);
+  if (fromFilter.value) activeFilters.push(`Desde: ${fromFilter.value}`);
+  if (toFilter.value) activeFilters.push(`Hasta: ${toFilter.value}`);
+
+  const drawTableHeader = (y) => {
+    documentPdf.setFillColor(245, 240, 248);
+    documentPdf.rect(margin, y - 5, pageWidth - margin * 2, 9, "F");
+    documentPdf.setFont("helvetica", "bold");
+    documentPdf.setFontSize(8);
+    documentPdf.setTextColor(64, 35, 82);
+    columns.forEach((column) => documentPdf.text(column.title, column.x, y));
+    documentPdf.setFont("helvetica", "normal");
+    return y + 8;
+  };
+  const drawPageHeading = (continued = false) => {
+    documentPdf.setTextColor(45, 0, 78);
+    documentPdf.setFont("helvetica", "bold");
+    documentPdf.setFontSize(18);
+    documentPdf.text(continued ? "Extracto de movimientos (continuación)" : "Extracto de movimientos", margin, 17);
+    documentPdf.setFont("helvetica", "normal");
+    documentPdf.setFontSize(9);
+    documentPdf.setTextColor(100, 92, 108);
+    documentPdf.text(`Generado: ${formatDate(new Date(), { dateStyle: "long" })}`, margin, 24);
+    documentPdf.text(`Registros: ${filteredTransactions.length}`, margin, 30);
+    if (!continued) {
+      const filterText = activeFilters.length ? activeFilters.join(" · ") : "Filtros: ninguno";
+      const filterLines = documentPdf.splitTextToSize(filterText, pageWidth - margin * 2);
+      documentPdf.text(filterLines, margin, 36);
+      return 42 + (filterLines.length - 1) * 4;
+    }
+    return 26;
+  };
+
+  let y = drawTableHeader(drawPageHeading());
+  filteredTransactions.forEach((transaction) => {
+    const type = normalizedType(transaction);
+    const account = accountForTransaction(transaction);
+    const income = type === "deposit" || type === "transfer_in";
+    const description = transaction.description || TYPE_LABELS[type] || TYPE_LABELS.other;
+    const values = [
+      pdfDate(transaction.date),
+      TYPE_LABELS[type] || TYPE_LABELS.other,
+      description,
+      account?.number ? `••${String(account.number).slice(-4)}` : "Cuenta",
+      income ? "Ingreso" : "Egreso",
+      formatMoney(transaction.amount)
+    ];
+    const wrapped = values.map((value, index) => documentPdf.splitTextToSize(String(value), columns[index].width - 2));
+    const rowHeight = Math.max(7, ...wrapped.map((lines) => lines.length * 4)) + 2;
+    if (y + rowHeight > pageHeight - 14) {
+      documentPdf.addPage();
+      y = drawTableHeader(drawPageHeading(true));
+    }
+
+    documentPdf.setFontSize(8);
+    documentPdf.setTextColor(45, 38, 51);
+    wrapped.forEach((lines, index) => {
+      if (index === 5) {
+        documentPdf.text(lines, columns[index].x + columns[index].width, y, { align: "right" });
+      } else {
+        documentPdf.text(lines, columns[index].x, y);
+      }
+    });
+    documentPdf.setDrawColor(231, 224, 235);
+    documentPdf.line(margin, y + rowHeight - 3, pageWidth - margin, y + rowHeight - 3);
+    y += rowHeight;
+  });
+
+  documentPdf.save(`bancaweb-extracto-${new Date().toISOString().slice(0, 10)}.pdf`);
 }
 
 function renderPage() {
@@ -130,6 +268,8 @@ function renderPage() {
   pageSummary.textContent = `Página ${currentPage} de ${totalPages}`;
   previousButton.disabled = currentPage <= 1;
   nextButton.disabled = currentPage >= totalPages;
+  exportButton.disabled = filteredTransactions.length === 0;
+  exportPdfButton.disabled = filteredTransactions.length === 0;
   tableWrap.hidden = filteredTransactions.length === 0;
 
   if (filteredTransactions.length === 0) {
@@ -150,6 +290,8 @@ function applyFilters() {
     pageSummary.textContent = "Página 1 de 1";
     previousButton.disabled = true;
     nextButton.disabled = true;
+    exportButton.disabled = true;
+    exportPdfButton.disabled = true;
     tableWrap.hidden = true;
     showFeedback("La fecha inicial debe ser anterior o igual a la fecha final.", { error: true });
     return;
@@ -162,13 +304,12 @@ function applyFilters() {
 
 async function loadHistory() {
   if (!session?.id) {
-    showFeedback("No encontramos un usuario de prueba válido para cargar el historial.", { error: true });
-    countElement.textContent = "No se pudo identificar al usuario";
-    tableWrap.hidden = true;
+    window.location.replace("./login.html");
     return;
   }
 
   try {
+    if (!await verifyActiveUser(session.id)) return;
     [accounts, transactions] = await Promise.all([
       getAccountsByUser(session.id),
       getTransactionsByUser(session.id)
@@ -202,5 +343,7 @@ nextButton.addEventListener("click", () => {
     renderPage();
   }
 });
+exportButton.addEventListener("click", exportFilteredTransactions);
+exportPdfButton.addEventListener("click", exportFilteredTransactionsPdf);
 
 loadHistory();

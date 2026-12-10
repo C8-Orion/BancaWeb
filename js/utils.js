@@ -19,12 +19,13 @@ export function readSession() {
 }
 
 export function saveSession(user) {
-  const { id, name, email } = user;
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ id, name, email }));
+  const { id, name, email, role } = user;
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ id, name, email, role }));
 }
 
 export function clearSession() {
   localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
 }
 
 export function requireSession() {

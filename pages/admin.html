@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../js/theme.js"></script>
+<meta name="theme-color" content="#200043">
+  <title>Administración | BancaWeb</title>
+  <link rel="stylesheet" href="../css/tailwind-built.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="../js/admin.js"></script>
+</head>
+<body>
+  <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
+        <aside class="app-sidebar" aria-label="Navegación principal">
+      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
+        <span class="sidebar-brand-mark" aria-hidden="true">b</span>
+        <span>Banca<span class="sidebar-brand-light">Web</span></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Secciones">
+        <a class="sidebar-link" href="./dashboard.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <span>Inicio</span>
+        </a>
+        <a class="sidebar-link" href="./accounts.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <span>Cuentas</span>
+        </a>
+        <a class="sidebar-link" href="./operations.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <span>Operaciones</span>
+        </a>
+        <a class="sidebar-link" href="./history.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <span>Historial</span>
+        </a>
+        <a class="sidebar-link" href="./profile.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <span>Perfil</span>
+        </a>
+      </nav>
+    </aside>
+    <main id="admin-panel" class="mx-auto w-full max-w-7xl px-4 py-6 pb-24 md:px-8 md:py-10" hidden>
+      <header class="mb-6">
+        <a class="mb-3 inline-block text-sm font-semibold text-nequi-purple no-underline hover:text-nequi-pink" href="./dashboard.html">← Volver al resumen</a>
+        <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">ADMINISTRACIÓN</p>
+        <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl">Panel de administración</h1>
+        <p class="mt-2 text-sm text-nequi-muted">Administra los clientes y consulta todas las transacciones.</p>
+        <button class="mt-4 min-h-10 rounded-xl border border-nequi-border px-4 text-sm font-bold text-nequi-purple hover:border-nequi-pink hover:text-nequi-pink" id="admin-logout" type="button">Cerrar sesión</button>
+      </header>
+
+      <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="clients-title">
+        <div class="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><h2 class="m-0 text-lg font-bold text-nequi-purple" id="clients-title">Clientes</h2><p class="mt-1 text-xs text-nequi-muted" id="client-count" aria-live="polite">Cargando clientes…</p></div><input class="min-h-10 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="client-search" type="search" placeholder="Buscar nombre o correo" aria-label="Buscar clientes"></div>
+        <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3" id="client-list" aria-live="polite"></div>
+      </section>
+
+      <section class="rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="transactions-title">
+        <div class="mb-4"><h2 class="m-0 text-lg font-bold text-nequi-purple" id="transactions-title">Todas las transacciones</h2><p class="mt-1 text-xs text-nequi-muted" id="transaction-count" aria-live="polite">Cargando movimientos…</p></div>
+        <div class="w-full overflow-x-auto"><table class="w-full min-w-[760px] border-collapse text-left"><thead class="text-nequi-muted"><tr><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase">Fecha</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase">Cliente</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase">Movimiento</th><th class="border-b border-nequi-border px-3 py-3 text-right text-[10px] font-bold uppercase">Monto</th></tr></thead><tbody id="transaction-list"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

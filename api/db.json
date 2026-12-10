@@ -1,8 +1,16 @@
 {
   "users": [
-    { "id": 1, "name": "Laura Gómez", "document": "1000000001", "birthDate": "1998-05-14", "email": "laura@demo.com", "phone": "3000000001", "password": "Demo1234*", "role": "client", "createdAt": "2026-11-20T10:00:00.000Z" },
-    { "id": 2, "name": "Mateo Ruiz", "document": "1000000002", "birthDate": "2000-08-22", "email": "mateo@demo.com", "phone": "3000000002", "password": "Demo1234*", "role": "client", "createdAt": "2026-11-21T10:00:00.000Z" },
-    { "id": 3, "name": "Sofía Torres", "document": "1000000003", "birthDate": "2012-04-10", "email": "menor@demo.com", "phone": "3000000003", "password": "Demo1234*", "role": "client", "createdAt": "2026-11-22T10:00:00.000Z" }
+    { "id": 1, "name": "Laura Gómez", "document": "1000000001", "birthDate": "1998-05-14", "email": "laura@demo.com", "phone": "3000000001", "password": "Demo1234*", "role": "client", "status": "active", "createdAt": "2026-11-20T10:00:00.000Z" },
+    { "id": 2, "name": "Mateo Ruiz", "document": "1000000002", "birthDate": "2000-08-22", "email": "mateo@demo.com", "phone": "3000000002", "password": "Demo1234*", "role": "client", "status": "active", "createdAt": "2026-11-21T10:00:00.000Z" },
+    { "id": 3, "name": "Sofía Torres", "document": "1000000003", "birthDate": "2012-04-10", "email": "menor@demo.com", "phone": "3000000003", "password": "Demo1234*", "role": "client", "status": "active", "createdAt": "2026-11-22T10:00:00.000Z" },
+    { "id": 4, "name": "Administración BancaWeb", "document": "9000000000", "birthDate": "1990-01-01", "email": "admin@bancaweb.demo", "phone": "3000000000", "password": "Admin1234*", "role": "admin", "status": "active", "createdAt": "2026-12-10T00:00:00.000Z" }
+  ],
+  "pockets": [],
+  "services": [
+    { "id": "energia", "name": "Energía Hogar", "category": "Servicios públicos", "referenceLabel": "Número de contrato" },
+    { "id": "agua", "name": "Acueducto y Aseo", "category": "Servicios públicos", "referenceLabel": "Número de cuenta" },
+    { "id": "internet", "name": "Internet Fibra", "category": "Hogar", "referenceLabel": "Número de cliente" },
+    { "id": "movil", "name": "Plan móvil", "category": "Telefonía", "referenceLabel": "Número de línea" }
   ],
   "accounts": [
     { "id": 1, "userId": 1, "number": "4001234567", "type": "savings", "balance": 1950000, "status": "active", "createdAt": "2026-11-20T10:05:00.000Z" },

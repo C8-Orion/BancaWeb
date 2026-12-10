@@ -3,7 +3,7 @@ import { calculateAge, saveSession } from "./utils.js"; // utilidades compartida
 
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
-// Commit actual: solo validaciones del registro. Duplicados y guardado llegan en los siguientes commits.
+// El registro crea clientes y el inicio de sesión redirige según el rol guardado en la API.
 
 /* ------------------------------------------------------------------
    1. REGLAS DE VALIDACIÓN
@@ -115,6 +115,7 @@ function buildNewUser(form) {
     phone: form.elements.phone.value.trim(),
     password: form.elements.password.value,                     // prototipo académico: texto plano
     role: "client",                                             // todo registro público es cliente
+    status: "active",
     createdAt: new Date().toISOString()
   };
 }
@@ -301,10 +302,18 @@ function initLoginForm(form) {
         return; // el finally reactiva el botón
       }
 
+      // Cuenta bloqueada por el administrador (campo status, que llegó con main).
+      // Se revisa DESPUÉS de validar la contraseña: así no se revela si un correo existe.
+      if (user.status === "blocked") {
+        setFormError(form, "Tu usuario está bloqueado. Comunícate con soporte.");
+        return; // el finally reactiva el botón
+      }
+
       saveSession(user); // guarda solo { id, name, email } en localStorage
       loggedIn = true;
-      // replace (en vez de href) para que "Atrás" no devuelva al login
-      window.location.replace("./dashboard.html");
+      // El rol decide el destino: el admin va al panel y el cliente, al dashboard.
+      // replace (en vez de href) para que "Atrás" no devuelva al login.
+      window.location.replace(user.role === "admin" ? "./admin.html" : "./dashboard.html");
     } catch (error) {
       // Servidor caído o sin conexión
       console.error(error);

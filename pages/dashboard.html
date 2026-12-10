@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../js/theme.js"></script>
+<title>Inicio | BancaWeb</title>
+  <link rel="stylesheet" href="../css/tailwind-built.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
+</head>
+<body>
+  <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:pb-0">
+        <aside class="app-sidebar" aria-label="Navegación principal">
+      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
+        <span class="sidebar-brand-mark" aria-hidden="true">b</span>
+        <span>Banca<span class="sidebar-brand-light">Web</span></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Secciones">
+        <a class="sidebar-link" href="./dashboard.html" aria-current="page">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <span>Inicio</span>
+        </a>
+        <a class="sidebar-link" href="./accounts.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <span>Cuentas</span>
+        </a>
+        <a class="sidebar-link" href="./operations.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <span>Operaciones</span>
+        </a>
+        <a class="sidebar-link" href="./history.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <span>Historial</span>
+        </a>
+        <a class="sidebar-link" href="./profile.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <span>Perfil</span>
+        </a>
+      </nav>
+    </aside>
+    <main class="min-w-0 px-4 py-6 md:px-6 lg:px-10 lg:py-8">
+      <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">RESUMEN</p>
+          <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl" id="greeting">Hola</h1>
+          <p class="mt-2 text-sm text-nequi-muted">Así están tus finanzas hoy.</p>
+        </div>
+        <a class="inline-flex min-h-10 items-center justify-center rounded-xl bg-nequi-pink px-4 text-sm font-bold text-white no-underline shadow-sm transition hover:bg-[#bd006f]" href="./accounts.html">Ver mis cuentas</a>
+      </header>
+
+      <section class="mb-6 grid gap-1.5 rounded-card bg-gradient-to-r from-[#300057] via-[#82006e] to-[#d50082] px-6 py-6 text-white shadow-lg animate__animated animate__fadeIn" aria-label="Saldo total">
+        <span class="text-sm opacity-90">Saldo total</span>
+        <strong class="text-3xl font-extrabold tracking-tight md:text-4xl" id="total-balance">…</strong>
+        <small class="text-xs opacity-90" id="account-count"></small>
+      </section>
+
+      <h2 class="mb-3 text-lg font-bold text-nequi-purple">Mis cuentas</h2>
+      <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3" id="accounts" aria-live="polite">
+        <div class="history-feedback">Cargando cuentas…</div>
+      </section>
+
+      <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="cashflow-title">
+        <div class="mb-4">
+          <h2 class="m-0 text-base font-bold text-nequi-purple" id="cashflow-title">Ingresos y gastos</h2>
+          <p class="mt-1 text-xs text-nequi-muted">Comparativo de los últimos seis meses</p>
+        </div>
+        <div class="relative h-64 w-full md:h-72">
+          <canvas id="cashflow-chart" aria-label="Gráfica de ingresos y gastos por mes" role="img"></canvas>
+        </div>
+        <p class="sr-only" id="cashflow-summary" aria-live="polite"></p>
+      </section>
+
+      <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="tools-title">
+        <h2 class="m-0 text-base font-bold text-nequi-purple" id="tools-title">Herramientas</h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <a class="rounded-xl border border-nequi-border p-4 text-nequi-ink no-underline transition hover:border-nequi-pink hover:bg-nequi-lilac" href="./simulator.html">
+            <span class="block text-sm font-bold text-nequi-purple">Simulador de crédito y CDT</span>
+            <span class="mt-1 block text-xs text-nequi-muted">Calcula cuotas o rendimientos estimados.</span>
+          </a>
+          <a class="rounded-xl border border-nequi-border p-4 text-nequi-ink no-underline transition hover:border-nequi-pink hover:bg-nequi-lilac" href="./pockets.html">
+            <span class="block text-sm font-bold text-nequi-purple">Bolsillos y metas</span>
+            <span class="mt-1 block text-xs text-nequi-muted">Organiza objetivos y registra tus aportes.</span>
+          </a>
+          <a class="rounded-xl border border-nequi-border p-4 text-nequi-ink no-underline transition hover:border-nequi-pink hover:bg-nequi-lilac" href="./services.html">
+            <span class="block text-sm font-bold text-nequi-purple">Pago de servicios</span>
+            <span class="mt-1 block text-xs text-nequi-muted">Consulta el catálogo y registra un pago.</span>
+          </a>
+          <a class="hidden rounded-xl border border-nequi-border p-4 text-nequi-ink no-underline transition hover:border-nequi-pink hover:bg-nequi-lilac" id="admin-shortcut" href="./admin.html">
+            <span class="block text-sm font-bold text-nequi-purple">Panel de administración</span>
+            <span class="mt-1 block text-xs text-nequi-muted">Clientes, estados y transacciones de demo.</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="mb-5 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6">
+        <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="m-0 text-base font-bold text-nequi-purple">Últimos movimientos</h2>
+            <p class="mt-1 text-xs text-nequi-muted">Tus 5 movimientos más recientes</p>
+          </div>
+          <a class="text-sm font-semibold text-nequi-purple no-underline hover:text-nequi-pink" href="./history.html">Ver historial</a>
+        </div>
+        <div id="recent" aria-live="polite">
+          <div class="history-feedback">Cargando movimientos…</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

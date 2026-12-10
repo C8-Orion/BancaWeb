@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../js/theme.js"></script>
+<meta name="theme-color" content="#200043">
+  <title>Pago de servicios | BancaWeb</title>
+  <link rel="stylesheet" href="../css/tailwind-built.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="../js/services.js"></script>
+</head>
+<body>
+  <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
+        <aside class="app-sidebar" aria-label="Navegación principal">
+      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
+        <span class="sidebar-brand-mark" aria-hidden="true">b</span>
+        <span>Banca<span class="sidebar-brand-light">Web</span></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Secciones">
+        <a class="sidebar-link" href="./dashboard.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <span>Inicio</span>
+        </a>
+        <a class="sidebar-link" href="./accounts.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <span>Cuentas</span>
+        </a>
+        <a class="sidebar-link" href="./operations.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <span>Operaciones</span>
+        </a>
+        <a class="sidebar-link" href="./history.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <span>Historial</span>
+        </a>
+        <a class="sidebar-link" href="./profile.html">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <span>Perfil</span>
+        </a>
+      </nav>
+    </aside>
+    <main class="mx-auto w-full max-w-5xl px-4 py-6 pb-24 md:px-8 md:py-10">
+      <header class="mb-7">
+        <a class="mb-3 inline-block text-sm font-semibold text-nequi-purple no-underline hover:text-nequi-pink" href="./dashboard.html">← Volver al resumen</a>
+        <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">PAGOS</p>
+        <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl">Pago de servicios</h1>
+        <p class="mt-2 max-w-2xl text-sm text-nequi-muted">Elige un servicio del catálogo, selecciona una cuenta e ingresa el valor ficticio de la factura.</p>
+      </header>
+
+      <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <section class="rounded-card border border-nequi-border bg-nequi-surface p-5 shadow-sm md:p-7" aria-labelledby="payment-title">
+          <h2 class="m-0 text-lg font-bold text-nequi-purple" id="payment-title">Datos del pago</h2>
+          <form class="mt-5 grid gap-4" id="service-payment-form">
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="service">Servicio</label><select class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="service" name="serviceId" required><option value="">Cargando catálogo…</option></select></div>
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="reference" id="reference-label">Referencia del servicio</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="reference" name="reference" maxlength="32" autocomplete="off" placeholder="Ingresa la referencia" required></div>
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="account">Pagar desde</label><select class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="account" name="accountId" required><option value="">Cargando cuentas…</option></select></div>
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="amount">Valor a pagar (COP)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="amount" name="amount" type="number" min="1000" max="2000000000" step="1000" placeholder="0" required></div>
+            <p class="text-xs text-nequi-muted">El pago se registra en el historial y reduce el saldo disponible de la cuenta.</p>
+            <button class="min-h-11 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white transition hover:bg-[#bd006f] disabled:cursor-not-allowed disabled:opacity-50" id="pay-button" type="submit" disabled>Pagar servicio</button>
+          </form>
+        </section>
+        <aside class="h-fit rounded-card bg-nequi-purple p-5 text-white" aria-labelledby="catalog-title">
+          <h2 class="m-0 text-base font-bold" id="catalog-title">Catálogo disponible</h2>
+          <p class="mt-1 text-xs text-nequi-lilac">Servicios de demostración</p>
+          <ul class="mt-4 grid gap-3 text-sm" id="service-catalog"><li class="text-xs text-nequi-lilac">Cargando servicios…</li></ul>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

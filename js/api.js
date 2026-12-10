@@ -27,6 +27,11 @@ export const getUserById = (id) => request(`/users/${encodeURIComponent(id)}`);
 export const createUser = (user) => request("/users", { method: "POST", body: JSON.stringify(user) });
 export const updateUser = (id, changes) => request(`/users/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(changes) });
 
+export const getPockets = (filters) => request(`/pockets${queryString(filters)}`);
+export const createPocket = (pocket) => request("/pockets", { method: "POST", body: JSON.stringify(pocket) });
+export const updatePocket = (id, changes) => request(`/pockets/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(changes) });
+export const getServices = () => request("/services");
+
 export const getAccounts = (filters) => request(`/accounts${queryString(filters)}`);
 export const getAccountById = (id) => request(`/accounts/${encodeURIComponent(id)}`);
 export const getAccountByNumber = async (number) => {
