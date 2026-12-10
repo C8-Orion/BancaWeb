@@ -55,10 +55,11 @@ export function showError(message) {
   });
 }
 
-// Chip de estado: usa las clases .type-chip .income / .expense de styles.css
+// Chip de estado con utilidades de Tailwind
 export function statusChip(account) {
   const blocked = account.status === "blocked";
-  return `<span class="type-chip ${blocked ? "expense" : "income"}">${blocked ? "Bloqueada" : "Activa"}</span>`;
+  const color = blocked ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700";
+  return `<span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${color}">${blocked ? "Bloqueada" : "Activa"}</span>`;
 }
 
 // Tarjeta de una cuenta (se usa con accounts.map(accountCard))
@@ -70,7 +71,7 @@ export function accountCard(account) {
         <span class="text-sm font-extrabold text-nequi-purple">Cuenta ${ACCOUNT_TYPES[account.type]}</span>
         ${statusChip(account)}
       </div>
-      <p class="account-number mt-1.5 text-xs">${maskNumber(account.number)}</p>
+      <p class="mt-1.5 text-xs text-nequi-muted">${maskNumber(account.number)}</p>
       <p class="mb-1 mt-5 text-xs text-nequi-muted">Saldo disponible</p>
       <p class="m-0 text-2xl font-extrabold tracking-tight text-nequi-purple">${formatMoney(account.balance)}</p>
     </a>`;
@@ -79,7 +80,7 @@ export function accountCard(account) {
 // Tabla de movimientos: reutiliza el diseño de la tabla del historial
 export function transactionsTable(transactions, accounts) {
   if (transactions.length === 0) {
-    return `<div class="history-feedback">Todavía no hay movimientos.</div>`;
+    return `<div class="rounded-xl bg-nequi-page px-4 py-5 text-center text-sm text-nequi-muted">Todavía no hay movimientos.</div>`;
   }
 
   let rows = "";
@@ -87,30 +88,30 @@ export function transactionsTable(transactions, accounts) {
     const type = MOVEMENT_TYPES[t.type] ?? { label: t.type, income: false };
     const account = accounts.find((a) => a.id === t.accountId);
     rows += `
-      <tr>
-        <td>${formatDate(t.date)}</td>
-        <td class="movement-cell">
-          <span class="movement-title">${type.label}</span>
-          <span class="movement-description">${t.description ?? ""}</span>
+      <tr class="border-b border-nequi-border last:border-0">
+        <td class="whitespace-nowrap px-2.5 py-3 text-xs text-nequi-muted">${formatDate(t.date)}</td>
+        <td class="px-2.5 py-3">
+          <span class="block text-xs font-bold text-nequi-ink">${type.label}</span>
+          <span class="mt-0.5 block max-w-64 truncate text-[11px] text-nequi-muted">${t.description ?? ""}</span>
         </td>
-        <td class="account-number">${account ? maskNumber(account.number) : "—"}</td>
-        <td><span class="type-chip ${type.income ? "income" : "expense"}">${type.income ? "Ingreso" : "Egreso"}</span></td>
-        <td class="amount-column ${type.income ? "amount-in" : "amount-out"}">
+        <td class="whitespace-nowrap px-2.5 py-3 text-xs text-nequi-muted">${account ? maskNumber(account.number) : "—"}</td>
+        <td class="px-2.5 py-3"><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${type.income ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}">${type.income ? "Ingreso" : "Egreso"}</span></td>
+        <td class="whitespace-nowrap px-2.5 py-3 text-right text-xs font-bold ${type.income ? "text-emerald-700" : "text-red-700"}">
           ${type.income ? "+" : "−"}${formatMoney(t.amount)}
         </td>
       </tr>`;
   }
 
   return `
-    <div class="table-scroll">
-      <table class="history-table">
-        <thead>
+    <div class="w-full overflow-x-auto">
+      <table class="w-full min-w-[680px] border-collapse text-left">
+        <thead class="text-nequi-muted">
           <tr>
-            <th>Fecha</th>
-            <th>Movimiento</th>
-            <th>Cuenta</th>
-            <th>Tipo</th>
-            <th class="amount-column">Monto</th>
+            <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-[10px] font-bold uppercase tracking-wide">Fecha</th>
+            <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-[10px] font-bold uppercase tracking-wide">Movimiento</th>
+            <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-[10px] font-bold uppercase tracking-wide">Cuenta</th>
+            <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-[10px] font-bold uppercase tracking-wide">Tipo</th>
+            <th class="whitespace-nowrap border-b border-nequi-border px-2.5 py-3 text-right text-[10px] font-bold uppercase tracking-wide">Monto</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
