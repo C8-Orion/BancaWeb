@@ -1,342 +1,45 @@
 {
   "users": [
-    {
-      "id": 1,
-      "name": "Laura Gómez",
-      "document": "1000000001",
-      "birthDate": "1998-05-14",
-      "email": "laura@demo.com",
-      "phone": "3000000001",
-      "password": "Demo1234*",
-      "role": "client",
-      "createdAt": "2026-11-20T10:00:00.000Z"
-    },
-    {
-      "id": 2,
-      "name": "Mateo Ruiz",
-      "document": "1000000002",
-      "birthDate": "2000-08-22",
-      "email": "mateo@demo.com",
-      "phone": "3000000002",
-      "password": "Demo1234*",
-      "role": "client",
-      "createdAt": "2026-11-21T10:00:00.000Z"
-    },
-    {
-      "id": 3,
-      "name": "Sofía Torres",
-      "document": "1000000003",
-      "birthDate": "2012-04-10",
-      "email": "menor@demo.com",
-      "phone": "3000000003",
-      "password": "Demo1234*",
-      "role": "client",
-      "createdAt": "2026-11-22T10:00:00.000Z"
-    }
+    { "id": 1, "name": "Laura Gómez", "document": "1000000001", "birthDate": "1998-05-14", "email": "laura@demo.com", "phone": "3000000001", "password": "Demo1234*", "role": "client", "createdAt": "2026-11-20T10:00:00.000Z" },
+    { "id": 2, "name": "Mateo Ruiz", "document": "1000000002", "birthDate": "2000-08-22", "email": "mateo@demo.com", "phone": "3000000002", "password": "Demo1234*", "role": "client", "createdAt": "2026-11-21T10:00:00.000Z" },
+    { "id": 3, "name": "Sofía Torres", "document": "1000000003", "birthDate": "2012-04-10", "email": "menor@demo.com", "phone": "3000000003", "password": "Demo1234*", "role": "client", "createdAt": "2026-11-22T10:00:00.000Z" }
   ],
   "pockets": [],
   "services": [
-    {
-      "id": "energia",
-      "name": "Energía Hogar",
-      "category": "Servicios públicos",
-      "referenceLabel": "Número de contrato"
-    },
-    {
-      "id": "agua",
-      "name": "Acueducto y Aseo",
-      "category": "Servicios públicos",
-      "referenceLabel": "Número de cuenta"
-    },
-    {
-      "id": "internet",
-      "name": "Internet Fibra",
-      "category": "Hogar",
-      "referenceLabel": "Número de cliente"
-    },
-    {
-      "id": "movil",
-      "name": "Plan móvil",
-      "category": "Telefonía",
-      "referenceLabel": "Número de línea"
-    }
+    { "id": "energia", "name": "Energía Hogar", "category": "Servicios públicos", "referenceLabel": "Número de contrato" },
+    { "id": "agua", "name": "Acueducto y Aseo", "category": "Servicios públicos", "referenceLabel": "Número de cuenta" },
+    { "id": "internet", "name": "Internet Fibra", "category": "Hogar", "referenceLabel": "Número de cliente" },
+    { "id": "movil", "name": "Plan móvil", "category": "Telefonía", "referenceLabel": "Número de línea" }
   ],
   "accounts": [
-    {
-      "id": 1,
-      "userId": 1,
-      "number": "4001234567",
-      "type": "savings",
-      "balance": 1950000,
-      "status": "active",
-      "createdAt": "2026-11-20T10:05:00.000Z"
-    },
-    {
-      "id": 2,
-      "userId": 1,
-      "number": "4001234568",
-      "type": "checking",
-      "balance": 320000,
-      "status": "active",
-      "createdAt": "2026-11-20T10:06:00.000Z"
-    },
-    {
-      "id": 3,
-      "userId": 2,
-      "number": "4002234567",
-      "type": "savings",
-      "balance": 950000,
-      "status": "active",
-      "createdAt": "2026-11-21T10:05:00.000Z"
-    },
-    {
-      "id": 4,
-      "userId": 2,
-      "number": "4002234568",
-      "type": "checking",
-      "balance": 125000,
-      "status": "blocked",
-      "createdAt": "2026-11-21T10:06:00.000Z"
-    },
-    {
-      "id": 5,
-      "userId": 3,
-      "number": "4003234567",
-      "type": "savings",
-      "balance": 0,
-      "status": "active",
-      "createdAt": "2026-11-22T10:05:00.000Z"
-    },
-    {
-      "userId": 1,
-      "number": "4007881888",
-      "type": "savings",
-      "balance": 0,
-      "status": "active",
-      "createdAt": "2026-12-10T19:37:01.500Z",
-      "id": 6
-    }
+    { "id": 1, "userId": 1, "number": "4001234567", "type": "savings", "balance": 1950000, "status": "active", "createdAt": "2026-11-20T10:05:00.000Z" },
+    { "id": 2, "userId": 1, "number": "4001234568", "type": "checking", "balance": 320000, "status": "active", "createdAt": "2026-11-20T10:06:00.000Z" },
+    { "id": 3, "userId": 2, "number": "4002234567", "type": "savings", "balance": 950000, "status": "active", "createdAt": "2026-11-21T10:05:00.000Z" },
+    { "id": 4, "userId": 2, "number": "4002234568", "type": "checking", "balance": 125000, "status": "blocked", "createdAt": "2026-11-21T10:06:00.000Z" },
+    { "id": 5, "userId": 3, "number": "4003234567", "type": "savings", "balance": 0, "status": "active", "createdAt": "2026-11-22T10:05:00.000Z" }
   ],
   "transactions": [
-    {
-      "id": 1,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 2000000,
-      "description": "Abono inicial",
-      "targetAccount": null,
-      "balanceAfter": 2000000,
-      "date": "2026-11-20T10:10:00.000Z"
-    },
-    {
-      "id": 2,
-      "accountId": 1,
-      "type": "withdrawal",
-      "amount": 150000,
-      "description": "Compra de mercado",
-      "targetAccount": null,
-      "balanceAfter": 1850000,
-      "date": "2026-11-21T13:20:00.000Z"
-    },
-    {
-      "id": 3,
-      "accountId": 2,
-      "type": "deposit",
-      "amount": 500000,
-      "description": "Transferencia recibida",
-      "targetAccount": "4001234567",
-      "balanceAfter": 500000,
-      "date": "2026-11-22T08:15:00.000Z"
-    },
-    {
-      "id": 4,
-      "accountId": 2,
-      "type": "withdrawal",
-      "amount": 180000,
-      "description": "Pago de servicios",
-      "targetAccount": null,
-      "balanceAfter": 320000,
-      "date": "2026-11-23T09:30:00.000Z"
-    },
-    {
-      "id": 5,
-      "accountId": 3,
-      "type": "deposit",
-      "amount": 1000000,
-      "description": "Abono inicial",
-      "targetAccount": null,
-      "balanceAfter": 1000000,
-      "date": "2026-11-21T10:15:00.000Z"
-    },
-    {
-      "id": 6,
-      "accountId": 3,
-      "type": "withdrawal",
-      "amount": 50000,
-      "description": "Retiro en cajero",
-      "targetAccount": null,
-      "balanceAfter": 950000,
-      "date": "2026-11-22T15:40:00.000Z"
-    },
-    {
-      "id": 7,
-      "accountId": 4,
-      "type": "deposit",
-      "amount": 125000,
-      "description": "Abono inicial",
-      "targetAccount": null,
-      "balanceAfter": 125000,
-      "date": "2026-11-21T10:20:00.000Z"
-    },
-    {
-      "id": 8,
-      "accountId": 5,
-      "type": "deposit",
-      "amount": 0,
-      "description": "Apertura de cuenta",
-      "targetAccount": null,
-      "balanceAfter": 0,
-      "date": "2026-11-22T10:10:00.000Z"
-    },
-    {
-      "id": 9,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 250000,
-      "description": "Transferencia recibida",
-      "targetAccount": "4002234567",
-      "balanceAfter": 2100000,
-      "date": "2026-11-24T11:00:00.000Z"
-    },
-    {
-      "id": 10,
-      "accountId": 1,
-      "type": "withdrawal",
-      "amount": 250000,
-      "description": "Transferencia a Mateo Ruiz",
-      "targetAccount": "4002234567",
-      "balanceAfter": 1850000,
-      "date": "2026-11-24T11:05:00.000Z"
-    },
-    {
-      "id": 11,
-      "accountId": 3,
-      "type": "deposit",
-      "amount": 250000,
-      "description": "Transferencia de Laura Gómez",
-      "targetAccount": "4001234567",
-      "balanceAfter": 1200000,
-      "date": "2026-11-24T11:05:00.000Z"
-    },
-    {
-      "id": 12,
-      "accountId": 3,
-      "type": "withdrawal",
-      "amount": 100000,
-      "description": "Compra en línea",
-      "targetAccount": null,
-      "balanceAfter": 1100000,
-      "date": "2026-11-25T16:10:00.000Z"
-    },
-    {
-      "id": 13,
-      "accountId": 3,
-      "type": "withdrawal",
-      "amount": 150000,
-      "description": "Transferencia a cuenta corriente",
-      "targetAccount": "4002234568",
-      "balanceAfter": 950000,
-      "date": "2026-11-26T12:00:00.000Z"
-    },
-    {
-      "id": 14,
-      "accountId": 4,
-      "type": "deposit",
-      "amount": 150000,
-      "description": "Transferencia recibida",
-      "targetAccount": "4002234567",
-      "balanceAfter": 150000,
-      "date": "2026-11-26T12:00:00.000Z"
-    },
-    {
-      "id": 15,
-      "accountId": 2,
-      "type": "deposit",
-      "amount": 100000,
-      "description": "Abono",
-      "targetAccount": null,
-      "balanceAfter": 420000,
-      "date": "2026-11-27T09:45:00.000Z"
-    },
-    {
-      "id": 16,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 50000,
-      "description": "Abono de prueba de paginación",
-      "targetAccount": null,
-      "balanceAfter": 1900000,
-      "date": "2026-11-28T10:15:00.000Z"
-    },
-    {
-      "id": 17,
-      "accountId": 1,
-      "type": "withdrawal",
-      "amount": 25000,
-      "description": "Compra de prueba de paginación",
-      "targetAccount": null,
-      "balanceAfter": 1875000,
-      "date": "2026-11-29T14:20:00.000Z"
-    },
-    {
-      "id": 18,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 100000,
-      "description": "Transferencia recibida",
-      "targetAccount": "4002234567",
-      "balanceAfter": 1975000,
-      "date": "2026-11-30T11:00:00.000Z"
-    },
-    {
-      "id": 19,
-      "accountId": 1,
-      "type": "withdrawal",
-      "amount": 75000,
-      "description": "Retiro de prueba",
-      "targetAccount": null,
-      "balanceAfter": 1900000,
-      "date": "2026-12-01T09:30:00.000Z"
-    },
-    {
-      "id": 20,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 40000,
-      "description": "Abono de nómina",
-      "targetAccount": null,
-      "balanceAfter": 1940000,
-      "date": "2026-12-02T08:00:00.000Z"
-    },
-    {
-      "id": 21,
-      "accountId": 1,
-      "type": "withdrawal",
-      "amount": 10000,
-      "description": "Pago de transporte",
-      "targetAccount": null,
-      "balanceAfter": 1930000,
-      "date": "2026-12-03T17:45:00.000Z"
-    },
-    {
-      "id": 22,
-      "accountId": 1,
-      "type": "deposit",
-      "amount": 20000,
-      "description": "Abono",
-      "targetAccount": null,
-      "balanceAfter": 1950000,
-      "date": "2026-12-04T12:10:00.000Z"
-    }
+    { "id": 1, "accountId": 1, "type": "deposit", "amount": 2000000, "description": "Abono inicial", "targetAccount": null, "balanceAfter": 2000000, "date": "2026-11-20T10:10:00.000Z" },
+    { "id": 2, "accountId": 1, "type": "withdrawal", "amount": 150000, "description": "Compra de mercado", "targetAccount": null, "balanceAfter": 1850000, "date": "2026-11-21T13:20:00.000Z" },
+    { "id": 3, "accountId": 2, "type": "deposit", "amount": 500000, "description": "Transferencia recibida", "targetAccount": "4001234567", "balanceAfter": 500000, "date": "2026-11-22T08:15:00.000Z" },
+    { "id": 4, "accountId": 2, "type": "withdrawal", "amount": 180000, "description": "Pago de servicios", "targetAccount": null, "balanceAfter": 320000, "date": "2026-11-23T09:30:00.000Z" },
+    { "id": 5, "accountId": 3, "type": "deposit", "amount": 1000000, "description": "Abono inicial", "targetAccount": null, "balanceAfter": 1000000, "date": "2026-11-21T10:15:00.000Z" },
+    { "id": 6, "accountId": 3, "type": "withdrawal", "amount": 50000, "description": "Retiro en cajero", "targetAccount": null, "balanceAfter": 950000, "date": "2026-11-22T15:40:00.000Z" },
+    { "id": 7, "accountId": 4, "type": "deposit", "amount": 125000, "description": "Abono inicial", "targetAccount": null, "balanceAfter": 125000, "date": "2026-11-21T10:20:00.000Z" },
+    { "id": 8, "accountId": 5, "type": "deposit", "amount": 0, "description": "Apertura de cuenta", "targetAccount": null, "balanceAfter": 0, "date": "2026-11-22T10:10:00.000Z" },
+    { "id": 9, "accountId": 1, "type": "deposit", "amount": 250000, "description": "Transferencia recibida", "targetAccount": "4002234567", "balanceAfter": 2100000, "date": "2026-11-24T11:00:00.000Z" },
+    { "id": 10, "accountId": 1, "type": "withdrawal", "amount": 250000, "description": "Transferencia a Mateo Ruiz", "targetAccount": "4002234567", "balanceAfter": 1850000, "date": "2026-11-24T11:05:00.000Z" },
+    { "id": 11, "accountId": 3, "type": "deposit", "amount": 250000, "description": "Transferencia de Laura Gómez", "targetAccount": "4001234567", "balanceAfter": 1200000, "date": "2026-11-24T11:05:00.000Z" },
+    { "id": 12, "accountId": 3, "type": "withdrawal", "amount": 100000, "description": "Compra en línea", "targetAccount": null, "balanceAfter": 1100000, "date": "2026-11-25T16:10:00.000Z" },
+    { "id": 13, "accountId": 3, "type": "withdrawal", "amount": 150000, "description": "Transferencia a cuenta corriente", "targetAccount": "4002234568", "balanceAfter": 950000, "date": "2026-11-26T12:00:00.000Z" },
+    { "id": 14, "accountId": 4, "type": "deposit", "amount": 150000, "description": "Transferencia recibida", "targetAccount": "4002234567", "balanceAfter": 150000, "date": "2026-11-26T12:00:00.000Z" },
+    { "id": 15, "accountId": 2, "type": "deposit", "amount": 100000, "description": "Abono", "targetAccount": null, "balanceAfter": 420000, "date": "2026-11-27T09:45:00.000Z" },
+    { "id": 16, "accountId": 1, "type": "deposit", "amount": 50000, "description": "Abono de prueba de paginación", "targetAccount": null, "balanceAfter": 1900000, "date": "2026-11-28T10:15:00.000Z" },
+    { "id": 17, "accountId": 1, "type": "withdrawal", "amount": 25000, "description": "Compra de prueba de paginación", "targetAccount": null, "balanceAfter": 1875000, "date": "2026-11-29T14:20:00.000Z" },
+    { "id": 18, "accountId": 1, "type": "deposit", "amount": 100000, "description": "Transferencia recibida", "targetAccount": "4002234567", "balanceAfter": 1975000, "date": "2026-11-30T11:00:00.000Z" },
+    { "id": 19, "accountId": 1, "type": "withdrawal", "amount": 75000, "description": "Retiro de prueba", "targetAccount": null, "balanceAfter": 1900000, "date": "2026-12-01T09:30:00.000Z" },
+    { "id": 20, "accountId": 1, "type": "deposit", "amount": 40000, "description": "Abono de nómina", "targetAccount": null, "balanceAfter": 1940000, "date": "2026-12-02T08:00:00.000Z" },
+    { "id": 21, "accountId": 1, "type": "withdrawal", "amount": 10000, "description": "Pago de transporte", "targetAccount": null, "balanceAfter": 1930000, "date": "2026-12-03T17:45:00.000Z" },
+    { "id": 22, "accountId": 1, "type": "deposit", "amount": 20000, "description": "Abono", "targetAccount": null, "balanceAfter": 1950000, "date": "2026-12-04T12:10:00.000Z" }
   ]
 }

@@ -22,6 +22,16 @@ Prototipo académico de banca digital con una experiencia web inspirada en la or
 
 La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server usa la versión fija `0.17.4` en `api/package.json`, porque la guía requiere mantener estable el comportamiento de sus filtros.
 
+## Módulos opcionales
+
+- **Gráfica de ingresos y gastos:** Chart.js `4.6.3`, cargado desde jsDelivr en el dashboard. Agrupa movimientos de los últimos seis meses en ingresos y gastos.
+- **Exportación del extracto:** el historial descarga un CSV UTF-8 con los movimientos que coinciden con los filtros actuales.
+- **Simulador de crédito y CDT:** calcula cuota fija con tasa efectiva anual y rendimiento compuesto por días; es ilustrativo y no persiste datos.
+- **Bolsillos y metas:** JSON Server persiste el objetivo, el avance registrado, el usuario y la fecha opcional. Los aportes son de demostración y no debitan cuentas ni generan transacciones.
+- **Pago de servicios:** el catálogo vive en `services` dentro de `db.json`. Un pago reduce una cuenta activa y crea un egreso `service_payment`; como JSON Server no soporta transacciones atómicas, el frontend intenta restaurar el saldo si falla la creación del movimiento.
+- **Panel de administración:** lista usuarios, permite buscar y actualizar `users.status`, y muestra transacciones con el titular asociado. Es solo una pantalla académica: JSON Server no autentica roles ni restringe permisos; sus acciones no son seguras para datos reales.
+- **Modo oscuro:** el control está disponible en las pantallas de la aplicación y de acceso. La preferencia se guarda en `localStorage` y usa los mismos tokens semánticos de Tailwind con valores adaptados al tema.
+
 ## Publicar la API en Railway
 
 GitHub Pages solo sirve el frontend estático; necesita una API pública para leer y guardar datos. Railway aloja esa API para que las personas que visitan GitHub Pages no tengan que iniciar el servidor en sus equipos. El backend continúa usando JSON Server, acorde con el alcance académico.
@@ -55,9 +65,11 @@ Después de cambiar o agregar clases Tailwind, ejecuta `npm run build:css`. El C
 
 ## Contrato de datos
 
-- **`users`**: `id`, `name`, `document`, `birthDate` (`YYYY-MM-DD`), `email`, `phone`, `password`, `role`, `createdAt`. IDs numéricos. El usuario demo menor de edad existe solo para probar la validación; el flujo de registro no debe crear usuarios menores.
+- **`users`**: `id`, `name`, `document`, `birthDate` (`YYYY-MM-DD`), `email`, `phone`, `password`, `role`, `createdAt` y `status` (`active` o `blocked`, opcional; si falta se muestra como activo). IDs numéricos. El usuario demo menor de edad existe solo para probar la validación; el flujo de registro no debe crear usuarios menores.
+- **`pockets`**: `id`, `userId`, `name`, `targetAmount`, `savedAmount`, `dueDate` (fecha `YYYY-MM-DD` o `null`) y `createdAt`. Módulo opcional de seguimiento; no mueve saldos de `accounts`.
+- **`services`**: `id`, `name`, `category`, `referenceLabel`. Catálogo ficticio para el pago de servicios.
 - **`accounts`**: `id`, `userId`, `number`, `type` (`savings` o `checking`), `balance` (número en COP), `status` (`active` o `blocked`), `createdAt`.
-- **`transactions`**: `id`, `accountId`, `type` (`deposit`, `withdrawal`, `transfer_in`, `transfer_out`), `amount` (positivo en COP; apertura en cero solo para el asiento semilla de apertura), `description`, `targetAccount` (número de cuenta o `null`), `balanceAfter`, `date` (ISO 8601).
+- **`transactions`**: `id`, `accountId`, `type` (`deposit`, `withdrawal`, `transfer_in`, `transfer_out`, `service_payment`), `amount` (positivo en COP; apertura en cero solo para el asiento semilla de apertura), `description`, `targetAccount` (número de cuenta o `null`), `balanceAfter`, `date` (ISO 8601).
 
 Cada cuenta pertenece a un usuario mediante `userId`. Los movimientos se consultan por `accountId`; para el historial de un usuario se obtienen sus cuentas y luego los movimientos de esas cuentas. `js/api.js` centraliza las funciones de lectura y escritura para que las vistas no usen `fetch` directamente.
 

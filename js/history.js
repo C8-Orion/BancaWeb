@@ -7,6 +7,7 @@ const TYPE_LABELS = {
   withdrawal: "Retiro",
   transfer_in: "Transferencia recibida",
   transfer_out: "Transferencia enviada",
+  service_payment: "Pago de servicio",
   other: "Movimiento"
 };
 
@@ -27,6 +28,7 @@ const pageSummary = document.querySelector("#page-summary");
 const previousButton = document.querySelector("#previous-page");
 const nextButton = document.querySelector("#next-page");
 const clearButton = document.querySelector("#clear-filters");
+const exportButton = document.querySelector("#export-csv");
 
 let accounts = [];
 let transactions = [];
@@ -41,7 +43,7 @@ function escapeHTML(value) {
 
 function normalizedType(transaction) {
   const type = String(transaction.type || "").toLowerCase();
-  if (type === "transfer_in" || type === "transfer_out") return type;
+  if (["transfer_in", "transfer_out", "service_payment"].includes(type)) return type;
 
   // Compatibilidad con movimientos semilla que describen transferencias
   // como depósitos/retiros mientras el módulo de operaciones adopta el contrato.
@@ -120,6 +122,38 @@ function renderRow(transaction) {
   </tr>`;
 }
 
+function csvCell(value) {
+  let text = String(value ?? "");
+  if (/^[=+@\-\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function exportFilteredTransactions() {
+  const headers = ["Fecha", "Tipo", "Descripción", "Cuenta", "Dirección", "Monto COP"];
+  const rows = filteredTransactions.map((transaction) => {
+    const type = normalizedType(transaction);
+    const account = accountForTransaction(transaction);
+    const date = new Date(transaction.date);
+    const isIncome = type === "deposit" || type === "transfer_in";
+    return [
+      Number.isNaN(date.getTime()) ? "" : date.toISOString(),
+      TYPE_LABELS[type] || TYPE_LABELS.other,
+      transaction.description || TYPE_LABELS[type] || TYPE_LABELS.other,
+      account?.number || "",
+      isIncome ? "Ingreso" : "Gasto",
+      Number(transaction.amount) || 0
+    ];
+  });
+  const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+  const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `bancaweb-movimientos-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
 function renderPage() {
   const totalPages = Math.max(1, Math.ceil(filteredTransactions.length / PAGE_SIZE));
   currentPage = Math.min(currentPage, totalPages);
@@ -133,6 +167,7 @@ function renderPage() {
   pageSummary.textContent = `Página ${currentPage} de ${totalPages}`;
   previousButton.disabled = currentPage <= 1;
   nextButton.disabled = currentPage >= totalPages;
+  exportButton.disabled = filteredTransactions.length === 0;
   tableWrap.hidden = filteredTransactions.length === 0;
 
   if (filteredTransactions.length === 0) {
@@ -205,5 +240,6 @@ nextButton.addEventListener("click", () => {
     renderPage();
   }
 });
+exportButton.addEventListener("click", exportFilteredTransactions);
 
 loadHistory();
