@@ -16,11 +16,11 @@
         <span class="grid size-9 place-items-center rounded-xl rounded-bl-sm bg-nequi-pink text-2xl font-extrabold text-white">b</span><span>Banca<span class="font-medium">Web</span></span>
       </a>
       <nav class="flex justify-around gap-1 md:mt-10 md:grid md:gap-2">
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./dashboard.html"><span class="md:mr-2" aria-hidden="true">⌂</span>Inicio</a>
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./accounts.html"><span class="md:mr-2" aria-hidden="true">▣</span>Mis cuentas</a>
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./operations.html"><span class="md:mr-2" aria-hidden="true">↗</span>Operaciones</a>
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./history.html" aria-current="page"><span class="md:mr-2" aria-hidden="true">↕</span>Movimientos</a>
-        <a class="rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white md:px-3 md:text-left" href="./profile.html"><span class="md:mr-2" aria-hidden="true">◉</span>Mi perfil</a>
+        <a class="inline-flex flex-col items-center gap-1 rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white md:flex-row md:gap-0 md:px-3 md:text-left" href="./dashboard.html"><svg class="size-4 md:mr-2" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>Inicio</a>
+        <a class="inline-flex flex-col items-center gap-1 rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white md:flex-row md:gap-0 md:px-3 md:text-left" href="./accounts.html"><svg class="size-4 md:mr-2" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>Cuentas</a>
+        <a class="inline-flex flex-col items-center gap-1 rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white md:flex-row md:gap-0 md:px-3 md:text-left" href="./operations.html"><svg class="size-4 md:mr-2" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>Operaciones</a>
+        <a class="inline-flex flex-col items-center gap-1 rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white md:flex-row md:gap-0 md:px-3 md:text-left" href="./history.html" aria-current="page"><svg class="size-4 md:mr-2" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>Historial</a>
+        <a class="inline-flex flex-col items-center gap-1 rounded-xl px-2 py-2.5 text-center text-xs text-nequi-lilac no-underline transition hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/15 aria-[current=page]:text-white md:flex-row md:gap-0 md:px-3 md:text-left" href="./profile.html"><svg class="size-4 md:mr-2" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>Perfil</a>
       </nav>
     </aside>
 
@@ -32,7 +32,7 @@
           <p class="mt-2 text-sm text-nequi-muted">Consulta y filtra los movimientos de tus cuentas.</p>
           <p class="mt-2 text-xs text-nequi-muted">Vista temporal con usuario demo cuando no hay sesión iniciada.</p>
         </div>
-        <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white no-underline shadow-sm transition hover:bg-[#bd006f]" href="./operations.html">Nueva operación <span aria-hidden="true">→</span></a>
+        <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white no-underline shadow-sm transition hover:bg-[#bd006f]" href="./operations.html">Nueva operación <svg class="size-4" aria-hidden="true"><use href="../assets/icons.svg#icon-arrow-right"></use></svg></a>
       </header>
 
       <section class="mb-5 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="filter-title">
@@ -100,8 +100,8 @@
         <nav class="mt-4 flex flex-col gap-3 border-t border-nequi-border pt-4 text-xs text-nequi-muted sm:flex-row sm:items-center sm:justify-between" aria-label="Paginación del historial">
           <span id="page-summary">Página 1 de 1</span>
           <div class="flex gap-2">
-            <button class="min-h-9 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none" id="previous-page" type="button" disabled aria-label="Página anterior">← Anterior</button>
-            <button class="min-h-9 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none" id="next-page" type="button" disabled aria-label="Página siguiente">Siguiente →</button>
+            <button class="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none" id="previous-page" type="button" disabled aria-label="Página anterior"><svg class="size-3.5" aria-hidden="true"><use href="../assets/icons.svg#icon-arrow-left"></use></svg>Anterior</button>
+            <button class="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none" id="next-page" type="button" disabled aria-label="Página siguiente">Siguiente<svg class="size-3.5" aria-hidden="true"><use href="../assets/icons.svg#icon-arrow-right"></use></svg></button>
           </div>
         </nav>
       </section>
