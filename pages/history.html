@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#200043">
+  <title>Movimientos | BancaWeb</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/tailwind-built.css">
+  <script type="module" src="../js/history.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="side-nav" aria-label="Navegación principal">
+      <a class="brand" href="./dashboard.html" aria-label="BancaWeb, inicio">
+        <span class="brand-mark">b</span><span>Banca<span class="brand-light">Web</span></span>
+      </a>
+      <nav>
+        <a href="./dashboard.html"><span aria-hidden="true">⌂</span>Inicio</a>
+        <a href="./accounts.html"><span aria-hidden="true">▣</span>Mis cuentas</a>
+        <a href="./operations.html"><span aria-hidden="true">↗</span>Operaciones</a>
+        <a href="./history.html" aria-current="page"><span aria-hidden="true">↕</span>Movimientos</a>
+        <a href="./profile.html"><span aria-hidden="true">◉</span>Mi perfil</a>
+      </nav>
+    </aside>
+
+    <main class="app-main">
+      <header class="history-heading">
+        <div>
+          <p class="history-eyebrow">TU ACTIVIDAD</p>
+          <h1 class="page-heading">Movimientos</h1>
+          <p class="history-intro">Consulta y filtra los movimientos de tus cuentas.</p>
+          <p class="history-demo-note">Vista temporal con usuario demo cuando no hay sesión iniciada.</p>
+        </div>
+        <a class="button button-primary history-action" href="./operations.html">Nueva operación <span aria-hidden="true">→</span></a>
+      </header>
+
+      <section class="panel history-panel" aria-labelledby="filter-title">
+        <div class="history-panel-heading">
+          <div>
+            <h2 id="filter-title">Filtrar movimientos</h2>
+            <p>Combina los filtros para encontrar un movimiento.</p>
+          </div>
+          <button class="text-button" id="clear-filters" type="button">Limpiar filtros</button>
+        </div>
+
+        <form id="history-filters" class="history-filters">
+          <div class="form-field">
+            <label for="account-filter">Cuenta</label>
+            <select id="account-filter" name="account" disabled>
+              <option value="">Todas mis cuentas</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="type-filter">Tipo de movimiento</label>
+            <select id="type-filter" name="type">
+              <option value="">Todos los movimientos</option>
+              <option value="deposit">Depósitos</option>
+              <option value="withdrawal">Retiros</option>
+              <option value="transfer_in">Transferencias recibidas</option>
+              <option value="transfer_out">Transferencias enviadas</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="date-from">Desde</label>
+            <input id="date-from" name="dateFrom" type="date">
+          </div>
+          <div class="form-field">
+            <label for="date-to">Hasta</label>
+            <input id="date-to" name="dateTo" type="date">
+          </div>
+        </form>
+      </section>
+
+      <section class="panel history-results" aria-labelledby="results-title">
+        <div class="history-panel-heading results-heading">
+          <div>
+            <h2 id="results-title">Tu actividad reciente</h2>
+            <p id="result-count" class="result-count" aria-live="polite">Cargando movimientos…</p>
+          </div>
+          <span class="history-period">Valores en pesos colombianos</span>
+        </div>
+
+        <div id="history-feedback" class="history-feedback" role="status" aria-live="polite" hidden></div>
+        <div class="table-scroll" id="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Movimiento</th>
+                <th scope="col">Cuenta</th>
+                <th scope="col">Tipo</th>
+                <th scope="col" class="amount-column">Monto</th>
+              </tr>
+            </thead>
+            <tbody id="history-rows"></tbody>
+          </table>
+        </div>
+
+        <nav class="history-pagination" aria-label="Paginación del historial">
+          <span id="page-summary">Página 1 de 1</span>
+          <div class="pagination-actions">
+            <button class="pagination-button" id="previous-page" type="button" disabled aria-label="Página anterior">← Anterior</button>
+            <button class="pagination-button" id="next-page" type="button" disabled aria-label="Página siguiente">Siguiente →</button>
+          </div>
+        </nav>
+      </section>
+      <p class="history-disclaimer">Prototipo académico. Todos los datos son ficticios.</p>
+    </main>
+  </div>
+</body>
+</html>

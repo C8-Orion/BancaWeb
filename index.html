@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#200043">
+  <meta name="description" content="Conoce BancaWeb, un prototipo académico para explorar cuentas, movimientos y operaciones bancarias digitales.">
+  <title>BancaWeb | Tu plata, más cerca</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/tailwind-built.css">
+</head>
+<body class="landing-page">
+  <header class="landing-header">
+    <a class="brand" href="./index.html" aria-label="BancaWeb, inicio">
+      <span class="brand-mark">b</span><span>Banca<span class="brand-light">Web</span></span>
+    </a>
+    <nav class="landing-nav" aria-label="Navegación principal">
+      <a href="#funciones">Qué puedes hacer</a>
+      <a href="#experiencia">Así funciona</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+    <a class="landing-login" href="./pages/login.html">Iniciar sesión <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="landing-hero" aria-labelledby="hero-title">
+      <div class="landing-hero-inner">
+        <div class="landing-hero-copy">
+          <span class="landing-kicker"><span class="kicker-dot"></span> BANCA DIGITAL, A TU MANERA</span>
+          <h1 id="hero-title">Tu plata.<br>Tu ritmo.<br><span>Todo más claro.</span></h1>
+          <p>Una experiencia sencilla para explorar tus cuentas, entender tus movimientos y tener tus operaciones a la mano.</p>
+          <div class="landing-hero-actions">
+            <a class="landing-button landing-button-light" href="./pages/history.html">Explorar la demo <span aria-hidden="true">→</span></a>
+            <a class="landing-quiet-link" href="#funciones">Conocer funciones <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="landing-hero-footnote">Hecho por Somos Orion · Proyecto académico</p>
+        </div>
+
+        <div class="landing-art" aria-label="Ilustración de la experiencia BancaWeb" role="img">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-spark spark-one">✦</div>
+          <div class="art-spark spark-two">✳</div>
+          <div class="art-label label-top"><span class="label-icon">↗</span><span>Todo en un solo lugar</span></div>
+          <div class="landing-phone">
+            <div class="landing-phone-top"><span>9:41</span><span>●●● ◖</span></div>
+            <div class="landing-phone-notch"></div>
+            <div class="landing-phone-greeting"><span>Hola, Laura <b>✦</b></span><span class="landing-avatar">LG</span></div>
+            <div class="landing-balance"><small>Saldo disponible</small><strong>$ 2.170.000</strong><span>Cuenta de ahorros · •• 4567</span></div>
+            <div class="landing-phone-actions">
+              <span><i>↗</i>Enviar</span><span><i>＋</i>Recargar</span><span><i>▤</i>Ver más</span>
+            </div>
+            <div class="landing-phone-divider"></div>
+            <div class="landing-phone-title"><b>Movimientos</b><span>Ver todos</span></div>
+            <div class="landing-mini-row"><i class="mini-icon mini-in">↓</i><span><b>Plata que llegó</b><small>Hoy · 11:05 a. m.</small></span><strong>+$250.000</strong></div>
+            <div class="landing-mini-row"><i class="mini-icon">↗</i><span><b>Compra del día</b><small>Ayer · 1:20 p. m.</small></span><strong class="mini-out">−$42.000</strong></div>
+          </div>
+          <div class="art-label label-bottom"><span class="label-check">✓</span><span>Simple de revisar</span></div>
+          <div class="art-pink-orb"></div>
+        </div>
+      </div>
+      <div class="hero-bottom-line"><span>UNA FORMA MÁS SIMPLE DE VER TU DÍA A DÍA</span><span>01 <i></i> 03</span></div>
+    </section>
+
+    <section class="landing-section landing-features" id="funciones" aria-labelledby="features-title">
+      <div class="section-heading">
+        <div><span class="landing-section-kicker">HECHO PARA TU DÍA A DÍA</span><h2 id="features-title">Lo que necesitas,<br><span>sin dar tantas vueltas.</span></h2></div>
+        <p>Consulta tu información y recorre las herramientas del prototipo desde una sola experiencia.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-card-pink">
+          <div class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="4"/><path d="M4 13h24M9 20h5"/></svg></div>
+          <span class="feature-number">01</span><h3>Tus cuentas</h3><p>Mira tus saldos y encuentra rápido los datos de cada cuenta.</p><a href="./pages/accounts.html">Explorar cuentas <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="feature-card feature-card-lilac">
+          <div class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24V8m0 16h21M11 19l5-5 4 3 7-8"/><path d="M22 9h5v5"/></svg></div>
+          <span class="feature-number">02</span><h3>Tus movimientos</h3><p>Filtra por cuenta, tipo o fecha y revisa cada movimiento.</p><a href="./pages/history.html">Ver historial <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="feature-card feature-card-yellow">
+          <div class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M19 8l8 8-8 8"/><circle cx="8" cy="16" r="4"/></svg></div>
+          <span class="feature-number">03</span><h3>Operaciones</h3><p>Explora los flujos de depósito, retiro y transferencia.</p><a href="./pages/operations.html">Conocer operaciones <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="feature-card feature-card-mint">
+          <div class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M8 10h16M8 22h16"/><circle cx="16" cy="16" r="12"/></svg></div>
+          <span class="feature-number">04</span><h3>Más claridad</h3><p>Una interfaz pensada para entender lo importante de un vistazo.</p><a href="#experiencia">Así funciona <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-ribbon" aria-label="Resumen de funciones">
+      <div class="ribbon-inner"><span class="ribbon-star">✳</span><strong>Consulta</strong><span>·</span><strong>Organiza</strong><span>·</span><strong>Entiende</strong><span>·</span><strong>Decide a tu ritmo</strong><span class="ribbon-star">✳</span></div>
+    </section>
+
+    <section class="landing-section landing-experience" id="experiencia" aria-labelledby="experience-title">
+      <div class="experience-visual">
+        <div class="experience-halo"></div>
+        <div class="experience-card-main"><span class="experience-card-eyebrow">TU RESUMEN</span><span class="experience-card-caption">Saldo total</span><strong>$ 2.170.000</strong><div class="experience-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="chart-labels"><span>SEM 1</span><span>SEM 2</span><span>SEM 3</span><span>SEM 4</span></div></div>
+        <div class="experience-float"><span class="float-check">✓</span><span><b>Todo al día</b><small>Tu actividad, ordenada</small></span></div>
+        <span class="experience-spark">✦</span>
+      </div>
+      <div class="experience-copy">
+        <span class="landing-section-kicker">UNA EXPERIENCIA QUE SE SIENTE CERCANA</span>
+        <h2 id="experience-title">Tu información,<br><span>más fácil de entender.</span></h2>
+        <p>Desde el resumen de tus cuentas hasta el detalle de cada movimiento, BancaWeb organiza la información para que encuentres lo que buscas sin complicarte.</p>
+        <ul class="experience-list">
+          <li><span>✓</span> Un resumen claro de tus cuentas</li>
+          <li><span>✓</span> Movimientos con fechas y montos visibles</li>
+          <li><span>✓</span> Accesos pensados para móvil y escritorio</li>
+        </ul>
+        <a class="landing-button landing-button-pink" href="./pages/history.html">Probar el historial <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="landing-quote-section">
+      <div class="landing-quote-card">
+        <div class="quote-mark">“</div>
+        <div><span class="landing-section-kicker">TRANSPARENCIA DESDE EL PRIMER CLIC</span><h2>Una demo para explorar<br>con tranquilidad.</h2><p>Este proyecto usa información inventada para mostrar cómo podrían sentirse las tareas bancarias cotidianas en una experiencia digital.</p><a href="./pages/history.html">Entrar al prototipo <span aria-hidden="true">↗</span></a></div>
+        <div class="quote-decoration"><span>BW</span><i>✦</i><b>100%<small>demo</small></b></div>
+      </div>
+    </section>
+
+    <section class="landing-section landing-help" id="ayuda" aria-labelledby="help-title">
+      <div class="help-copy"><span class="landing-section-kicker">¿PRIMERA VEZ POR AQUÍ?</span><h2 id="help-title">Te acompañamos<br><span>paso a paso.</span></h2><p>Explora las pantallas de muestra y descubre cómo se conectan las cuentas, las operaciones y el historial.</p><a class="landing-button landing-button-light" href="./pages/history.html">Abrir la demo <span aria-hidden="true">→</span></a></div>
+      <div class="help-steps" aria-label="Recorrido sugerido">
+        <a href="./pages/accounts.html"><span>01</span><b>Conoce tus cuentas</b><i>↗</i></a>
+        <a href="./pages/operations.html"><span>02</span><b>Explora operaciones</b><i>↗</i></a>
+        <a href="./pages/history.html"><span>03</span><b>Filtra movimientos</b><i>↗</i></a>
+      </div>
+      <div class="help-decoration" aria-hidden="true"><span>✳</span><span>+</span><span>✦</span><span>↗</span></div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="footer-main">
+      <div class="footer-brand-column"><a class="brand footer-brand" href="./index.html"><span class="brand-mark">b</span><span>Banca<span class="brand-light">Web</span></span></a><p>Tu plata. Tu ritmo.<br>Una experiencia digital más clara.</p><span class="footer-academic">Prototipo académico · Somos Orion</span></div>
+      <div class="footer-links"><div><b>Explora</b><a href="#funciones">Funciones</a><a href="./pages/accounts.html">Cuentas</a><a href="./pages/history.html">Movimientos</a></div><div><b>Tu experiencia</b><a href="#experiencia">Así funciona</a><a href="./pages/operations.html">Operaciones</a><a href="#ayuda">Ayuda</a></div><div><b>El proyecto</b><a href="./README.md">Acerca de BancaWeb</a><span>Datos completamente ficticios</span><span>Sin afiliación con entidades financieras</span></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Somos Orion · Proyecto de formación</span><span>Inspiración en banca digital móvil · Diseño original BancaWeb</span></div>
+  </footer>
+</body>
+</html>
