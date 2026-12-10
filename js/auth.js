@@ -309,7 +309,7 @@ function initLoginForm(form) {
         return; // el finally reactiva el botón
       }
 
-      saveSession(user); // guarda solo { id, name, email } en localStorage
+           saveSession(user); // guarda { id, name, email, role } en localStorage (nunca la contraseña)
       loggedIn = true;
       // El rol decide el destino: el admin va al panel y el cliente, al dashboard.
       // replace (en vez de href) para que "Atrás" no devuelva al login.
