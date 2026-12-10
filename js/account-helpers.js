@@ -39,7 +39,14 @@ const MOVEMENT_TYPES = {
   withdrawal: { label: "Retiro", income: false },
   transfer_in: { label: "Transferencia recibida", income: true },
   transfer_out: { label: "Transferencia enviada", income: false },
+  service_payment: { label: "Pago de servicio", income: false },
 };
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
 
 // Ordena del más reciente al más antiguo
 export function sortByDate(transactions) {
@@ -91,8 +98,8 @@ export function transactionsTable(transactions, accounts) {
       <tr class="border-b border-nequi-border last:border-0">
         <td class="whitespace-nowrap px-2.5 py-3 text-xs text-nequi-muted">${formatDate(t.date)}</td>
         <td class="px-2.5 py-3">
-          <span class="block text-xs font-bold text-nequi-ink">${type.label}</span>
-          <span class="mt-0.5 block max-w-64 truncate text-[11px] text-nequi-muted">${t.description ?? ""}</span>
+          <span class="block text-xs font-bold text-nequi-ink">${escapeHTML(type.label)}</span>
+          <span class="mt-0.5 block max-w-64 truncate text-[11px] text-nequi-muted">${escapeHTML(t.description)}</span>
         </td>
         <td class="whitespace-nowrap px-2.5 py-3 text-xs text-nequi-muted">${account ? maskNumber(account.number) : "—"}</td>
         <td class="px-2.5 py-3"><span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${type.income ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}">${type.income ? "Ingreso" : "Egreso"}</span></td>

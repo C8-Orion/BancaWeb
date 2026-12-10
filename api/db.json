@@ -4,6 +4,13 @@
     { "id": 2, "name": "Mateo Ruiz", "document": "1000000002", "birthDate": "2000-08-22", "email": "mateo@demo.com", "phone": "3000000002", "password": "Demo1234*", "role": "client", "createdAt": "2026-11-21T10:00:00.000Z" },
     { "id": 3, "name": "Sofía Torres", "document": "1000000003", "birthDate": "2012-04-10", "email": "menor@demo.com", "phone": "3000000003", "password": "Demo1234*", "role": "client", "createdAt": "2026-11-22T10:00:00.000Z" }
   ],
+  "pockets": [],
+  "services": [
+    { "id": "energia", "name": "Energía Hogar", "category": "Servicios públicos", "referenceLabel": "Número de contrato" },
+    { "id": "agua", "name": "Acueducto y Aseo", "category": "Servicios públicos", "referenceLabel": "Número de cuenta" },
+    { "id": "internet", "name": "Internet Fibra", "category": "Hogar", "referenceLabel": "Número de cliente" },
+    { "id": "movil", "name": "Plan móvil", "category": "Telefonía", "referenceLabel": "Número de línea" }
+  ],
   "accounts": [
     { "id": 1, "userId": 1, "number": "4001234567", "type": "savings", "balance": 1950000, "status": "active", "createdAt": "2026-11-20T10:05:00.000Z" },
     { "id": 2, "userId": 1, "number": "4001234568", "type": "checking", "balance": 320000, "status": "active", "createdAt": "2026-11-20T10:06:00.000Z" },

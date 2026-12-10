@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Inicio | BancaWeb</title>
+    <script src="../js/theme.js"></script>
+<title>Inicio | BancaWeb</title>
   <link rel="stylesheet" href="../css/tailwind-built.css" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
@@ -44,6 +45,39 @@
         <div class="history-feedback">Cargando cuentas…</div>
       </section>
 
+      <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="cashflow-title">
+        <div class="mb-4">
+          <h2 class="m-0 text-base font-bold text-nequi-purple" id="cashflow-title">Ingresos y gastos</h2>
+          <p class="mt-1 text-xs text-nequi-muted">Comparativo de los últimos seis meses</p>
+        </div>
+        <div class="relative h-64 w-full md:h-72">
+          <canvas id="cashflow-chart" aria-label="Gráfica de ingresos y gastos por mes" role="img"></canvas>
+        </div>
+        <p class="sr-only" id="cashflow-summary" aria-live="polite"></p>
+      </section>
+
+      <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="tools-title">
+        <h2 class="m-0 text-base font-bold text-nequi-purple" id="tools-title">Herramientas</h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <a class="rounded-xl border border-nequi-border p-4 text-nequi-ink no-underline transition hover:border-nequi-pink hover:bg-nequi-lilac" href="./simulator.html">
+            <span class="block text-sm font-bold text-nequi-purple">Simulador de crédito y CDT</span>
+            <span class="mt-1 block text-xs text-nequi-muted">Calcula cuotas o rendimientos estimados.</span>
+          </a>
+          <a class="rounded-xl border border-nequi-border p-4 text-nequi-ink no-underline transition hover:border-nequi-pink hover:bg-nequi-lilac" href="./pockets.html">
+            <span class="block text-sm font-bold text-nequi-purple">Bolsillos y metas</span>
+            <span class="mt-1 block text-xs text-nequi-muted">Organiza objetivos y registra tus aportes.</span>
+          </a>
+          <a class="rounded-xl border border-nequi-border p-4 text-nequi-ink no-underline transition hover:border-nequi-pink hover:bg-nequi-lilac" href="./services.html">
+            <span class="block text-sm font-bold text-nequi-purple">Pago de servicios</span>
+            <span class="mt-1 block text-xs text-nequi-muted">Consulta el catálogo y registra un pago.</span>
+          </a>
+          <a class="rounded-xl border border-nequi-border p-4 text-nequi-ink no-underline transition hover:border-nequi-pink hover:bg-nequi-lilac" href="./admin.html">
+            <span class="block text-sm font-bold text-nequi-purple">Panel de administración</span>
+            <span class="mt-1 block text-xs text-nequi-muted">Clientes, estados y transacciones de demo.</span>
+          </a>
+        </div>
+      </section>
+
       <section class="mb-5 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6">
         <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
@@ -60,6 +94,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
   <script type="module" src="../js/dashboard.js"></script>
 </body>
 </html>

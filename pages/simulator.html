@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../js/theme.js"></script>
+<meta name="theme-color" content="#200043">
+  <title>Simulador | BancaWeb</title>
+  <link rel="stylesheet" href="../css/tailwind-built.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="module" src="../js/simulator.js"></script>
+</head>
+<body>
+  <div class="min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
+    <aside class="hidden bg-nequi-purple p-6 text-white md:block" aria-label="Navegación principal">
+      <a class="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white no-underline" href="../index.html"><span class="grid size-9 place-items-center rounded-xl rounded-bl-sm bg-nequi-pink text-2xl">b</span>BancaWeb</a>
+      <nav class="mt-10 grid gap-2">
+        <a class="rounded-xl px-3 py-3 text-sm text-nequi-lilac no-underline hover:bg-white/10 hover:text-white" href="./dashboard.html">Inicio</a>
+        <a class="rounded-xl px-3 py-3 text-sm text-nequi-lilac no-underline hover:bg-white/10 hover:text-white" href="./accounts.html">Cuentas</a>
+        <a class="rounded-xl px-3 py-3 text-sm text-nequi-lilac no-underline hover:bg-white/10 hover:text-white" href="./history.html">Movimientos</a>
+      </nav>
+    </aside>
+    <main class="mx-auto w-full max-w-6xl px-4 py-6 pb-24 md:px-8 md:py-10">
+      <header class="mb-7">
+        <a class="mb-3 inline-block text-sm font-semibold text-nequi-purple no-underline hover:text-nequi-pink" href="./dashboard.html">← Volver al resumen</a>
+        <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">HERRAMIENTAS</p>
+        <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl">Simulador de crédito y CDT</h1>
+        <p class="mt-2 max-w-2xl text-sm text-nequi-muted">Explora estimaciones con tasas efectivas anuales. Los resultados son ilustrativos y no se guardan.</p>
+      </header>
+
+      <div class="grid gap-5 lg:grid-cols-2">
+        <section class="rounded-card border border-nequi-border bg-nequi-surface p-5 shadow-sm md:p-6" aria-labelledby="loan-title">
+          <h2 class="m-0 text-lg font-bold text-nequi-purple" id="loan-title">Crédito de cuota fija</h2>
+          <p class="mt-1 text-xs text-nequi-muted">Estimación con amortización mensual y tasa efectiva anual.</p>
+          <form id="loan-form" class="mt-5 grid gap-4">
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="loan-amount">Valor del crédito (COP)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="loan-amount" name="amount" type="number" min="10000" max="2000000000" step="10000" value="10000000" required></div>
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="loan-rate">Tasa efectiva anual (%)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="loan-rate" name="rate" type="number" min="0" max="100" step="0.1" value="18" required></div>
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="loan-term">Plazo (meses)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="loan-term" name="term" type="number" min="1" max="360" step="1" value="36" required></div>
+            <button class="min-h-11 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white transition hover:bg-[#bd006f]" type="submit">Calcular cuota</button>
+          </form>
+          <div class="mt-5 rounded-xl bg-nequi-page p-4" id="loan-result" role="status" aria-live="polite"><p class="m-0 text-sm text-nequi-muted">Ingresa los datos y calcula una cuota estimada.</p></div>
+        </section>
+
+        <section class="rounded-card border border-nequi-border bg-nequi-surface p-5 shadow-sm md:p-6" aria-labelledby="cdt-title">
+          <h2 class="m-0 text-lg font-bold text-nequi-purple" id="cdt-title">CDT estimado</h2>
+          <p class="mt-1 text-xs text-nequi-muted">Proyección compuesta con base de 365 días.</p>
+          <form id="cdt-form" class="mt-5 grid gap-4">
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="cdt-amount">Valor a invertir (COP)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="cdt-amount" name="amount" type="number" min="10000" max="2000000000" step="10000" value="5000000" required></div>
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="cdt-rate">Tasa efectiva anual (%)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="cdt-rate" name="rate" type="number" min="0" max="100" step="0.1" value="10" required></div>
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="cdt-days">Plazo (días)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="cdt-days" name="days" type="number" min="30" max="1825" step="1" value="180" required></div>
+            <button class="min-h-11 rounded-xl bg-nequi-purple px-5 text-sm font-bold text-white transition hover:bg-[#35006d]" type="submit">Calcular rendimiento</button>
+          </form>
+          <div class="mt-5 rounded-xl bg-nequi-page p-4" id="cdt-result" role="status" aria-live="polite"><p class="m-0 text-sm text-nequi-muted">Ingresa los datos y calcula un rendimiento estimado.</p></div>
+        </section>
+      </div>
+      <p class="mt-5 text-xs text-nequi-muted">Simulación académica: no representa una oferta financiera ni incluye seguros, impuestos, comisiones u otros cargos.</p>
+    </main>
+  </div>
+</body>
+</html>
