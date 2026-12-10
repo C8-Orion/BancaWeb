@@ -1,5 +1,5 @@
 import { getUsers, createUser } from "./api.js"; // todas las peticiones HTTP pasan por api.js
-import { calculateAge } from "./utils.js"; // utilidad compartida: solo se importa, no se modifica
+import { calculateAge, saveSession } from "./utils.js"; // utilidades compartidas: solo se importan
 
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
@@ -264,15 +264,59 @@ const LOGIN_VALIDATORS = {
   password: validateLoginPassword
 };
 
+// Busca al usuario por correo y compara la contraseña.
+// Devuelve el usuario si las credenciales son correctas, o null si no lo son.
+export async function authenticate(email, password) {
+  const users = await getUsers({ email: normalizeEmail(email) });
+  const user = users[0]; // el correo es único: el registro impide duplicados
+  // Un solo null para "el correo no existe" y "contraseña incorrecta":
+  // así no se revela cuál de los dos datos falló.
+  return user && user.password === password ? user : null;
+}
+
+// Escribe (o limpia, con "") el mensaje de error general del formulario
+function setFormError(form, message) {
+  form.querySelector("[data-form-error]").textContent = message;
+}
+
 function initLoginForm(form) {
   bindLiveValidation(form, LOGIN_VALIDATORS);
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault(); // evita la recarga con el correo y la contraseña en la URL
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    setFormError(form, ""); // limpia el error general del intento anterior
     if (!validateForm(form, LOGIN_VALIDATORS)) return;
 
-    // TEMPORAL: en el siguiente commit aquí se autentica y se guarda la sesión.
-    console.info("[login] formulario válido");
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.disabled = true; // evita doble clic mientras se consulta
+    let loggedIn = false;         // si entró, el botón queda bloqueado hasta redirigir
+
+    try {
+      const user = await authenticate(form.elements.email.value, form.elements.password.value);
+
+      if (!user) {
+        setFormError(form, "Correo o contraseña incorrectos.");
+        form.elements.password.value = ""; // por seguridad, se borra la contraseña escrita
+        form.elements.password.focus();
+        return; // el finally reactiva el botón
+      }
+
+      saveSession(user); // guarda solo { id, name, email } en localStorage
+      loggedIn = true;
+      // replace (en vez de href) para que "Atrás" no devuelva al login
+      window.location.replace("./dashboard.html");
+    } catch (error) {
+      // Servidor caído o sin conexión
+      console.error(error);
+      Swal.fire({
+        icon: "error",
+        title: "No pudimos iniciar sesión",
+        text: "Verifica tu conexión e inténtalo de nuevo.",
+        confirmButtonColor: "#da0081" // --brand-pink
+      });
+    } finally {
+      if (!loggedIn) submitButton.disabled = false;
+    }
   });
 }
 
