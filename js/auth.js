@@ -133,7 +133,7 @@ function todayISO() {
 }
 
 // Muestra u oculta el error de un campo y marca el input como inválido
-function showFieldError(form, fieldName, message) {
+export function showFieldError(form, fieldName, message) {
   const input = form.elements[fieldName];
   const errorElement = form.querySelector(`[data-error-for="${fieldName}"]`);
 
@@ -146,14 +146,14 @@ function showFieldError(form, fieldName, message) {
 
 // Valida un solo campo con el mapa de validadores del formulario que corresponda.
 // Antes dependía de REGISTER_VALIDATORS; ahora sirve para registro y login.
-function validateField(form, validators, fieldName) {
+export function validateField(form, validators, fieldName) {
   const message = validators[fieldName](form.elements[fieldName].value);
   showFieldError(form, fieldName, message);
   return message === "";
 }
 
 // Valida todos los campos del mapa. Si alguno falla, enfoca el primero con error.
-function validateForm(form, validators) {
+export function validateForm(form, validators) {
   const invalidFields = Object.keys(validators)
     .filter((fieldName) => !validateField(form, validators, fieldName));
 
@@ -165,7 +165,7 @@ function validateForm(form, validators) {
 }
 
 // Validación en vivo: al salir de un campo se valida; mientras se corrige, el error se actualiza.
-function bindLiveValidation(form, validators) {
+export function bindLiveValidation(form, validators) {
   Object.keys(validators).forEach((fieldName) => {
     const input = form.elements[fieldName];
     input.addEventListener("blur", () => validateField(form, validators, fieldName));
