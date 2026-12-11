@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#200043">
   <script type="module" src="../js/guard.js"></script>
   <script src="../js/theme.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script type="module" src="../js/transactions.js"></script>
   <title>Operaciones | BancaWeb</title>
   <link rel="stylesheet" href="../css/tailwind-built.css">
@@ -105,18 +106,54 @@
           <span class="text-xs font-normal text-nequi-muted md:text-sm">Transfiere dinero entre tus cuentas</span>
         </button>
       </div>
-      <section id="operation-screen" hidden>
-        <button id="back-btn" type="button">volver</button>
-        <h2 id="operation-title"></h2>
-        <form id="operation-form">
-          <label for="source-account">Cuenta</label>
-          <select required id="source-account">
-            <option value="">Selecciona una cuenta</option>
-          </select>
-          <label for="amount">Monto</label>
-          <input type="text" id="amount" inputmode="numeric" pattern="[0-9]*" placeholder="0" required />
-          <button id="submit-btn" type="submit">Continuar</button>
-        </form>
+      <section id="operation-screen" class="mx-auto w-full max-w-2xl" hidden>
+        <button id="back-btn" type="button" class="mb-4 inline-flex min-h-11 items-center gap-1 rounded-xl px-2 text-sm font-bold text-nequi-pink transition hover:bg-nequi-pink/10">← Volver</button>
+        <div class="rounded-card border border-nequi-border bg-nequi-surface p-5 shadow-sm md:p-7">
+          <h2 id="operation-title" class="mb-5 text-xl font-extrabold text-nequi-purple md:text-2xl"></h2>
+          <form id="operation-form" class="grid gap-4">
+            <div class="grid justify-items-center gap-1 rounded-xl bg-nequi-lilac px-4 py-5 text-nequi-purple">
+              <label for="amount" class="text-sm font-bold text-nequi-purple">¿Cuánta plata?</label>
+              <div class="flex items-baseline justify-center gap-1">
+                <span class="text-3xl font-extrabold" aria-hidden="true">$</span>
+                <input type="text" id="amount" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="0" required class="w-[9ch] bg-transparent text-center text-4xl font-extrabold placeholder:text-nequi-purple/30 focus:outline-none" />
+              </div>
+              <p class="text-xs font-semibold opacity-70">Pesos colombianos (COP)</p>
+            </div>
+            <div class="grid gap-1.5">
+              <label id="source-label" for="source-chip" class="text-sm font-bold text-nequi-purple">Cuenta</label>
+              <button type="button" id="source-chip" class="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border border-nequi-border bg-white px-4 py-2 text-left transition hover:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20"><span class="grid text-sm"></span><span class="text-sm font-bold text-nequi-pink">Cambiar</span></button>
+              <select required id="source-account" hidden></select>
+            </div>
+            <div id="withdraw-fields" class="grid gap-4 [&[hidden]]:hidden" hidden>
+              <div class="grid gap-1.5">
+                <label for="withdraw-method" class="text-sm font-bold text-nequi-purple">¿Dónde vas a sacar?</label>
+                <select id="withdraw-method" class="min-h-11 w-full rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20">
+                  <option selected value="cajero">Cajero</option>
+                  <option value="sucursal">Sucursal</option>
+                </select>
+              </div>
+            </div>
+            <div id="third-fields" class="grid gap-4 [&[hidden]]:hidden" hidden>
+              <div class="grid gap-1.5">
+                <label for="target-number" class="text-sm font-bold text-nequi-purple">Número de cuenta destino</label>
+                <input id="target-number" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Ej: 4002234567" autocomplete="off" aria-describedby="target-owner" class="min-h-11 w-full rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20">
+                <p id="target-owner" class="min-h-5 text-sm font-semibold" aria-live="polite"></p>
+              </div>
+              <div class="grid gap-1.5">
+                <label for="transfer-message" class="text-sm font-bold text-nequi-purple">Mensaje (opcional)</label>
+                <input id="transfer-message" type="text" maxlength="100" placeholder="Ej: Pago del almuerzo" class="min-h-11 w-full rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20">
+              </div>
+            </div>
+            <div id="own-fields" class="grid gap-4 [&[hidden]]:hidden" hidden>
+              <div class="grid gap-1.5">
+                <label for="target-chip" class="text-sm font-bold text-nequi-purple">¿A qué cuenta llega?</label>
+                <button type="button" id="target-chip" class="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border border-nequi-border bg-white px-4 py-2 text-left transition hover:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20"><span class="grid text-sm"></span><span class="text-sm font-bold text-nequi-pink">Cambiar</span></button>
+                <select id="target-account" hidden></select>
+              </div>
+            </div>
+            <button id="submit-btn" type="submit" class="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white transition hover:bg-[#bd006f] disabled:cursor-not-allowed disabled:opacity-50">Continuar</button>
+          </form>
+        </div>
       </section>
     </main>
   </div>
