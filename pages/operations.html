@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#200043">
   <script src="../js/theme.js"></script>
+  <script type="module" src="../js/transactions.js"></script>
   <title>Operaciones | BancaWeb</title>
   <link rel="stylesheet" href="../css/tailwind-built.css">
   <link rel="stylesheet" href="../css/styles.css">
@@ -57,7 +58,7 @@
         <h1>Operaciones</h1>
         <p>Realiza tus operaciones de forma sencilla.</p>
       </header>
-      <div role="group" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 mb-6" aria-label="Tipo de operación">
+      <div id="operation-menu" role="group" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 mb-6 [&[hidden]]:hidden" aria-label="Tipo de operación">
         <button
           class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
           type="button" data-op="deposit"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink" viewBox="0 0 24 24"
@@ -102,6 +103,10 @@
           <span class="text-xs font-normal text-nequi-muted md:text-sm">Transfiere dinero entre tus cuentas</span>
         </button>
       </div>
+      <section id="operation-screen" hidden>
+        <button id="back-btn" type="button">volver</button>
+        <h2 id="operation-title"></h2>
+      </section>
     </main>
   </div>
 </body>
