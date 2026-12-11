@@ -22,12 +22,14 @@ export function getUserId() {
 
 export async function verifyActiveUser(userId) {
   const user = await getUserById(userId);
-  if (user.status === "blocked") {
+  if (user.status === "blocked" || user.role !== "client") {
     clearSession();
     await window.Swal?.fire({
       icon: "warning",
-      title: "Usuario bloqueado",
-      text: "Tu acceso fue bloqueado por administración. Inicia sesión con otro usuario.",
+      title: user.status === "blocked" ? "Usuario bloqueado" : "Acceso no disponible",
+      text: user.status === "blocked"
+        ? "Tu acceso fue bloqueado por administración. Inicia sesión con otro usuario."
+        : "Esta sección está disponible únicamente para clientes.",
       confirmButtonColor: "#da0081"
     });
     window.location.replace("./login.html");

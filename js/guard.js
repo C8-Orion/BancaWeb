@@ -1,11 +1,25 @@
-// js/guard.js
-// Guardia de sesión para páginas privadas (BAN-16).
-// Se carga como módulo en el <head>, ANTES del script propio de cada página.
+// Guardia de rutas privadas: se carga en el <head> antes del contenido de la vista.
 import { readSession } from "./utils.js";
 
-if (!readSession()) {
-    // Oculta la página mientras se redirige, para que no se vea contenido privado
+const session = readSession();
+const path = window.location.pathname;
+const isAdminPage = path.endsWith("/admin.html");
+const isPublicPage = path.endsWith("/login.html") || path.endsWith("/registro.html");
+
+if (!isPublicPage) {
+  let destination = null;
+
+  if (!session) {
+    destination = "./login.html";
+  } else if (session.role === "admin" && !isAdminPage) {
+    destination = "./admin.html";
+  } else if (session.role !== "admin" && isAdminPage) {
+    destination = "./dashboard.html";
+  }
+
+  if (destination) {
+    // Evita mostrar por un instante contenido de una página no autorizada.
     document.documentElement.style.visibility = "hidden";
-    // replace (en vez de href): "Atrás" no devuelve a la página privada
-    window.location.replace("./login.html");
+    window.location.replace(destination);
+  }
 }
