@@ -51,17 +51,48 @@
         </a>
       </nav>
     </aside>
-    <main class="min-w-0 px-4 py-6 pb-24 md:px-6 md:pb-8 lg:px-10 lg:py-8">
+    <main class="flex flex-col min-w-0 px-4 py-6 pb-24 md:px-6 md:pb-8 lg:px-10 lg:py-8">
       <header class="page-intro">
         <p class="page-eyebrow">MOVIMIENTOS</p>
         <h1>Operaciones</h1>
         <p>Realiza tus operaciones de forma sencilla.</p>
       </header>
-      <div role="group" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" aria-label="Tipo de operación">
-        <button class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm font-bold text-nequi-purple transition hover:border-nequi-pink" type="button" data-op="deposit">Meter plata</button>
-        <button class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm font-bold text-nequi-purple transition hover:border-nequi-pink" type="button" data-op="withdrawal">Sacar plata</button>
-        <button class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm font-bold text-nequi-purple transition hover:border-nequi-pink" type="button" data-op="transfer_third">Enviar a otra persona</button>
-        <button class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm font-bold text-nequi-purple transition hover:border-nequi-pink" type="button" data-op="transfer_own">Pasar entre mis cuentas</button>
+      <div role="group" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 mb-6" aria-label="Tipo de operación">
+        <button
+          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
+          type="button" data-op="deposit"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M12 3v14" />
+            <path d="m6 11 6 6 6-6" />
+            <path d="M19 21H5" />
+          </svg>Meter plata</button>
+        <button
+          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
+          type="button" data-op="withdrawal"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M12 17V3" />
+            <path d="m6 9 6-6 6 6" />
+            <path d="M19 21H5" />
+          </svg>Sacar plata</button>
+        <button
+          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
+          type="button" data-op="transfer_third"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+            <path d="m21.854 2.147-10.94 10.939" />
+          </svg> Enviar a otra persona</button>
+        <button
+          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
+          type="button" data-op="transfer_own">
+          <svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink" aria-hidden="true">
+            <use href="../assets/icons.svg#icon-arrows-left-right"></use>
+          </svg>
+          Pasar entre mis cuentas
+        </button>
       </div>
     </main>
   </div>
