@@ -89,7 +89,7 @@ Demo cliente: `laura@demo.com` / `Demo1234*`. Demo administrador: `admin@bancawe
 
 ### Funciones API acordadas
 
-`js/api.js` exporta `getUsers`, `getUserById`, `createUser`, `updateUser`, `getAccounts`, `getAccountById`, `getAccountByNumber`, `createAccount`, `updateAccount`, `getTransactions`, `createTransaction`, `getAccountsByUser` y `getTransactionsByUser`. Cada persona puede agregar métodos allí para evitar duplicar llamadas HTTP.
+`js/api.js` exporta `getUsers`, `getUserById`, `createUser`, `updateUser`, `getAccounts`, `getAccountById`, `getAccountByNumber`, `createAccount`, `updateAccount`, `getTransactions`, `createTransaction`, `deleteTransaction`, `getAccountsByUser` y `getTransactionsByUser`. Cada persona puede agregar métodos allí para evitar duplicar llamadas HTTP.
 
 ## Operaciones con varias peticiones
 
