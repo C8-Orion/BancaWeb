@@ -57,12 +57,12 @@
         <h1>Operaciones</h1>
         <p>Realiza tus operaciones de forma sencilla.</p>
       </header>
-        <div role="group" aria-label="Tipo de operación">
-        <button aria-pressed="true" type="button" data-op="deposit">Meter plata</button>
-        <button aria-pressed="false" type="button" data-op="withdrawal">Sacar plata</button>
-        <button aria-pressed="false" type="button" data-op="transfer_third">Enviar a otra persona</button>
-        <button aria-pressed="false" type="button" data-op="transfer_own">Pasar entre mis cuentas</button>
-        </div>
+      <div role="group" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" aria-label="Tipo de operación">
+        <button class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm font-bold text-nequi-purple transition hover:border-nequi-pink" type="button" data-op="deposit">Meter plata</button>
+        <button class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm font-bold text-nequi-purple transition hover:border-nequi-pink" type="button" data-op="withdrawal">Sacar plata</button>
+        <button class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm font-bold text-nequi-purple transition hover:border-nequi-pink" type="button" data-op="transfer_third">Enviar a otra persona</button>
+        <button class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm font-bold text-nequi-purple transition hover:border-nequi-pink" type="button" data-op="transfer_own">Pasar entre mis cuentas</button>
+      </div>
     </main>
   </div>
 </body>
