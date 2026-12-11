@@ -77,6 +77,7 @@ export function bindThousandsInput(input, maxDigits = 12) {
   formatInput();
 }
 
+// Sesión: solo se conserva el identificador y la información mínima para navegar.
 export function readSession() {
   try {
     return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
@@ -103,6 +104,7 @@ export function requireSession() {
   return session;
 }
 
+// Calcula la edad real comparando día y mes; devuelve -1 si la fecha no es válida.
 export function calculateAge(birthDate, today = new Date()) {
   const birth = window.dayjs?.(birthDate);
   const reference = window.dayjs?.(today);
@@ -118,6 +120,7 @@ export function calculateAge(birthDate, today = new Date()) {
   return birthdayHasPassed ? age : age - 1;
 }
 
+// Rechaza cantidades vacías, infinitas, cero o negativas antes de una operación.
 export function isValidAmount(value) {
   const amount = Number(value);
   return Number.isFinite(amount) && amount > 0;

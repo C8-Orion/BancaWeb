@@ -1,8 +1,10 @@
+// M2 — Resume las cuentas y actividad del cliente autenticado.
 import { getAccountsByUser, getTransactionsByUser } from "./api.js";
 import { getUserId, verifyActiveUser, formatMoney, accountCard, transactionsTable, showError } from "./account-helpers.js";
 
 const $ = (id) => document.getElementById(id);
 
+// Agrupa movimientos por mes y dibuja seis meses de ingresos frente a egresos.
 function renderCashflowChart(transactions) {
   const canvas = $("cashflow-chart");
   if (!canvas || !window.Chart) return;
@@ -65,6 +67,7 @@ function renderCashflowChart(transactions) {
   });
 }
 
+// Carga los datos personales y financieros; nunca consulta cuentas de otros usuarios.
 async function init() {
   const userId = getUserId();
   if (!userId) return; // sin sesión: ya se redirigió al login
