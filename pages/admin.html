@@ -13,51 +13,69 @@
 </head>
 <body>
   <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)]">
-        <aside class="app-sidebar" aria-label="Navegación principal">
-      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
+        <aside class="app-sidebar admin-sidebar" aria-label="Navegación de administración">
+      <a class="sidebar-brand" href="./admin.html" aria-label="BancaWeb, panel de administración">
         <span class="sidebar-brand-mark" aria-hidden="true">b</span>
         <span>Banca<span class="sidebar-brand-light">Web</span></span>
       </a>
-      <nav class="sidebar-nav" aria-label="Secciones">
-        <a class="sidebar-link" href="./dashboard.html">
+      <nav class="sidebar-nav" aria-label="Secciones administrativas">
+        <a class="sidebar-link" href="#admin-overview" aria-current="page">
           <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
-          <span>Inicio</span>
+          <span>Panel</span>
         </a>
-        <a class="sidebar-link" href="./accounts.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
-          <span>Cuentas</span>
-        </a>
-        <a class="sidebar-link" href="./operations.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
-          <span>Operaciones</span>
-        </a>
-        <a class="sidebar-link" href="./history.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
-          <span>Historial</span>
-        </a>
-        <a class="sidebar-link" href="./profile.html">
+        <a class="sidebar-link" href="#clients-section">
           <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
-          <span>Perfil</span>
+          <span>Clientes</span>
+        </a>
+        <a class="sidebar-link" href="#transactions-section">
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <span>Transacciones</span>
         </a>
       </nav>
+      <div class="sidebar-footer">
+        <button class="sidebar-link sidebar-logout" id="admin-logout" type="button">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
     </aside>
     <main id="admin-panel" class="mx-auto w-full max-w-7xl px-4 py-6 pb-24 md:px-8 md:py-10" hidden>
-      <header class="mb-6">
-        <a class="mb-3 inline-block text-sm font-semibold text-nequi-purple no-underline hover:text-nequi-pink" href="./dashboard.html">← Volver al resumen</a>
+      <header class="mb-6" id="admin-overview">
         <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">ADMINISTRACIÓN</p>
         <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl">Panel de administración</h1>
-        <p class="mt-2 text-sm text-nequi-muted">Administra los clientes y consulta todas las transacciones.</p>
-        <button class="mt-4 min-h-10 rounded-xl border border-nequi-border px-4 text-sm font-bold text-nequi-purple hover:border-nequi-pink hover:text-nequi-pink" id="admin-logout" type="button">Cerrar sesión</button>
+        <p class="mt-2 text-sm text-nequi-muted">Gestiona el acceso de los clientes y consulta la actividad registrada.</p>
       </header>
 
-      <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="clients-title">
-        <div class="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><h2 class="m-0 text-lg font-bold text-nequi-purple" id="clients-title">Clientes</h2><p class="mt-1 text-xs text-nequi-muted" id="client-count" aria-live="polite">Cargando clientes…</p></div><input class="min-h-10 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="client-search" type="search" placeholder="Buscar nombre o correo" aria-label="Buscar clientes"></div>
+      <section class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Resumen administrativo" aria-live="polite">
+        <article class="rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm"><p class="m-0 text-xs text-nequi-muted">Clientes registrados</p><p class="mb-0 mt-2 text-2xl font-bold text-nequi-purple" id="stat-clients">—</p></article>
+        <article class="rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm"><p class="m-0 text-xs text-nequi-muted">Clientes activos</p><p class="mb-0 mt-2 text-2xl font-bold text-emerald-700" id="stat-active">—</p></article>
+        <article class="rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm"><p class="m-0 text-xs text-nequi-muted">Clientes bloqueados</p><p class="mb-0 mt-2 text-2xl font-bold text-red-700" id="stat-blocked">—</p></article>
+        <article class="rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm"><p class="m-0 text-xs text-nequi-muted">Transacciones</p><p class="mb-0 mt-2 text-2xl font-bold text-nequi-purple" id="stat-transactions">—</p></article>
+      </section>
+
+      <section class="mb-6 scroll-mt-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" id="clients-section" aria-labelledby="clients-title">
+        <div class="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div><h2 class="m-0 text-lg font-bold text-nequi-purple" id="clients-title">Clientes</h2><p class="mt-1 text-xs text-nequi-muted" id="client-count" aria-live="polite">Cargando clientes…</p></div>
+          <div class="grid gap-2 sm:grid-cols-[minmax(220px,1fr)_170px]">
+            <input class="min-h-10 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="client-search" type="search" placeholder="Nombre, correo o documento" aria-label="Buscar clientes por nombre, correo o documento">
+            <select class="min-h-10 rounded-xl border border-nequi-border bg-white px-3 text-sm" id="client-status-filter" aria-label="Filtrar clientes por estado"><option value="all">Todos los estados</option><option value="active">Activos</option><option value="blocked">Bloqueados</option></select>
+          </div>
+        </div>
         <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3" id="client-list" aria-live="polite"></div>
       </section>
 
-      <section class="rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" aria-labelledby="transactions-title">
-        <div class="mb-4"><h2 class="m-0 text-lg font-bold text-nequi-purple" id="transactions-title">Todas las transacciones</h2><p class="mt-1 text-xs text-nequi-muted" id="transaction-count" aria-live="polite">Cargando movimientos…</p></div>
-        <div class="w-full overflow-x-auto"><table class="w-full min-w-[760px] border-collapse text-left"><thead class="text-nequi-muted"><tr><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase">Fecha</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase">Cliente</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase">Movimiento</th><th class="border-b border-nequi-border px-3 py-3 text-right text-[10px] font-bold uppercase">Monto</th></tr></thead><tbody id="transaction-list"></tbody></table></div>
+      <section class="scroll-mt-6 rounded-card border border-nequi-border bg-nequi-surface p-4 shadow-sm md:p-6" id="transactions-section" aria-labelledby="transactions-title">
+        <div class="mb-4 flex flex-col justify-between gap-3 xl:flex-row xl:items-end">
+          <div><h2 class="m-0 text-lg font-bold text-nequi-purple" id="transactions-title">Todas las transacciones</h2><p class="mt-1 text-xs text-nequi-muted" id="transaction-count" aria-live="polite">Cargando movimientos…</p></div>
+          <form class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4" id="transaction-filters" aria-label="Filtros de transacciones">
+            <select class="min-h-10 rounded-xl border border-nequi-border bg-white px-3 text-sm" id="transaction-client-filter" aria-label="Filtrar por cliente"><option value="">Todos los clientes</option></select>
+            <select class="min-h-10 rounded-xl border border-nequi-border bg-white px-3 text-sm" id="transaction-type-filter" aria-label="Filtrar por tipo"><option value="">Todos los movimientos</option><option value="deposit">Depósitos</option><option value="withdrawal">Retiros</option><option value="transfer_in">Transferencias recibidas</option><option value="transfer_out">Transferencias enviadas</option><option value="service_payment">Pagos de servicios</option></select>
+            <label class="sr-only" for="transaction-date-from">Desde</label><input class="min-h-10 rounded-xl border border-nequi-border bg-white px-3 text-sm" id="transaction-date-from" type="date" aria-label="Fecha desde">
+            <label class="sr-only" for="transaction-date-to">Hasta</label><input class="min-h-10 rounded-xl border border-nequi-border bg-white px-3 text-sm" id="transaction-date-to" type="date" aria-label="Fecha hasta">
+          </form>
+        </div>
+        <p id="transaction-feedback" class="mb-3 rounded-xl bg-nequi-page px-4 py-3 text-sm text-nequi-muted" role="status" aria-live="polite" hidden></p>
+        <div class="w-full overflow-x-auto"><table class="w-full min-w-[900px] border-collapse text-left"><thead class="text-nequi-muted"><tr><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase" scope="col">Fecha</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase" scope="col">Cliente</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase" scope="col">Cuenta</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase" scope="col">Movimiento</th><th class="border-b border-nequi-border px-3 py-3 text-right text-[10px] font-bold uppercase" scope="col">Monto</th></tr></thead><tbody id="transaction-list"></tbody></table></div>
       </section>
     </main>
   </div>

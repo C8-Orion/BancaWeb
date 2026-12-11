@@ -2685,6 +2685,34 @@ textarea {
   flex: 0 0 18px;
 }
 
+.admin-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar .sidebar-nav {
+  flex: 1;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.sidebar-logout {
+  width: 100%;
+  border: 1px solid #ffffff2b;
+  background: #ffffff08;
+  color: #f3eafa;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-logout:hover {
+  background: #ffffff15;
+}
+
 .page-intro {
   margin-bottom: 24px;
 }
@@ -2785,6 +2813,32 @@ textarea {
   .sidebar-icon {
     width: 18px;
     height: 18px;
+  }
+
+  .admin-sidebar {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .admin-sidebar .sidebar-nav {
+    flex: 1;
+  }
+
+  .admin-sidebar .sidebar-footer {
+    width: 64px;
+    margin: 0 0 0 4px;
+    padding: 0;
+  }
+
+  .admin-sidebar .sidebar-logout {
+    min-height: 52px;
+    padding: 5px 3px;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    font-size: 9px;
+    text-align: center;
   }
 }
 
