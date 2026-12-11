@@ -1254,12 +1254,23 @@ textarea {
   color: var(--ink);
   box-shadow: 0 34px 90px #0b001a80;
   transform: rotate(4deg);
-  animation: landing-phone-float 6s ease-in-out infinite;
+  animation: landing-phone-float 4.5s ease-in-out infinite;
+
+  50% {
+    translate: 0 -12px;
+  }
 }
 
 @keyframes landing-phone-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -6px; }
+
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -6px;
+  }
 }
 
 .landing-phone::before {
@@ -1792,16 +1803,30 @@ textarea {
   border-radius: 5px 5px 0 0;
   background: linear-gradient(180deg, #ed1591, #a00073);
   transform-origin: center bottom;
-  animation: landing-chart-breathe 2.8s ease-in-out infinite alternate;
+  animation: landing-chart-breathe 2s ease-in-out infinite alternate;
+
+  from {
+    transform: scaleY(.80);
+  }
 }
 
 @keyframes landing-chart-breathe {
-  from { transform: scaleY(.94); }
-  to { transform: scaleY(1); }
+  from {
+    transform: scaleY(.94);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
 }
 
-.experience-chart i:nth-child(3n + 1) { animation-delay: -1.2s; }
-.experience-chart i:nth-child(3n + 2) { animation-delay: -.6s; }
+.experience-chart i:nth-child(3n + 1) {
+  animation-delay: -1.2s;
+}
+
+.experience-chart i:nth-child(3n + 2) {
+  animation-delay: -.6s;
+}
 
 .experience-chart i:nth-child(1) {
   height: 25%;
@@ -3071,9 +3096,17 @@ textarea {
   animation-delay: var(--motion-delay, 0ms);
 }
 
-.feature-card:nth-child(2) { --motion-delay: 80ms; }
-.feature-card:nth-child(3) { --motion-delay: 160ms; }
-.feature-card:nth-child(4) { --motion-delay: 240ms; }
+.feature-card:nth-child(2) {
+  --motion-delay: 80ms;
+}
+
+.feature-card:nth-child(3) {
+  --motion-delay: 160ms;
+}
+
+.feature-card:nth-child(4) {
+  --motion-delay: 240ms;
+}
 
 .feature-icon .lucide {
   width: 32px;
@@ -3096,8 +3129,13 @@ textarea {
   font-weight: 650;
 }
 
-.app-live-notification[data-type="error"] { background: #c23b52; }
-.app-live-notification[data-type="info"] { background: #4b2765; }
+.app-live-notification[data-type="error"] {
+  background: #c23b52;
+}
+
+.app-live-notification[data-type="info"] {
+  background: #4b2765;
+}
 
 .notyf__toast {
   max-width: min(26rem, calc(100vw - 2rem));
@@ -3109,7 +3147,11 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-motion], .animate__animated, .landing-phone, .experience-chart i {
+
+  [data-motion],
+  .animate__animated,
+  .landing-phone,
+  .experience-chart i {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     animation-delay: 0ms !important;
