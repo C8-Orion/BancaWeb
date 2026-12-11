@@ -7,6 +7,15 @@ const transactionList = document.querySelector("#transaction-list");
 const clientCount = document.querySelector("#client-count");
 const transactionCount = document.querySelector("#transaction-count");
 const search = document.querySelector("#client-search");
+const clientStatusFilter = document.querySelector("#client-status-filter");
+const transactionFilters = document.querySelector("#transaction-filters");
+const transactionClientFilter = document.querySelector("#transaction-client-filter");
+const transactionTypeFilter = document.querySelector("#transaction-type-filter");
+const transactionDateFrom = document.querySelector("#transaction-date-from");
+const transactionDateTo = document.querySelector("#transaction-date-to");
+const transactionFeedback = document.querySelector("#transaction-feedback");
+const sidebarLinks = document.querySelectorAll(".admin-sidebar .sidebar-link[href^='#']");
+
 let clients = [];
 let transactions = [];
 let accounts = [];
@@ -26,14 +35,47 @@ function escapeHTML(value) {
   })[character]);
 }
 
-function renderClients(query = "") {
-  const normalized = query.trim().toLowerCase();
-  const visible = clients.filter((client) => `${client.name} ${client.email} ${client.document}`.toLowerCase().includes(normalized));
+function accountForTransaction(transaction) {
+  return accounts.find((item) => String(item.id) === String(transaction.accountId));
+}
+
+function clientForTransaction(transaction) {
+  const account = accountForTransaction(transaction);
+  return clients.find((client) => String(client.id) === String(account?.userId));
+}
+
+function normalizedTransactionType(transaction) {
+  const type = String(transaction.type || "").toLowerCase();
+  if (["transfer_in", "transfer_out", "service_payment"].includes(type)) return type;
+  const description = String(transaction.description || "").toLowerCase();
+  if (type === "deposit" && /transferencia\s+(recibida|de|desde)/i.test(description)) return "transfer_in";
+  if (type === "withdrawal" && /transferencia\s+(a|enviada|realizada)/i.test(description)) return "transfer_out";
+  return type;
+}
+
+function renderSummary() {
+  const activeCount = clients.filter((client) => client.status !== "blocked").length;
+  document.querySelector("#stat-clients").textContent = clients.length;
+  document.querySelector("#stat-active").textContent = activeCount;
+  document.querySelector("#stat-blocked").textContent = clients.length - activeCount;
+  document.querySelector("#stat-transactions").textContent = transactions.length;
+}
+
+function renderClients() {
+  const normalized = search.value.trim().toLowerCase();
+  const selectedStatus = clientStatusFilter.value;
+  const visible = clients.filter((client) => {
+    const searchable = `${client.name} ${client.email} ${client.document}`.toLowerCase();
+    const status = client.status === "blocked" ? "blocked" : "active";
+    return searchable.includes(normalized) && (selectedStatus === "all" || selectedStatus === status);
+  });
+
   clientCount.textContent = `${visible.length} de ${clients.length} clientes`;
   if (visible.length === 0) {
-    clientList.innerHTML = `<p class="rounded-xl bg-nequi-page p-4 text-sm text-nequi-muted">No encontramos clientes para esa búsqueda.</p>`;
+    clientList.innerHTML = `<p class="rounded-xl bg-nequi-page p-4 text-sm text-nequi-muted">${clients.length ? "No hay clientes que coincidan con esos filtros." : "Todavía no hay clientes registrados."}</p>`;
     return;
   }
+
   clientList.innerHTML = visible.map((client) => {
     const blocked = client.status === "blocked";
     return `<article class="rounded-xl border border-nequi-border p-4">
@@ -44,15 +86,83 @@ function renderClients(query = "") {
   }).join("");
 }
 
+function populateTransactionClientFilter() {
+  const previousValue = transactionClientFilter.value;
+  const options = clients.map((client) =>
+    `<option value="${escapeHTML(client.id)}">${escapeHTML(client.name)}</option>`
+  ).join("");
+  transactionClientFilter.innerHTML = `<option value="">Todos los clientes</option>${options}`;
+  if (clients.some((client) => String(client.id) === previousValue)) {
+    transactionClientFilter.value = previousValue;
+  }
+}
+
+function showTransactionFeedback(message, isError = false) {
+  transactionFeedback.textContent = message;
+  transactionFeedback.className = isError
+    ? "mb-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"
+    : "mb-3 rounded-xl bg-nequi-page px-4 py-3 text-sm text-nequi-muted";
+  transactionFeedback.hidden = false;
+}
+
+function transactionMatchesFilters(transaction) {
+  const account = accountForTransaction(transaction);
+  const clientId = transactionClientFilter.value;
+  const selectedType = transactionTypeFilter.value;
+  const from = transactionDateFrom.value;
+  const to = transactionDateTo.value;
+  const transactionDay = String(transaction.date || "").slice(0, 10);
+
+  if (clientId && String(account?.userId) !== clientId) return false;
+  if (selectedType && normalizedTransactionType(transaction) !== selectedType) return false;
+  if (from && transactionDay < from) return false;
+  if (to && transactionDay > to) return false;
+  return true;
+}
+
 function renderTransactions() {
-  const sorted = [...transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
-  transactionCount.textContent = `${sorted.length} transacciones registradas`;
-  transactionList.innerHTML = sorted.map((transaction) => {
-    const account = accounts.find((item) => String(item.id) === String(transaction.accountId));
-    const client = clients.find((item) => String(item.id) === String(account?.userId));
-    return `<tr class="border-b border-nequi-border last:border-0"><td class="whitespace-nowrap px-3 py-3 text-xs text-nequi-muted">${escapeHTML(formatDate(transaction.date))}</td><td class="px-3 py-3 text-xs text-nequi-ink">${escapeHTML(client?.name || "Cliente no disponible")}</td><td class="px-3 py-3 text-xs text-nequi-ink">${escapeHTML(labels[transaction.type] || transaction.type)}<span class="mt-1 block max-w-64 truncate text-[10px] text-nequi-muted">${escapeHTML(transaction.description)}</span></td><td class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold text-nequi-purple">${formatMoney(transaction.amount)}</td></tr>`;
+  if (transactionDateFrom.value && transactionDateTo.value && transactionDateFrom.value > transactionDateTo.value) {
+    transactionCount.textContent = `0 de ${transactions.length} transacciones`;
+    transactionList.innerHTML = "";
+    showTransactionFeedback("La fecha inicial debe ser anterior o igual a la fecha final.", true);
+    return;
+  }
+
+  const visible = transactions
+    .filter(transactionMatchesFilters)
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+  transactionCount.textContent = `${visible.length} de ${transactions.length} transacciones`;
+  transactionFeedback.hidden = true;
+
+  if (visible.length === 0) {
+    transactionList.innerHTML = "";
+    showTransactionFeedback(transactions.length
+      ? "No encontramos transacciones con esos filtros. Prueba con otros criterios."
+      : "Todavía no hay transacciones registradas.");
+    return;
+  }
+
+  transactionList.innerHTML = visible.map((transaction) => {
+    const account = accountForTransaction(transaction);
+    const client = clientForTransaction(transaction);
+    const type = normalizedTransactionType(transaction);
+    const incoming = ["deposit", "transfer_in"].includes(type);
+    const amountTone = incoming ? "text-emerald-700" : "text-red-700";
+    const sign = incoming ? "+" : "−";
+    const accountNumber = account?.number ? `••${String(account.number).slice(-4)}` : "No disponible";
+    const movement = labels[type] || type || "Movimiento";
+    const date = Number.isNaN(new Date(transaction.date).getTime())
+      ? "Fecha no disponible"
+      : formatDate(transaction.date, { dateStyle: "medium", timeStyle: "short" });
+
+    return `<tr class="border-b border-nequi-border last:border-0">
+      <td class="whitespace-nowrap px-3 py-3 text-xs text-nequi-muted">${escapeHTML(date)}</td>
+      <td class="px-3 py-3 text-xs text-nequi-ink">${escapeHTML(client?.name || "Cliente no disponible")}</td>
+      <td class="whitespace-nowrap px-3 py-3 text-xs text-nequi-muted">${escapeHTML(accountNumber)}</td>
+      <td class="px-3 py-3 text-xs text-nequi-ink">${escapeHTML(movement)}<span class="mt-1 block max-w-64 truncate text-[10px] text-nequi-muted">${escapeHTML(transaction.description || "Sin descripción")}</span></td>
+      <td class="whitespace-nowrap px-3 py-3 text-right text-xs font-bold ${amountTone}">${sign}${escapeHTML(formatMoney(transaction.amount))}</td>
+    </tr>`;
   }).join("");
-  if (sorted.length === 0) transactionList.innerHTML = `<tr><td class="px-3 py-5 text-sm text-nequi-muted" colspan="4">Todavía no hay transacciones.</td></tr>`;
 }
 
 clientList.addEventListener("click", async (event) => {
@@ -70,11 +180,13 @@ clientList.addEventListener("click", async (event) => {
     confirmButtonColor: "#da0081"
   });
   if (!answer.isConfirmed || !client) return;
+
   button.disabled = true;
   try {
     const updated = await updateUser(client.id, { status: button.dataset.nextStatus });
     clients = clients.map((item) => String(item.id) === String(updated.id) ? updated : item);
-    renderClients(search.value);
+    renderSummary();
+    renderClients();
   } catch (error) {
     console.error("No se pudo cambiar el estado del usuario:", error);
     window.Swal.fire({ icon: "error", title: "No se pudo actualizar", text: "Revisa la conexión con la API e inténtalo de nuevo.", confirmButtonColor: "#da0081" });
@@ -82,7 +194,14 @@ clientList.addEventListener("click", async (event) => {
   }
 });
 
-search.addEventListener("input", () => renderClients(search.value));
+search.addEventListener("input", renderClients);
+clientStatusFilter.addEventListener("change", renderClients);
+transactionFilters.addEventListener("change", renderTransactions);
+transactionFilters.addEventListener("submit", (event) => event.preventDefault());
+sidebarLinks.forEach((link) => link.addEventListener("click", () => {
+  sidebarLinks.forEach((item) => item.removeAttribute("aria-current"));
+  link.setAttribute("aria-current", "page");
+}));
 
 async function init() {
   const session = readSession();
@@ -124,6 +243,8 @@ async function refreshData() {
     clients = users.filter((user) => user.role === "client");
     accounts = allAccounts;
     transactions = allTransactions;
+    renderSummary();
+    populateTransactionClientFilter();
     renderClients();
     renderTransactions();
   } catch (error) {
@@ -131,6 +252,8 @@ async function refreshData() {
     clientCount.textContent = "No se pudo cargar la información";
     transactionCount.textContent = "No se pudo cargar la información";
     clientList.innerHTML = `<p class="text-sm text-red-700" role="alert">Verifica que la API esté disponible e intenta recargar.</p>`;
+    transactionList.innerHTML = "";
+    showTransactionFeedback("No se pudieron cargar las transacciones. Verifica la conexión con la API.", true);
   } finally {
     refreshing = false;
   }
