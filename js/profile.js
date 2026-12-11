@@ -1,6 +1,7 @@
 // M6 — Consulta y edición de datos personales, y cambio del PIN de acceso.
 import { getUserById, getUsers, updateUser } from "./api.js";
-import { readSession, saveSession, clearSession } from "./utils.js";
+import { verifyActiveUser } from "./account-helpers.js";
+import { readSession, saveSession } from "./utils.js";
 import { notifySuccess } from "./notifications.js";
 // Se reutilizan el cierre de sesión y las validaciones del registro (no se duplica código)
 import {
@@ -46,14 +47,8 @@ async function loadProfile() {
     }
 
     try {
-        const user = await getUserById(session.id);
-
-        // Si el administrador bloqueó la cuenta mientras había sesión, se cierra
-        if (user.status === "blocked") {
-            clearSession();
-            window.location.replace("./login.html");
-            return;
-        }
+        const user = await verifyActiveUser(session.id);
+        if (!user) return;
 
         currentUser = user; // se guarda para detectar cambios y para el PATCH (el id sale de la sesión, no del formulario)
 
@@ -106,6 +101,8 @@ profileForm.addEventListener("submit", async (event) => {
     submitButton.disabled = true; // evita doble clic mientras se guarda
 
     try {
+        if (!await verifyActiveUser(currentUser.id)) return;
+
         // El correo nuevo no puede pertenecer a OTRO usuario. Se ignora al propio
         // comparando ids como texto, porque JSON Server puede devolverlos como número o como texto.
         if (changes.email) {
@@ -197,6 +194,8 @@ pinForm.addEventListener("submit", async (event) => {
   submitButton.disabled = true; // evita doble clic mientras se guarda
 
   try {
+    if (!await verifyActiveUser(session.id)) return;
+
     // Se lee el usuario fresco del servidor: se compara con el PIN actual real,
     // no con una copia vieja (por ejemplo, si el PIN cambió desde otra pestaña).
     const user = await getUserById(session.id);

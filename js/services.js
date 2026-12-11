@@ -63,6 +63,7 @@ form.addEventListener("submit", async (event) => {
     window.Swal?.fire({ icon: "warning", title: "Saldo insuficiente", text: "El valor del pago supera el saldo disponible de esta cuenta.", confirmButtonColor: "#da0081" });
     return;
   }
+  if (!await verifyActiveUser(userId)) return;
 
   payButton.disabled = true;
   payButton.textContent = "Procesando…";
