@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
   <script type="module" src="../js/guard.js"></script>
     <script src="../js/theme.js"></script>
 <meta name="theme-color" content="#200043">
@@ -55,7 +56,7 @@
           <h2 class="m-0 text-lg font-bold text-nequi-purple" id="loan-title">Crédito de cuota fija</h2>
           <p class="mt-1 text-xs text-nequi-muted">Estimación con amortización mensual y tasa efectiva anual.</p>
           <form id="loan-form" class="mt-5 grid gap-4">
-            <div class="grid gap-1.5"><label class="text-xs font-bold" for="loan-amount">Valor del crédito (COP)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="loan-amount" name="amount" type="number" min="10000" max="2000000000" step="10000" value="10000000" required></div>
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="loan-amount">Valor del crédito (COP)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="loan-amount" name="amount" type="text" inputmode="numeric" autocomplete="off" data-money-input value="10000000" required></div>
             <div class="grid gap-1.5"><label class="text-xs font-bold" for="loan-rate">Tasa efectiva anual (%)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="loan-rate" name="rate" type="number" min="0" max="100" step="0.1" value="18" required></div>
             <div class="grid gap-1.5"><label class="text-xs font-bold" for="loan-term">Plazo (meses)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="loan-term" name="term" type="number" min="1" max="360" step="1" value="36" required></div>
             <button class="min-h-11 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white transition hover:bg-[#bd006f]" type="submit">Calcular cuota</button>
@@ -67,7 +68,7 @@
           <h2 class="m-0 text-lg font-bold text-nequi-purple" id="cdt-title">CDT estimado</h2>
           <p class="mt-1 text-xs text-nequi-muted">Proyección compuesta con base de 365 días.</p>
           <form id="cdt-form" class="mt-5 grid gap-4">
-            <div class="grid gap-1.5"><label class="text-xs font-bold" for="cdt-amount">Valor a invertir (COP)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="cdt-amount" name="amount" type="number" min="10000" max="2000000000" step="10000" value="5000000" required></div>
+            <div class="grid gap-1.5"><label class="text-xs font-bold" for="cdt-amount">Valor a invertir (COP)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="cdt-amount" name="amount" type="text" inputmode="numeric" autocomplete="off" data-money-input value="5000000" required></div>
             <div class="grid gap-1.5"><label class="text-xs font-bold" for="cdt-rate">Tasa efectiva anual (%)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="cdt-rate" name="rate" type="number" min="0" max="100" step="0.1" value="10" required></div>
             <div class="grid gap-1.5"><label class="text-xs font-bold" for="cdt-days">Plazo (días)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="cdt-days" name="days" type="number" min="30" max="1825" step="1" value="180" required></div>
             <button class="min-h-11 rounded-xl bg-nequi-purple px-5 text-sm font-bold text-white transition hover:bg-[#35006d]" type="submit">Calcular rendimiento</button>

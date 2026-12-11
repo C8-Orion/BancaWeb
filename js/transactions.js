@@ -1,8 +1,7 @@
 // Traigo las funciones que necesito de otros archivos
 import { createTransaction, deleteTransaction, getAccountById, getAccountByNumber, getAccountsByUser, getUserById, updateAccount } from "./api.js";
 import { bindThousandsInput, formatDate, formatMoney, isValidAmount, parseMoneyInput, readSession } from "./utils.js";
-import { verifyActiveUser } from "./account-helpers.js";
-import { ACCOUNT_TYPES } from "./account-helpers.js";
+import { ACCOUNT_TYPES, verifyActiveUser } from "./account-helpers.js";
 
 // Guardo las partes de la página que voy a usar
 const menu = document.getElementById("operation-menu");

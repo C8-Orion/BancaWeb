@@ -1,60 +1,22 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
   <meta name="theme-color" content="#200043">
   <script type="module" src="../js/guard.js"></script>
   <script src="../js/theme.js"></script>
   <title>Detalle de cuenta | BancaWeb</title>
   <link rel="stylesheet" href="../css/tailwind-built.css">
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+  <script type="module" src="../js/account-detail.js"></script>
 </head>
-<body>
-  <div class="app-layout">
-                <aside class="app-sidebar" aria-label="Navegación principal">
-      <a class="sidebar-brand" href="./dashboard.html" aria-label="BancaWeb, ir al inicio">
-        <span class="sidebar-brand-mark" aria-hidden="true">b</span>
-        <span>Banca<span class="sidebar-brand-light">Web</span></span>
-      </a>
-      <nav class="sidebar-nav" aria-label="Secciones">
-        <a class="sidebar-link" href="./dashboard.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#house"></use></svg>
-          <span>Inicio</span>
-        </a>
-        <a class="sidebar-link" href="./accounts.html" aria-current="page">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#wallet-cards"></use></svg>
-          <span>Cuentas</span>
-        </a>
-        <a class="sidebar-link" href="./operations.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#arrow-left-right"></use></svg>
-          <span>Operaciones</span>
-        </a>
-        <a class="sidebar-link" href="./history.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#list"></use></svg>
-          <span>Historial</span>
-        </a>
-        <a class="sidebar-link" href="./profile.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#user-round"></use></svg>
-          <span>Perfil</span>
-        </a>
-      </nav>
-    </aside>
-    <main class="min-w-0 px-4 py-6 pb-24 md:px-6 md:pb-8 lg:px-10 lg:py-8">
-      <header class="page-intro">
-        <p class="page-eyebrow">CUENTAS</p>
-        <h1>Detalle de cuenta</h1>
-        <p>Consulta el saldo y los movimientos de tu cuenta.</p>
-      </header>
-      <section class="page-placeholder" aria-live="polite">
-        <p>Esta sección está en preparación.</p>
-      </section>
-    </main>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.23/dayjs.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.23/locale/es.js"></script>
-  <script type="module" src="../js/ui-enhancements.js"></script>
+<body class="min-h-screen bg-nequi-page text-nequi-ink">
+  <main class="mx-auto grid min-h-screen max-w-xl content-center gap-3 px-5 py-12 text-center">
+    <h1 class="m-0 text-2xl font-bold text-nequi-purple">Abriendo el detalle de tu cuenta</h1>
+    <p class="m-0 text-sm text-nequi-muted">El detalle se consulta desde Mis cuentas.</p>
+    <a class="mx-auto mt-2 font-bold text-nequi-pink" href="./accounts.html">Ir a Mis cuentas</a>
+  </main>
 </body>
 </html>
