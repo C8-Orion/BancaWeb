@@ -1,10 +1,19 @@
+// Módulo opcional de simulación: calcula resultados en el navegador y no los persiste.
+import { bindThousandsInput, parseMoneyInput } from "./utils.js";
+
 const money = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 const percent = new Intl.NumberFormat("es-CO", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
 
+// Solo los valores en pesos usan separador de miles; tasas y plazos conservan decimales.
+document.querySelectorAll('[data-money-input]').forEach((input) => bindThousandsInput(input, 12));
+
 function readNumber(form, name) {
-  return Number(form.elements[name].value);
+  return name === "amount"
+    ? parseMoneyInput(form.elements[name].value)
+    : Number(form.elements[name].value);
 }
 
+// Comparte límites claros para monto, tasa y duración antes de calcular.
 function isValidRange(value, min, max) {
   return Number.isFinite(value) && value >= min && value <= max;
 }

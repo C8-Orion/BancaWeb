@@ -1,3 +1,4 @@
+/* 01. Tokens globales: colores, tipografía y superficies compartidas. */
 :root {
   color-scheme: light;
   --brand-purple: #200043;
@@ -118,6 +119,7 @@ textarea {
   font: inherit;
 }
 
+/* 02. Marca compartida y componentes del landing de bienvenida. */
 .topbar {
   height: 76px;
   padding: 0 clamp(20px, 6vw, 88px);
@@ -434,6 +436,7 @@ textarea {
 }
 
 /* Clases compartidas para las pantallas de módulos */
+/* 03. Estructura base de las pantallas privadas y formularios. */
 .app-shell {
   min-height: 100vh;
   display: grid;
@@ -520,6 +523,32 @@ textarea {
   border-color: var(--brand-pink);
 }
 
+/* 04. Fechas: conserva el selector nativo y unifica contraste y foco. */
+input[type="date"] {
+  min-height: 46px;
+  color: var(--ink);
+  color-scheme: light;
+  accent-color: var(--brand-pink);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  cursor: pointer;
+  opacity: .72;
+}
+
+:root.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+input[type="date"]:focus-visible {
+  outline: 3px solid #da008126;
+  border-color: var(--brand-pink);
+}
+
+/* 05. Acceso: casillas del PIN y estados de validación. */
 .auth-pin-group {
   display: flex;
   width: 100%;
@@ -569,6 +598,7 @@ textarea {
   color: var(--danger);
 }
 
+/* 06. Historial: filtros, tabla, estados vacíos y paginación. */
 .history-heading {
   display: flex;
   align-items: end;
@@ -832,6 +862,7 @@ textarea {
   text-align: center;
 }
 
+/* 07. Ajustes responsive de navegación, formularios e historial. */
 @media (max-width: 760px) {
   .topbar {
     height: 64px;
@@ -977,7 +1008,7 @@ textarea {
   }
 }
 
-/* Landing BancaWeb */
+/* 08. Landing principal: navegación, portada e ilustración del teléfono. */
 .landing-page {
   background: #fff;
 }
@@ -1526,6 +1557,7 @@ textarea {
   background: #ff53bd;
 }
 
+/* 09. Secciones informativas, tarjetas, experiencia, ayuda y pie del landing. */
 .landing-section {
   width: min(1160px, calc(100% - 48px));
   margin: auto;
@@ -2256,6 +2288,7 @@ textarea {
   font-size: 8px;
 }
 
+/* 10. Composición del landing en tablet y móvil. */
 @media (max-width: 900px) {
   .landing-header {
     gap: 20px;
@@ -2636,6 +2669,7 @@ textarea {
 }
 
 /* Navegación compartida de las páginas internas */
+/* 11. Diseño compartido de las páginas privadas: menú, botones y encabezados. */
 .app-layout {
   min-height: 100vh;
 }
@@ -2920,6 +2954,7 @@ textarea {
   }
 }
 
+/* 12. Variantes de modo oscuro para vistas autenticadas y landing. */
 :root.dark .theme-toggle,
 :root.dark .theme-toggle-floating {
   color: #f3eafa;
@@ -3088,7 +3123,7 @@ textarea {
   }
 }
 
-/* Shared motion and notification styling for the static HTML views. */
+/* 13. Animaciones, notificaciones y respeto por movimiento reducido. */
 [data-motion] {
   animation-duration: 650ms;
   animation-timing-function: cubic-bezier(.2, .75, .25, 1);

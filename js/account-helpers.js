@@ -1,9 +1,9 @@
-// Funciones compartidas por dashboard.js y accounts.js (M2 y M3)
+// Funciones reutilizables para identidad, presentación y estado de las cuentas.
 import { getUserById } from "./api.js";
 import { SESSION_KEY, CURRENCY, LOCALE } from "./config.js";
-import { clearSession } from "./utils.js";
+import { clearSession, formatDate } from "./utils.js";
 
-const DEMO_MODE = false;
+export { formatDate };
 
 // Devuelve el id del usuario autenticado; si no existe sesión, redirige al login.
 export function getUserId() {
@@ -44,15 +44,6 @@ export function formatMoney(value) {
     currency: CURRENCY,
     minimumFractionDigits: 0,
   });
-}
-
-export function formatDate(value) {
-  const date = window.dayjs?.(value);
-  if (date) return date.isValid() ? date.locale("es").format("D/M/YY, h:mm A") : "Fecha no disponible";
-  const nativeDate = new Date(value);
-  return Number.isNaN(nativeDate.getTime())
-    ? "Fecha no disponible"
-    : nativeDate.toLocaleString(LOCALE, { dateStyle: "short", timeStyle: "short" });
 }
 
 // 4001234567 -> ••4567
