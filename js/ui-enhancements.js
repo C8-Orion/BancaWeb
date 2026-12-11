@@ -1,11 +1,5 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function createLucideIcons() {
-  window.lucide?.createIcons({
-    attrs: { "stroke-width": 1.8, "aria-hidden": "true", focusable: "false" }
-  });
-}
-
 function observeMotion(root = document) {
   if (prefersReducedMotion) return;
   const targets = [
@@ -38,16 +32,5 @@ document.querySelectorAll([
 ].join(", "))
   .forEach((element) => element.setAttribute("data-motion", ""));
 
-createLucideIcons();
 observeMotion();
-
-const enhancementObserver = new MutationObserver((records) => {
-  records.forEach(({ addedNodes }) => {
-    addedNodes.forEach((node) => {
-      if (node.nodeType !== Node.ELEMENT_NODE) return;
-      createLucideIcons();
-      observeMotion(node);
-    });
-  });
-});
-enhancementObserver.observe(document.body, { childList: true, subtree: true });
+window.bancaMotion = { observe: observeMotion };
