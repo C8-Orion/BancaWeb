@@ -1,3 +1,4 @@
+// M6 — Consulta y edición de datos personales, y cambio del PIN de acceso.
 import { getUserById, getUsers, updateUser } from "./api.js";
 import { readSession, saveSession, clearSession } from "./utils.js";
 import { notifySuccess } from "./notifications.js";
@@ -35,6 +36,7 @@ function fillProfileForm(user) {
     profileForm.elements.phone.value = user.phone;
 }
 
+// Obtiene el perfil desde la API para no depender de datos de formulario o sesión antiguos.
 async function loadProfile() {
     // El id SIEMPRE sale de la sesión: así cada persona solo consulta su propia información.
     const session = readSession();

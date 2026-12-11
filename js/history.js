@@ -1,3 +1,4 @@
+// M5 — Historial privado: filtros combinables, paginación y extractos.
 import { getAccountsByUser, getTransactionsByUser } from "./api.js";
 import { verifyActiveUser } from "./account-helpers.js";
 import { formatDate, formatMoney, readSession } from "./utils.js";
@@ -303,6 +304,7 @@ function exportFilteredTransactionsPdf() {
   notifySuccess(`Se descargó el PDF con ${filteredTransactions.length} movimientos.`);
 }
 
+// Renderiza una página de hasta PAGE_SIZE movimientos y actualiza sus controles.
 function renderPage() {
   const totalPages = Math.max(1, Math.ceil(filteredTransactions.length / PAGE_SIZE));
   currentPage = Math.min(currentPage, totalPages);
@@ -352,6 +354,7 @@ function applyFilters() {
   renderPage();
 }
 
+// Carga cuentas y movimientos del usuario de la sesión, nunca del conjunto global.
 async function loadHistory() {
   if (!session?.id) {
     window.location.replace("./login.html");

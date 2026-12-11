@@ -1,3 +1,4 @@
+// Avisos breves no bloqueantes: usa Notyf y ofrece un fallback accesible sin la CDN.
 let notifier;
 
 function getNotifier() {

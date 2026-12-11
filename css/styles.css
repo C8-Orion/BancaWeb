@@ -435,7 +435,7 @@ textarea {
   font-size: 11px;
 }
 
-/* Clases compartidas para las pantallas de módulos */
+/* Clases compartidas para las pantallas de módulos. */
 /* 03. Estructura base de las pantallas privadas y formularios. */
 .app-shell {
   min-height: 100vh;
@@ -2668,7 +2668,7 @@ input[type="date"]:focus-visible {
   }
 }
 
-/* Navegación compartida de las páginas internas */
+/* Navegación compartida de las páginas internas. */
 /* 11. Diseño compartido de las páginas privadas: menú, botones y encabezados. */
 .app-layout {
   min-height: 100vh;

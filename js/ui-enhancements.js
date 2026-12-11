@@ -1,3 +1,4 @@
+// Mejoras visuales compartidas: entrada Animate.css al aparecer en pantalla.
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function observeMotion(root = document) {
