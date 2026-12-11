@@ -3,11 +3,22 @@
 // BAN-16: cierre de sesión. BAN-30: datos personales. BAN-31 (contraseña) llega después.
 import { getUserById } from "./api.js";
 import { readSession, clearSession } from "./utils.js";
-import { confirmLogout } from "./auth.js"; // pide confirmación, borra la sesión y redirige al login
+// Se reutilizan el cierre de sesión y las validaciones del registro (no se duplica código)
+import {
+    confirmLogout, validateName, validateEmail, validatePhone, validateForm, bindLiveValidation
+} from "./auth.js";
 
 const profileStatus = document.querySelector("#profile-status");
 const profileContent = document.querySelector("#profile-content");
 const profileForm = document.querySelector("#profile-form");
+
+// Solo los campos editables. El documento y la fecha de nacimiento son de solo lectura
+// y por eso no se validan ni se enviarán nunca al servidor.
+const PROFILE_VALIDATORS = {
+    name: validateName,
+    email: validateEmail,
+    phone: validatePhone
+};
 
 // Cierre de sesión ("?." evita un error si el botón no existe)
 document.querySelector("#logout-button")?.addEventListener("click", confirmLogout);
@@ -49,8 +60,15 @@ async function loadProfile() {
     }
 }
 
-// TEMPORAL: evita que el navegador recargue la página al enviar.
-// El guardado real llega en el commit 5 de BAN-30.
-profileForm.addEventListener("submit", (event) => event.preventDefault());
+// Validación en vivo: al salir de un campo se valida; mientras se corrige, el error se actualiza
+bindLiveValidation(profileForm, PROFILE_VALIDATORS);
 
-loadProfile();
+profileForm.addEventListener("submit", (event) => {
+    event.preventDefault(); // evita la recarga de la página
+    if (!validateForm(profileForm, PROFILE_VALIDATORS)) return; // hay errores: no se continúa
+
+    // TEMPORAL: en el commit 5 aquí se comprueba el correo y se actualiza en JSON Server.
+    console.info("[perfil] cambios válidos");
+});
+
+loadProfile();  // carga los datos del usuario al abrir la página
