@@ -1,6 +1,5 @@
 // Traigo las funciones que necesito de otros archivos
-import { createTransaction, getAccountById, getAccountByNumber, getAccountsByUser, getUserById, updateAccount } from "./api.js";
-import { API_URL } from "./config.js";
+import { createTransaction, deleteTransaction, getAccountById, getAccountByNumber, getAccountsByUser, getUserById, updateAccount } from "./api.js";
 import { formatDate, formatMoney, isValidAmount, readSession } from "./utils.js";
 import { ACCOUNT_TYPES } from "./account-helpers.js";
 
@@ -89,7 +88,17 @@ targetChip.addEventListener("click", () => pickAccount(targetAccount, "¿A qué 
 
 // Mientras escribe el monto le pongo los puntos de miles (50000 -> 50.000) para que se lea como plata
 amountInput.addEventListener("input", () => {
-    const digits = amountInput.value.replace(/\D/g, "").slice(0, 12);
+    const raw = amountInput.value.trim();
+    if (!/^[\d.]*$/.test(raw)) {
+        amountInput.setCustomValidity("Ingresa solo números y un monto mayor que cero.");
+        return;
+    }
+    const digits = raw.replace(/\D/g, "");
+    if (digits.length > 12) {
+        amountInput.setCustomValidity("El monto supera el máximo permitido.");
+        return;
+    }
+    amountInput.setCustomValidity("");
     amountInput.value = digits ? Number(digits).toLocaleString("es-CO") : "";
 });
 
@@ -280,6 +289,9 @@ async function validate(source, amount) {
     }
     if (target) {
         if (String(target.id) === String(freshSource.id)) return { error: "La cuenta de destino tiene que ser distinta a la de origen." };
+        if (currentOp === "transfer_third" && String(target.userId) === String(session.id)) {
+            return { error: "Esa cuenta también es tuya. Usa “Pasar entre mis cuentas” para transferir a una cuenta propia." };
+        }
         if (target.status !== "active") return { error: "La cuenta de destino está bloqueada y no puede recibir plata." };
     }
     return { source: freshSource, target };
@@ -423,13 +435,6 @@ async function withRetry(action, tries = 3) {
             await new Promise(resolve => setTimeout(resolve, 700));
         }
     }
-}
-
-// Borra un movimiento (solo para deshacer una transferencia a medias).
-// Va aquí y no en api.js para no tocar archivos compartidos.
-async function deleteTransaction(id) {
-    const response = await fetch(`${API_URL}/transactions/${encodeURIComponent(id)}`, { method: "DELETE" });
-    if (!response.ok) throw new Error(`Error ${response.status}: no se pudo borrar el movimiento ${id}`);
 }
 
 // Código de 6 dígitos para retirar en cajero o sucursal (simulado)

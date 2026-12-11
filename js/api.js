@@ -43,6 +43,7 @@ export const updateAccount = (id, changes) => request(`/accounts/${encodeURIComp
 
 export const getTransactions = (filters) => request(`/transactions${queryString(filters)}`);
 export const createTransaction = (transaction) => request("/transactions", { method: "POST", body: JSON.stringify(transaction) });
+export const deleteTransaction = (id) => request(`/transactions/${encodeURIComponent(id)}`, { method: "DELETE" });
 
 export async function getAccountsByUser(userId) {
   return getAccounts({ userId });
