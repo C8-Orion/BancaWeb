@@ -38,10 +38,22 @@
           <p data-error-for="email" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
         </div>
 
-        <div class="form-field">
-          <label for="password">Contraseña</label>
-          <!-- current-password: permite que el navegador ofrezca la contraseña guardada -->
-          <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <!-- PIN de 4 dígitos: al completarlo (escrito o pegado) el formulario se envía solo -->
+        <div class="mb-[17px] grid gap-[7px]" role="group" aria-labelledby="password-label">
+          <label id="password-label" for="password-1" class="text-[13px] font-bold text-[color:var(--ink)]">PIN de 4 dígitos</label>
+
+          <div data-pin-group class="flex gap-3">
+            <input type="hidden" name="password">
+            <input id="password-1" data-pin-digit data-pin-for="password" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 1 del PIN"
+              class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+            <input data-pin-digit data-pin-for="password" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 2 del PIN"
+              class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+            <input data-pin-digit data-pin-for="password" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 3 del PIN"
+              class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+            <input data-pin-digit data-pin-for="password" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 4 del PIN"
+              class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+          </div>
+
           <p data-error-for="password" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
         </div>
 
