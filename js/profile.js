@@ -183,13 +183,59 @@ function validatePinRules() {
   return true;
 }
 
-pinForm.addEventListener("submit", (event) => {
+pinForm.addEventListener("submit", async (event) => {
   event.preventDefault(); // evita la recarga de la página
   if (!validateForm(pinForm, PIN_VALIDATORS)) return; // formato incorrecto o campos vacíos
   if (!validatePinRules()) return;                    // nuevo igual al actual o confirmación distinta
 
-  // TEMPORAL: en el commit 3 aquí se verifica el PIN actual y se actualiza en JSON Server.
-  console.info("[perfil] cambio de PIN válido");
+  // El id sale SIEMPRE de la sesión: solo se puede cambiar el PIN propio
+  const session = readSession();
+  if (!session?.id) {
+    window.location.replace("./login.html");
+    return;
+  }
+
+  const submitButton = pinForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true; // evita doble clic mientras se guarda
+
+  try {
+    // Se lee el usuario fresco del servidor: se compara con el PIN actual real,
+    // no con una copia vieja (por ejemplo, si el PIN cambió desde otra pestaña).
+    const user = await getUserById(session.id);
+
+    if (user.password !== pinForm.elements.currentPin.value) {
+      showFieldError(pinForm, "currentPin", "El PIN actual no es correcto.");
+      resetPin(pinForm, "currentPin"); // vacía solo ese grupo y vuelve a su primera casilla
+      return; // el finally reactiva el botón
+    }
+
+    // PATCH solo con el PIN nuevo (nada más viaja al servidor)
+    await updateUser(user.id, { password: pinForm.elements.newPin.value });
+
+    // Se limpian los tres grupos. El orden deja el cursor en el PIN actual.
+    ["confirmPin", "newPin", "currentPin"].forEach((name) => {
+      showFieldError(pinForm, name, "");
+      resetPin(pinForm, name);
+    });
+
+    Swal.fire({
+      icon: "success",
+      title: "¡PIN actualizado!",
+      text: "Desde ahora usa tu nuevo PIN para iniciar sesión.",
+      confirmButtonColor: "#da0081" // --brand-pink
+    });
+  } catch (error) {
+    // Servidor caído o sin conexión: no se cambió nada
+    console.error(error);
+    Swal.fire({
+      icon: "error",
+      title: "No pudimos cambiar tu PIN",
+      text: "Verifica tu conexión e inténtalo de nuevo.",
+      confirmButtonColor: "#da0081"
+    });
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 loadProfile();  // carga los datos del usuario al abrir la página
