@@ -11,7 +11,8 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "theme-toggle";
-    button.innerHTML = '<i class="theme-icon" data-lucide="sun"></i><span></span>';
+    const iconSprite = location.pathname.includes("/pages/") ? "../assets/lucide.svg" : "./assets/lucide.svg";
+    button.innerHTML = `<svg class="theme-icon" aria-hidden="true"><use href="${iconSprite}#sun"></use></svg><span></span>`;
     const label = button.querySelector("span");
     const sidebar = document.querySelector(".app-sidebar");
     const brand = sidebar && sidebar.querySelector(".sidebar-brand");
