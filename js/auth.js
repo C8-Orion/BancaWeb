@@ -1,6 +1,6 @@
 import { getUsers, createUser } from "./api.js"; // todas las peticiones HTTP pasan por api.js
 import { calculateAge, saveSession, clearSession } from "./utils.js"; // utilidades compartidas: solo se importan
-import { initPinInputs, PIN_LENGTH } from "./pin-input.js"; // casillas del PIN
+import { initPinInputs, resetPin, PIN_LENGTH } from "./pin-input.js"; // casillas del PIN
 
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
@@ -263,17 +263,12 @@ if (registerForm) initRegisterForm(registerForm);
 /* ------------------------------------------------------------------
    4. FORMULARIO DE INICIO DE SESIÓN
 ------------------------------------------------------------------ */
-// En el login solo se exige que la contraseña no esté vacía. Las reglas de complejidad
-// aplican al crearla (registro), no al escribirla aquí.
-export function validateLoginPassword(value) {
-  if (!value) return "Ingresa tu contraseña.";
-  return "";
-}
 
-// Reutiliza validateEmail del registro para el formato del correo
+
+// Reutiliza validateEmail y validatePin, las mismas reglas del registro
 const LOGIN_VALIDATORS = {
   email: validateEmail,
-  password: validateLoginPassword
+  password: validatePin
 };
 
 // Busca al usuario por correo y compara la contraseña.
@@ -292,14 +287,22 @@ function setFormError(form, message) {
 }
 
 function initLoginForm(form) {
+  initPinInputs(form); // activa las 4 casillas del PIN
   bindLiveValidation(form, LOGIN_VALIDATORS);
+
+  // Envío automático (como Nequi): al completar el PIN, escrito o pegado, se intenta entrar.
+  // requestSubmit() dispara el mismo evento "submit" de abajo, con todas sus validaciones.
+  form.addEventListener("pin-complete", () => form.requestSubmit());
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (submitButton.disabled) return; // ya hay un intento en curso: evita enviar dos veces
+
     setFormError(form, ""); // limpia el error general del intento anterior
     if (!validateForm(form, LOGIN_VALIDATORS)) return;
 
-    const submitButton = form.querySelector('button[type="submit"]');
     submitButton.disabled = true; // evita doble clic mientras se consulta
     let loggedIn = false;         // si entró, el botón queda bloqueado hasta redirigir
 
@@ -307,20 +310,19 @@ function initLoginForm(form) {
       const user = await authenticate(form.elements.email.value, form.elements.password.value);
 
       if (!user) {
-        setFormError(form, "Correo o contraseña incorrectos.");
-        form.elements.password.value = ""; // por seguridad, se borra la contraseña escrita
-        form.elements.password.focus();
+        setFormError(form, "Correo o PIN incorrectos.");
+        resetPin(form, "password"); // por seguridad se borra el PIN y el cursor vuelve a la primera casilla
         return; // el finally reactiva el botón
       }
 
-      // Cuenta bloqueada por el administrador (campo status, que llegó con main).
-      // Se revisa DESPUÉS de validar la contraseña: así no se revela si un correo existe.
+      // Cuenta bloqueada por el administrador (campo status).
+      // Se revisa DESPUÉS de validar el PIN: así no se revela si un correo existe.
       if (user.status === "blocked") {
         setFormError(form, "Tu usuario está bloqueado. Comunícate con soporte.");
         return; // el finally reactiva el botón
       }
 
-           saveSession(user); // guarda { id, name, email, role } en localStorage (nunca la contraseña)
+      saveSession(user); // guarda { id, name, email, role } en localStorage (nunca el PIN)
       loggedIn = true;
       // El rol decide el destino: el admin va al panel y el cliente, al dashboard.
       // replace (en vez de href) para que "Atrás" no devuelva al login.
