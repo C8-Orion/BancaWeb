@@ -1,5 +1,6 @@
 import { getUsers, createUser } from "./api.js"; // todas las peticiones HTTP pasan por api.js
-import { calculateAge, saveSession } from "./utils.js"; // utilidades compartidas
+import { calculateAge, saveSession, clearSession } from "./utils.js"; // utilidades compartidas: solo se importan
+import { initPinInputs, resetPin, PIN_LENGTH } from "./pin-input.js"; // casillas del PIN
 
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
@@ -61,13 +62,11 @@ export function validatePhone(value) {
   return "";
 }
 
-// La contraseña NO se recorta con trim(): los espacios cuentan como caracteres.
-export function validatePassword(value) {
-  if (!value) return "Crea una contraseña.";
-  if (value.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
-  if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/\d/.test(value)) {
-    return "Incluye una mayúscula, una minúscula y un número.";
-  }
+// El PIN son exactamente PIN_LENGTH (4) dígitos numéricos. Ya no hay mayúsculas, minúsculas ni símbolos.
+// Se usa tanto al crearlo (registro) como al escribirlo (login).
+export function validatePin(value) {
+  if (!value) return `Ingresa tu PIN de ${PIN_LENGTH} dígitos.`;
+  if (value.length !== PIN_LENGTH || /\D/.test(value)) return `El PIN debe tener exactamente ${PIN_LENGTH} números.`;
   return "";
 }
 
@@ -78,7 +77,7 @@ const REGISTER_VALIDATORS = {
   birthDate: validateBirthDate,
   email: validateEmail,
   phone: validatePhone,
-  password: validatePassword
+  password: validatePin
 };
 
 /* ------------------------------------------------------------------
@@ -133,7 +132,7 @@ function todayISO() {
 }
 
 // Muestra u oculta el error de un campo y marca el input como inválido
-function showFieldError(form, fieldName, message) {
+export function showFieldError(form, fieldName, message) {
   const input = form.elements[fieldName];
   const errorElement = form.querySelector(`[data-error-for="${fieldName}"]`);
 
@@ -142,30 +141,41 @@ function showFieldError(form, fieldName, message) {
   // Se usa style inline porque la regla .form-field input de styles.css tiene más
   // especificidad que una clase utilitaria de Tailwind y la anularía.
   input.style.borderColor = message ? "var(--danger)" : "";
+
+  // El PIN es un input oculto: sus casillas visibles se pintan igual
+  form.querySelectorAll(`[data-pin-for="${fieldName}"]`).forEach((box) => {
+    box.style.borderColor = message ? "var(--danger)" : "";
+  });
 }
 
 // Valida un solo campo con el mapa de validadores del formulario que corresponda.
 // Antes dependía de REGISTER_VALIDATORS; ahora sirve para registro y login.
-function validateField(form, validators, fieldName) {
+export function validateField(form, validators, fieldName) {
   const message = validators[fieldName](form.elements[fieldName].value);
   showFieldError(form, fieldName, message);
   return message === "";
 }
 
+// Enfoca un campo. Si es un PIN (input oculto, que no se puede enfocar), enfoca su primera casilla.
+export function focusField(form, fieldName) {
+  const input = form.elements[fieldName];
+  (input.type === "hidden" ? form.querySelector(`[data-pin-for="${fieldName}"]`) : input).focus();
+}
+
 // Valida todos los campos del mapa. Si alguno falla, enfoca el primero con error.
-function validateForm(form, validators) {
+export function validateForm(form, validators) {
   const invalidFields = Object.keys(validators)
     .filter((fieldName) => !validateField(form, validators, fieldName));
 
   if (invalidFields.length > 0) {
-    form.elements[invalidFields[0]].focus();
+    focusField(form, invalidFields[0]);
     return false;
   }
   return true;
 }
 
 // Validación en vivo: al salir de un campo se valida; mientras se corrige, el error se actualiza.
-function bindLiveValidation(form, validators) {
+export function bindLiveValidation(form, validators) {
   Object.keys(validators).forEach((fieldName) => {
     const input = form.elements[fieldName];
     input.addEventListener("blur", () => validateField(form, validators, fieldName));
@@ -179,6 +189,7 @@ function bindLiveValidation(form, validators) {
    3. FORMULARIO DE REGISTRO
 ------------------------------------------------------------------ */
 function initRegisterForm(form) {
+    initPinInputs(form); // activa las 4 casillas del PIN
     bindLiveValidation(form, REGISTER_VALIDATORS);
 
     form.elements.birthDate.max = todayISO(); // el calendario ya no deja elegir días futuros
@@ -252,54 +263,81 @@ if (registerForm) initRegisterForm(registerForm);
 /* ------------------------------------------------------------------
    4. FORMULARIO DE INICIO DE SESIÓN
 ------------------------------------------------------------------ */
-// En el login solo se exige que la contraseña no esté vacía. Las reglas de complejidad
-// aplican al crearla (registro), no al escribirla aquí.
-export function validateLoginPassword(value) {
-  if (!value) return "Ingresa tu contraseña.";
-  return "";
-}
 
-// Reutiliza validateEmail del registro para el formato del correo
+
+// Reutiliza validateEmail y validatePin, las mismas reglas del registro
 const LOGIN_VALIDATORS = {
   email: validateEmail,
-  password: validateLoginPassword
+  password: validatePin
 };
 
+// Busca al usuario por correo y compara la contraseña.
+// Devuelve el usuario si las credenciales son correctas, o null si no lo son.
+export async function authenticate(email, password) {
+  const users = await getUsers({ email: normalizeEmail(email) });
+  const user = users[0]; // el correo es único: el registro impide duplicados
+  // Un solo null para "el correo no existe" y "contraseña incorrecta":
+  // así no se revela cuál de los dos datos falló.
+  return user && user.password === password ? user : null;
+}
+
+// Escribe (o limpia, con "") el mensaje de error general del formulario
+function setFormError(form, message) {
+  form.querySelector("[data-form-error]").textContent = message;
+}
+
 function initLoginForm(form) {
+  initPinInputs(form); // activa las 4 casillas del PIN
   bindLiveValidation(form, LOGIN_VALIDATORS);
 
+  // Envío automático (como Nequi): al completar el PIN, escrito o pegado, se intenta entrar.
+  // requestSubmit() dispara el mismo evento "submit" de abajo, con todas sus validaciones.
+  form.addEventListener("pin-complete", () => form.requestSubmit());
+
   form.addEventListener("submit", async (event) => {
-    event.preventDefault(); // evita la recarga con el correo y la contraseña en la URL
-    if (!validateForm(form, LOGIN_VALIDATORS)) return;
+    event.preventDefault();
 
     const submitButton = form.querySelector('button[type="submit"]');
-    const formError = form.querySelector("[data-form-error]");
-    const email = normalizeEmail(form.elements.email.value);
-    const password = form.elements.password.value;
-    submitButton.disabled = true;
-    formError.textContent = "";
+    if (submitButton.disabled) return; // ya hay un intento en curso: evita enviar dos veces
+
+    setFormError(form, ""); // limpia el error general del intento anterior
+    if (!validateForm(form, LOGIN_VALIDATORS)) return;
+
+    submitButton.disabled = true; // evita doble clic mientras se consulta
+    let loggedIn = false;         // si entró, el botón queda bloqueado hasta redirigir
 
     try {
-      const matches = await getUsers({ email });
-      const user = matches.find((candidate) => candidate.password === password);
+      const user = await authenticate(form.elements.email.value, form.elements.password.value);
 
       if (!user) {
-        formError.textContent = "El correo o la contraseña no son correctos.";
-        return;
+        setFormError(form, "Correo o PIN incorrectos.");
+        resetPin(form, "password"); // por seguridad se borra el PIN y el cursor vuelve a la primera casilla
+        return; // el finally reactiva el botón
       }
 
+      // Cuenta bloqueada por el administrador (campo status).
+      // Se revisa DESPUÉS de validar el PIN: así no se revela si un correo existe.
       if (user.status === "blocked") {
-        formError.textContent = "Tu usuario está bloqueado. Comunícate con soporte.";
-        return;
+        setFormError(form, "Tu usuario está bloqueado. Comunícate con soporte.");
+        return; // el finally reactiva el botón
       }
 
-      saveSession(user);
-      window.location.href = user.role === "admin" ? "./admin.html" : "./dashboard.html";
+      saveSession(user); // guarda { id, name, email, role } en localStorage (nunca el PIN)
+      loggedIn = true;
+      // El rol decide el destino: el admin va al panel y el cliente, al dashboard.
+      // replace (en vez de href) para que "Atrás" no devuelva al login.
+      window.location.replace(user.role === "admin" ? "./admin.html" : "./dashboard.html");
     } catch (error) {
-      console.error("No se pudo iniciar sesión:", error);
-      formError.textContent = "No pudimos conectar con el servicio. Intenta de nuevo.";
+      // Servidor caído o sin conexión
+      console.error(error);
+      Swal.fire({
+        icon: "error",
+        title: "No pudimos iniciar sesión",
+        text: "Verifica tu conexión e inténtalo de nuevo.",
+        confirmButtonColor: "#da0081" // --brand-pink
+      });
     } finally {
-      submitButton.disabled = false;
+      if (!loggedIn) submitButton.disabled = false;
     }
   });
 }
@@ -307,3 +345,29 @@ function initLoginForm(form) {
 // auth.js se carga en login.html y registro.html: cada formulario se inicia solo si existe
 const loginForm = document.querySelector("#login-form");
 if (loginForm) initLoginForm(loginForm);
+
+/* ------------------------------------------------------------------
+   5. CIERRE DE SESIÓN (BAN-16)
+------------------------------------------------------------------ */
+// Pide confirmación, borra la sesión y lleva al login.
+// Devuelve true si se cerró la sesión y false si la persona canceló.
+// Requiere que la página cargue SweetAlert2 (Swal es global).
+export async function confirmLogout() {
+  const { isConfirmed } = await Swal.fire({
+    icon: "question",
+    title: "¿Cerrar sesión?",
+    text: "Tendrás que iniciar sesión de nuevo para volver a entrar.",
+    showCancelButton: true,
+    confirmButtonText: "Sí, cerrar sesión",
+    cancelButtonText: "Cancelar",
+    confirmButtonColor: "#da0081", // --brand-pink
+    focusCancel: true              // el foco empieza en "Cancelar": evita cerrar sesión sin querer con Enter
+  });
+
+  if (!isConfirmed) return false;
+
+  clearSession(); // borra bancaweb-session de localStorage y sessionStorage
+  // replace (en vez de href): "Atrás" no vuelve a una página que ya no es accesible
+  window.location.replace("./login.html");
+  return true;
+}

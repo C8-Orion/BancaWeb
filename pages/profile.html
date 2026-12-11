@@ -8,6 +8,10 @@
   <title>Mi perfil | BancaWeb</title>
   <link rel="stylesheet" href="../css/tailwind-built.css">
   <link rel="stylesheet" href="../css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- La guardia va antes que profile.js: redirige al login si no hay sesión -->
+  <script type="module" src="../js/guard.js"></script>
+  <script type="module" src="../js/profile.js"></script>
 </head>
 <body>
   <div class="app-layout">
@@ -45,9 +49,124 @@
         <h1>Mi perfil</h1>
         <p>Consulta y administra tus datos personales.</p>
       </header>
-      <section class="page-placeholder" aria-live="polite">
-        <p>Esta sección está en preparación.</p>
+            <!-- Datos personales (BAN-30). Usa tokens nequi-* para adaptarse al modo oscuro -->
+      <section class="rounded-card border border-nequi-border bg-nequi-surface p-5 sm:p-6" aria-labelledby="data-title">
+        <h2 id="data-title" class="m-0 text-base font-extrabold text-nequi-purple">Datos personales</h2>
+
+        <!-- Estado de carga/error. profile.js lo oculta cuando los datos llegan -->
+        <p id="profile-status" class="mb-0 mt-3 text-sm text-nequi-muted" role="status">Cargando tus datos…</p>
+
+        <!-- El contenedor es el que se oculta: la clase "grid" del formulario
+             pisaría el atributo hidden si estuviera en el mismo elemento -->
+        <div id="profile-content" hidden>
+          <form id="profile-form" novalidate class="mt-5 grid gap-x-5 sm:grid-cols-2">
+
+            <div class="form-field sm:col-span-2">
+              <label for="name">Nombre completo</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+              <p data-error-for="name" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+            </div>
+
+            <!-- Campos de solo lectura: disabled no se envía ni se puede editar.
+                 El estilo en línea es porque .form-field input pisa los estilos nativos de disabled -->
+            <div class="form-field">
+              <label for="document">Número de documento</label>
+              <input id="document" name="document" type="text" disabled style="opacity:.65;cursor:not-allowed">
+              <p class="text-xs text-nequi-muted">El documento no se puede modificar.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="birthDate">Fecha de nacimiento</label>
+              <input id="birthDate" name="birthDate" type="date" disabled style="opacity:.65;cursor:not-allowed">
+            </div>
+
+            <div class="form-field">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <p data-error-for="email" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">Teléfono</label>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required>
+              <p data-error-for="phone" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="button button-primary mt-2 w-full sm:col-span-2">Guardar cambios</button>
+          </form>
+        </div>
       </section>
+
+            <!-- Cambiar PIN (BAN-31). Los tres campos usan el componente de casillas js/pin-input.js:
+           cada <input type="hidden"> guarda el PIN completo y es el que lee el formulario -->
+      <section class="mt-6 rounded-card border border-nequi-border bg-nequi-surface p-5 sm:p-6" aria-labelledby="pin-title">
+        <h2 id="pin-title" class="m-0 text-base font-extrabold text-nequi-purple">Cambiar PIN</h2>
+        <p class="mb-0 mt-1 text-sm text-nequi-muted">Ingresa tu PIN actual y elige uno nuevo de 4 números.</p>
+
+        <form id="pin-form" novalidate class="mt-5">
+
+          <!-- PIN actual -->
+          <div class="mb-[17px] grid gap-[7px]" role="group" aria-labelledby="currentPin-label">
+            <label id="currentPin-label" for="currentPin-1" class="text-[13px] font-bold text-[color:var(--ink)]">PIN actual</label>
+            <div data-pin-group class="flex gap-3">
+              <input type="hidden" name="currentPin">
+              <input id="currentPin-1" data-pin-digit data-pin-for="currentPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 1 del PIN actual"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+              <input data-pin-digit data-pin-for="currentPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 2 del PIN actual"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+              <input data-pin-digit data-pin-for="currentPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 3 del PIN actual"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+              <input data-pin-digit data-pin-for="currentPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 4 del PIN actual"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+            </div>
+            <p data-error-for="currentPin" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+          </div>
+
+          <!-- Nuevo PIN -->
+          <div class="mb-[17px] grid gap-[7px]" role="group" aria-labelledby="newPin-label">
+            <label id="newPin-label" for="newPin-1" class="text-[13px] font-bold text-[color:var(--ink)]">Nuevo PIN</label>
+            <div data-pin-group class="flex gap-3">
+              <input type="hidden" name="newPin">
+              <input id="newPin-1" data-pin-digit data-pin-for="newPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 1 del nuevo PIN"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+              <input data-pin-digit data-pin-for="newPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 2 del nuevo PIN"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+              <input data-pin-digit data-pin-for="newPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 3 del nuevo PIN"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+              <input data-pin-digit data-pin-for="newPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 4 del nuevo PIN"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+            </div>
+            <p data-error-for="newPin" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+          </div>
+
+          <!-- Confirmación del nuevo PIN -->
+          <div class="mb-[17px] grid gap-[7px]" role="group" aria-labelledby="confirmPin-label">
+            <label id="confirmPin-label" for="confirmPin-1" class="text-[13px] font-bold text-[color:var(--ink)]">Confirma el nuevo PIN</label>
+            <div data-pin-group class="flex gap-3">
+              <input type="hidden" name="confirmPin">
+              <input id="confirmPin-1" data-pin-digit data-pin-for="confirmPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 1 de la confirmación del PIN"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+              <input data-pin-digit data-pin-for="confirmPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 2 de la confirmación del PIN"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+              <input data-pin-digit data-pin-for="confirmPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 3 de la confirmación del PIN"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+              <input data-pin-digit data-pin-for="confirmPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 4 de la confirmación del PIN"
+                class="h-14 w-14 rounded-2xl border border-nequi-border bg-nequi-surface text-center text-2xl font-extrabold text-nequi-ink outline-none focus:border-[color:var(--brand-pink)] focus:ring-4 focus:ring-[#da008126]">
+            </div>
+            <p data-error-for="confirmPin" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="button button-primary mt-2 w-full sm:w-auto">Cambiar PIN</button>
+        </form>
+      </section>
+
+      <!-- Sesión (BAN-16). El resto del perfil se construye en BAN-30 -->
+      <section class="mt-6 rounded-card border border-nequi-border bg-nequi-surface p-5" aria-labelledby="session-title">
+        <h2 id="session-title" class="m-0 text-base font-extrabold text-nequi-purple">Sesión</h2>
+        <p class="mb-0 mt-1 text-sm text-nequi-muted">Cierra tu sesión en este dispositivo cuando termines.</p>
+        <button id="logout-button" type="button" class="mt-4 min-h-10 rounded-xl border border-nequi-border px-4 text-sm font-bold text-nequi-purple hover:border-nequi-pink hover:text-nequi-pink">Cerrar sesión</button>
+      </section>
+
     </main>
   </div>
 </body>
