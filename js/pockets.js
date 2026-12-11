@@ -68,6 +68,7 @@ form.addEventListener("submit", async (event) => {
     await window.Swal?.fire({ icon: "warning", title: "Revisa el objetivo", text: "El monto objetivo debe estar entre $ 10.000 y $ 2.000.000.000.", confirmButtonColor: "#da0081" });
     return;
   }
+  if (!await verifyActiveUser(userId)) return;
   const button = form.querySelector("button[type=submit]");
   button.disabled = true;
   try {
@@ -108,6 +109,7 @@ list.addEventListener("submit", async (event) => {
     await window.Swal?.fire({ icon: "info", title: "Ajusta el aporte", text: `A tu meta le faltan ${formatMoney(remaining)}.`, confirmButtonColor: "#da0081" });
     return;
   }
+  if (!await verifyActiveUser(userId)) return;
   const button = contributionForm.querySelector("button[type=submit]");
   button.disabled = true;
   try {

@@ -85,6 +85,7 @@ async function toggleStatus(account) {
     confirmButtonColor: "#da0081",
   });
   if (!result.isConfirmed) return; // canceló: no se cambia nada
+  if (!await verifyActiveUser(userId)) return;
 
   try {
     const newStatus = blocking ? "blocked" : "active";
@@ -113,6 +114,7 @@ async function openAccount() {
     inputValidator: (value) => (value ? undefined : "Elige un tipo de cuenta"),
   });
   if (!result.isConfirmed) return;
+  if (!await verifyActiveUser(userId)) return;
 
   try {
     const number = generateNumber(await getAccounts());
