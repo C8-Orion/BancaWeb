@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../css/tailwind-built.css" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3.10.0/notyf.min.css">
 </head>
 <body>
   <div class="app-layout min-h-screen bg-nequi-page text-nequi-ink md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:pb-0">
@@ -18,23 +19,23 @@
       </a>
       <nav class="sidebar-nav" aria-label="Secciones">
         <a class="sidebar-link" href="./dashboard.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#house"></use></svg>
           <span>Inicio</span>
         </a>
         <a class="sidebar-link" href="./accounts.html" aria-current="page">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#wallet-cards"></use></svg>
           <span>Cuentas</span>
         </a>
         <a class="sidebar-link" href="./operations.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#arrow-left-right"></use></svg>
           <span>Operaciones</span>
         </a>
         <a class="sidebar-link" href="./history.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#list"></use></svg>
           <span>Historial</span>
         </a>
         <a class="sidebar-link" href="./profile.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/lucide.svg#user-round"></use></svg>
           <span>Perfil</span>
         </a>
       </nav>
@@ -72,7 +73,12 @@
     </main>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26"></script>
   <script type="module" src="../js/accounts.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.23/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.23/locale/es.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/notyf@3.10.0/notyf.min.js"></script>
+  <script type="module" src="../js/ui-enhancements.js"></script>
 </body>
 </html>

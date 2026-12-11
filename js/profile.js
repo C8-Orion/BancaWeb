@@ -1,5 +1,6 @@
 import { getUserById, getUsers, updateUser } from "./api.js";
 import { readSession, saveSession, clearSession } from "./utils.js";
+import { notifySuccess } from "./notifications.js";
 // Se reutilizan el cierre de sesión y las validaciones del registro (no se duplica código)
 import {
   confirmLogout, validateName, validateEmail, validatePhone, validatePin,
@@ -122,12 +123,7 @@ profileForm.addEventListener("submit", async (event) => {
         saveSession(updated);      // actualiza nombre y correo en la sesión guardada
         fillProfileForm(updated);  // muestra los valores ya normalizados
 
-        Swal.fire({
-            icon: "success",
-            title: "¡Datos actualizados!",
-            text: "Tus cambios se guardaron correctamente.",
-            confirmButtonColor: "#da0081"
-        });
+        notifySuccess("Tus datos se guardaron correctamente.");
     } catch (error) {
         // Servidor caído o sin conexión: no se guardó nada
         console.error(error);

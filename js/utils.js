@@ -7,7 +7,29 @@ export function formatMoney(value) {
 }
 
 export function formatDate(value, options = { dateStyle: "medium", timeStyle: "short" }) {
-  return new Intl.DateTimeFormat(LOCALE, options).format(new Date(value));
+  const date = window.dayjs?.(value);
+  if (!date) {
+    const nativeDate = new Date(value);
+    return Number.isNaN(nativeDate.getTime())
+      ? "Fecha no disponible"
+      : new Intl.DateTimeFormat(LOCALE, options).format(nativeDate);
+  }
+  if (!date.isValid()) return "Fecha no disponible";
+
+  const datePattern = {
+    full: "dddd, D [de] MMMM [de] YYYY",
+    long: "D [de] MMMM [de] YYYY",
+    medium: "D MMM YYYY",
+    short: "D/M/YY"
+  }[options.dateStyle || "medium"];
+  const timePattern = {
+    full: "h:mm:ss A",
+    long: "h:mm:ss A",
+    medium: "h:mm:ss A",
+    short: "h:mm A"
+  }[options.timeStyle || ""];
+  const pattern = [datePattern, timePattern].filter(Boolean).join(", ");
+  return date.locale("es").format(pattern);
 }
 
 export function readSession() {
@@ -37,13 +59,18 @@ export function requireSession() {
 }
 
 export function calculateAge(birthDate, today = new Date()) {
-  const birth = new Date(`${birthDate}T00:00:00`);
-  if (Number.isNaN(birth.getTime()) || birth > today) return -1;
-  let age = today.getFullYear() - birth.getFullYear();
-  const birthdayHasPassed = today.getMonth() > birth.getMonth() ||
-    (today.getMonth() === birth.getMonth() && today.getDate() >= birth.getDate());
-  if (!birthdayHasPassed) age -= 1;
-  return age;
+  const birth = window.dayjs?.(birthDate);
+  const reference = window.dayjs?.(today);
+  if (birth && reference) {
+    if (!birth.isValid() || !reference.isValid() || birth.isAfter(reference, "day")) return -1;
+    return reference.diff(birth, "year");
+  }
+  const nativeBirth = new Date(`${birthDate}T00:00:00`);
+  if (Number.isNaN(nativeBirth.getTime()) || nativeBirth > today) return -1;
+  let age = today.getFullYear() - nativeBirth.getFullYear();
+  const birthdayHasPassed = today.getMonth() > nativeBirth.getMonth() ||
+    (today.getMonth() === nativeBirth.getMonth() && today.getDate() >= nativeBirth.getDate());
+  return birthdayHasPassed ? age : age - 1;
 }
 
 export function isValidAmount(value) {
