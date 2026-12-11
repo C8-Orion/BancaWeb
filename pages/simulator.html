@@ -9,6 +9,7 @@
   <title>Simulador | BancaWeb</title>
   <link rel="stylesheet" href="../css/tailwind-built.css">
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
   <script type="module" src="../js/simulator.js"></script>
 </head>
 <body>
@@ -20,23 +21,23 @@
       </a>
       <nav class="sidebar-nav" aria-label="Secciones">
         <a class="sidebar-link" href="./dashboard.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-house"></use></svg>
+          <i class="sidebar-icon" data-lucide="house"></i>
           <span>Inicio</span>
         </a>
         <a class="sidebar-link" href="./accounts.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-wallet-cards"></use></svg>
+          <i class="sidebar-icon" data-lucide="wallet-cards"></i>
           <span>Cuentas</span>
         </a>
         <a class="sidebar-link" href="./operations.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-arrows-left-right"></use></svg>
+          <i class="sidebar-icon" data-lucide="arrow-left-right"></i>
           <span>Operaciones</span>
         </a>
         <a class="sidebar-link" href="./history.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-list"></use></svg>
+          <i class="sidebar-icon" data-lucide="list"></i>
           <span>Historial</span>
         </a>
         <a class="sidebar-link" href="./profile.html">
-          <svg class="sidebar-icon" aria-hidden="true"><use href="../assets/icons.svg#icon-user-round"></use></svg>
+          <i class="sidebar-icon" data-lucide="user-round"></i>
           <span>Perfil</span>
         </a>
       </nav>
@@ -77,5 +78,10 @@
       <p class="mt-5 text-xs text-nequi-muted">Simulación académica: no representa una oferta financiera ni incluye seguros, impuestos, comisiones u otros cargos.</p>
     </main>
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.23/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.23/locale/es.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.90.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../js/ui-enhancements.js"></script>
 </body>
 </html>

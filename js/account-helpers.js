@@ -45,7 +45,12 @@ export function formatMoney(value) {
 }
 
 export function formatDate(value) {
-  return new Date(value).toLocaleString(LOCALE, { dateStyle: "short", timeStyle: "short" });
+  const date = window.dayjs?.(value);
+  if (date) return date.isValid() ? date.locale("es").format("D/M/YY, h:mm A") : "Fecha no disponible";
+  const nativeDate = new Date(value);
+  return Number.isNaN(nativeDate.getTime())
+    ? "Fecha no disponible"
+    : nativeDate.toLocaleString(LOCALE, { dateStyle: "short", timeStyle: "short" });
 }
 
 // 4001234567 -> ••4567
@@ -72,7 +77,11 @@ function escapeHTML(value) {
 
 // Ordena del más reciente al más antiguo
 export function sortByDate(transactions) {
-  return transactions.sort((a, b) => new Date(b.date) - new Date(a.date));
+  return transactions.sort((a, b) => {
+    const first = window.dayjs?.(b.date).valueOf() ?? new Date(b.date).getTime();
+    const second = window.dayjs?.(a.date).valueOf() ?? new Date(a.date).getTime();
+    return first - second;
+  });
 }
 
 export function showError(message) {

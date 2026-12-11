@@ -9,19 +9,29 @@ function renderCashflowChart(transactions) {
 
   const monthKeys = [];
   const monthLabels = [];
-  const now = new Date();
+  const now = window.dayjs?.();
   for (let offset = 5; offset >= 0; offset -= 1) {
-    const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-    monthKeys.push(`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`);
-    monthLabels.push(new Intl.DateTimeFormat("es-CO", { month: "short" }).format(date));
+    const date = now
+      ? now.subtract(offset, "month").startOf("month")
+      : new Date(new Date().getFullYear(), new Date().getMonth() - offset, 1);
+    monthKeys.push(now
+      ? date.format("YYYY-MM")
+      : `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`);
+    monthLabels.push(now
+      ? date.locale("es").format("MMM")
+      : new Intl.DateTimeFormat("es-CO", { month: "short" }).format(date));
   }
 
   const income = Array(monthKeys.length).fill(0);
   const expenses = Array(monthKeys.length).fill(0);
   for (const transaction of transactions) {
-    const date = new Date(transaction.date);
-    if (Number.isNaN(date.getTime())) continue;
-    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    const date = window.dayjs?.(transaction.date);
+    if (date && !date.isValid()) continue;
+    const nativeDate = date ? null : new Date(transaction.date);
+    if (nativeDate && Number.isNaN(nativeDate.getTime())) continue;
+    const key = date
+      ? date.format("YYYY-MM")
+      : `${nativeDate.getFullYear()}-${String(nativeDate.getMonth() + 1).padStart(2, "0")}`;
     const index = monthKeys.indexOf(key);
     if (index < 0) continue;
 

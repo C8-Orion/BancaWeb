@@ -3046,3 +3046,57 @@ textarea {
     height: 17px;
   }
 }
+
+/* Shared motion and notification styling for the static HTML views. */
+[data-motion] {
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(.2, .75, .25, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.feature-card:nth-child(2) { --motion-delay: 80ms; }
+.feature-card:nth-child(3) { --motion-delay: 160ms; }
+.feature-card:nth-child(4) { --motion-delay: 240ms; }
+
+.feature-icon .lucide {
+  width: 32px;
+  height: 32px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.app-live-notification {
+  position: fixed;
+  z-index: 10000;
+  inset: 1rem 1rem auto auto;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: .85rem 1rem;
+  border-radius: .85rem;
+  color: white;
+  background: #16865b;
+  box-shadow: 0 12px 32px #20004330;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.app-live-notification[data-type="error"] { background: #c23b52; }
+.app-live-notification[data-type="info"] { background: #4b2765; }
+
+.notyf__toast {
+  max-width: min(26rem, calc(100vw - 2rem));
+  border-radius: .85rem;
+  box-shadow: 0 12px 32px #20004330;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion], .animate__animated {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

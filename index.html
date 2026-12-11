@@ -8,6 +8,7 @@
   <title>BancaWeb | Tu plata, más cerca</title>
   <link rel="stylesheet" href="./css/tailwind-built.css">
   <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
   <script src="./js/theme.js"></script>
 </head>
 <body class="landing-page">
@@ -70,19 +71,19 @@
       </div>
       <div class="feature-grid">
         <article class="feature-card feature-card-pink">
-          <div class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="4"/><path d="M4 13h24M9 20h5"/></svg></div>
+          <div class="feature-icon"><i data-lucide="wallet-cards" aria-hidden="true"></i></div>
           <span class="feature-number">01</span><h3>Tus cuentas</h3><p>Mira tus saldos y encuentra rápido los datos de cada cuenta.</p><a href="./pages/accounts.html">Explorar cuentas <span aria-hidden="true">→</span></a>
         </article>
         <article class="feature-card feature-card-lilac">
-          <div class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24V8m0 16h21M11 19l5-5 4 3 7-8"/><path d="M22 9h5v5"/></svg></div>
+          <div class="feature-icon"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></div>
           <span class="feature-number">02</span><h3>Tus movimientos</h3><p>Filtra por cuenta, tipo o fecha y revisa cada movimiento.</p><a href="./pages/history.html">Ver historial <span aria-hidden="true">→</span></a>
         </article>
         <article class="feature-card feature-card-yellow">
-          <div class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M19 8l8 8-8 8"/><circle cx="8" cy="16" r="4"/></svg></div>
+          <div class="feature-icon"><i data-lucide="arrow-left-right" aria-hidden="true"></i></div>
           <span class="feature-number">03</span><h3>Operaciones</h3><p>Explora los flujos de depósito, retiro y transferencia.</p><a href="./pages/operations.html">Conocer operaciones <span aria-hidden="true">→</span></a>
         </article>
         <article class="feature-card feature-card-mint">
-          <div class="feature-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M8 10h16M8 22h16"/><circle cx="16" cy="16" r="12"/></svg></div>
+          <div class="feature-icon"><i data-lucide="circle-dollar-sign" aria-hidden="true"></i></div>
           <span class="feature-number">04</span><h3>Más claridad</h3><p>Una interfaz pensada para entender lo importante de un vistazo.</p><a href="#experiencia">Así funciona <span aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -138,5 +139,8 @@
     </div>
     <div class="footer-bottom"><span>© 2026 Somos Orion · Proyecto de formación</span><span>Inspiración en banca digital móvil · Diseño original BancaWeb</span></div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.90.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="./js/ui-enhancements.js"></script>
 </body>
 </html>
