@@ -1,112 +1,264 @@
-# BancaWeb · Somos Orion
+# BancaWeb — Somos Orion
 
-Prototipo académico de banca digital con una experiencia web inspirada en la organización móvil de Nequi. Es un ejercicio independiente, no es un producto ni un canal oficial de Nequi. No ingresar datos bancarios reales; todos los datos incluidos son ficticios.
+Prototipo académico de banca digital con una experiencia web inspirada en la organización móvil de Nequi. BancaWeb es un proyecto independiente; no es un producto, canal ni sitio oficial de Nequi. Todos los usuarios, cuentas, operaciones y valores son ficticios. **No ingreses datos reales.**
 
-## Integrantes y módulos
+- Repositorio: [C8-Orion/BancaWeb](https://github.com/C8-Orion/BancaWeb)
+- Demo web: [c8-orion.github.io/BancaWeb](https://c8-orion.github.io/BancaWeb/)
+- API de demostración: `https://bancaweb-production.up.railway.app`
 
-| Integrante | Alcance | Rama |
+## Equipo y módulos
+
+| Integrante | Módulos | Rama de trabajo |
 |---|---|---|
 | David | M1 Autenticación y M6 Perfil | `feature/autenticacion-usuarios` |
 | Arley | M2 Dashboard y M3 Cuentas | `feature/dashboard-cuentas` |
 | Emanuel | M4 Operaciones y transacciones | `feature/operaciones-transacciones` |
 | Yerson | M5 Historial e integración | `feature/historial-reportes` |
+| Equipo | Módulos opcionales e integración | `optional/modulos-opcionales` |
 
-## Requisitos y arranque
+## Requisitos
 
-- Node.js y npm instalados.
-- Terminal 1, en la raíz del repositorio: `npm install`.
-- Terminal 2, en la raíz del repositorio: `npm --prefix api install`.
-- Generar el CSS de utilidades: `npm run build:css`.
-- Levantar la web y la API simulada local: `npm run dev`.
-- Abrir `http://localhost:8080`.
+- Node.js y npm.
+- Navegador moderno con soporte para módulos ES.
+- Conexión a internet para las bibliotecas que se cargan desde CDN.
 
-La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server usa la versión fija `0.17.4` en `api/package.json`, porque la guía requiere mantener estable el comportamiento de sus filtros.
+## Instalación y ejecución local
 
-## Módulos opcionales
+Desde la raíz del repositorio:
 
-- **Gráfica de ingresos y gastos:** Chart.js `4.6.3`, cargado desde jsDelivr en el dashboard. Agrupa movimientos de los últimos seis meses en ingresos y gastos. Day.js `1.11.23` normaliza fechas de filtros, reportes, edad y gráfica usando la configuración local en español.
-- **Exportación del extracto:** el historial descarga PDF con jsPDF `2.5.2`, CSV UTF-8 y Excel `.xlsx` con SheetJS `0.20.3`, respetando los filtros activos.
-- **Avisos y confirmaciones:** SweetAlert2 `11.26.26` mantiene confirmaciones y errores que requieren atención; Notyf `3.10.0` muestra resultados breves como cambios guardados, acciones completadas y archivos descargados.
-- **Iconos y transiciones:** los iconos de Lucide `1.90.0` se sirven desde un sprite SVG local para evitar una descarga grande de JavaScript. Animate.css `4.1.1` aplica entradas suaves en las vistas de la aplicación; el landing limita el movimiento al celular y a las barras de su gráfica. Ambos respetan `prefers-reduced-motion`.
-- **Simulador de crédito y CDT:** calcula cuota fija con tasa efectiva anual y rendimiento compuesto por días; es ilustrativo y no persiste datos.
-- **Bolsillos y metas:** JSON Server persiste el objetivo, el avance registrado, el usuario y la fecha opcional. Los aportes son de demostración y no debitan cuentas ni generan transacciones.
-- **Pago de servicios:** el catálogo vive en `services` dentro de `db.json`. Un pago reduce una cuenta activa y crea un egreso `service_payment`; como JSON Server no soporta transacciones atómicas, el frontend intenta restaurar el saldo si falla la creación del movimiento.
-- **Panel de administración:** el usuario con rol `admin` puede listar y buscar clientes, bloquearlos o desbloquearlos, y consultar todas las transacciones. El panel actualiza sus datos automáticamente cada cinco segundos.
-- **Acceso de demostración:** el rol se valida desde el frontend y JSON Server no ofrece autorización de servidor; usa únicamente los datos ficticios incluidos.
-- **Modo oscuro:** el control está disponible en las pantallas de la aplicación y de acceso. La preferencia se guarda en `localStorage` y usa los mismos tokens semánticos de Tailwind con valores adaptados al tema.
-
-## Publicar la API en Railway
-
-GitHub Pages solo sirve el frontend estático; necesita una API pública para leer y guardar datos. Railway aloja esa API para que las personas que visitan GitHub Pages no tengan que iniciar el servidor en sus equipos. El backend continúa usando JSON Server, acorde con el alcance académico.
-
-1. En Railway, conecta el repositorio y selecciona la rama integrada que quieras desplegar (recomendado: `main`).
-2. En el servicio, abre **Settings → Build → Root Directory** y establece `/api`.
-3. Deja que Railway detecte la instalación de dependencias. Usa `npm start` como Start Command.
-4. En **Settings → Networking → Public Networking**, genera un dominio público. El dominio configurado para este proyecto es `https://bancaweb-production.up.railway.app`.
-5. `js/config.js` selecciona `http://localhost:3000` en desarrollo local y `https://bancaweb-production.up.railway.app` en el frontend desplegado.
-6. Confirma y publica los cambios del frontend. GitHub Pages servirá las páginas estáticas y estas consultarán la API alojada en Railway.
-
-Railway asigna el puerto mediante `PORT`; `api/server.js` lo lee y escucha en `0.0.0.0`. Si necesitas que los cambios al JSON sobrevivan a redeploys, adjunta un Volume al servicio con un punto de montaje. El servidor usa `RAILWAY_VOLUME_MOUNT_PATH` cuando existe y copia allí la semilla la primera vez. Sin Volume, el almacenamiento del contenedor puede reiniciarse al desplegar de nuevo.
-
-La API demo no tiene autenticación de servidor y JSON Server permite operaciones de escritura; solo se debe exponer información ficticia. No usar datos personales ni bancarios reales.
-
-## Estructura compartida
-
-```text
-api/db.json             Datos ficticios de prueba
-css/styles.css          Tokens de marca y componentes base responsive
-css/tailwind.css        Entrada de TailwindCSS
-js/config.js            URL del backend, sesión y formato regional
-js/api.js               Todas las peticiones HTTP al backend
-js/utils.js             Sesión, edad, montos y fechas
-pages/                  Vistas de cada módulo
+```bash
+npm install
+npm --prefix api install
+npm run build:css
+npm run dev
 ```
 
-TailwindCSS es el sistema principal para layout, espaciado, tipografía, color y estados responsive. La paleta compartida está en `tailwind.config.cjs` bajo `nequi.*`; utilízala con clases como `bg-nequi-purple`, `text-nequi-ink` y `border-nequi-border`. `css/styles.css` queda para variables de marca y detalles visuales propios que no encajan bien en utilidades.
+Abre `http://localhost:8080`. El comando `npm run dev` inicia la web en el puerto `8080` y JSON Server en el `3000`.
 
-Después de cambiar o agregar clases Tailwind, ejecuta `npm run build:css`. El CSS se genera minificado en `css/tailwind-built.css`; debe publicarse junto con el HTML para que GitHub Pages pueda cargar las utilidades. Las vistas cargan primero Tailwind y luego `styles.css` para que los ajustes específicos tengan prioridad. Las bibliotecas del frontend se fijan a versiones concretas en las etiquetas CDN de las páginas que las utilizan; hace falta conexión a internet para cargarlas.
+Para ejecutar cada proceso por separado:
 
-## Contrato de datos
+```bash
+npm run serve:web
+npm run serve:api
+```
 
-- **`users`**: `id`, `name`, `document`, `birthDate` (`YYYY-MM-DD`), `email`, `phone`, `password`, `role`, `createdAt` y `status` (`active` o `blocked`, opcional; si falta se muestra como activo). IDs numéricos. El usuario demo menor de edad existe solo para probar la validación; el flujo de registro no debe crear usuarios menores.
-- **`pockets`**: `id`, `userId`, `name`, `targetAmount`, `savedAmount`, `dueDate` (fecha `YYYY-MM-DD` o `null`) y `createdAt`. Módulo opcional de seguimiento; no mueve saldos de `accounts`.
-- **`services`**: `id`, `name`, `category`, `referenceLabel`. Catálogo ficticio para el pago de servicios.
-- **`accounts`**: `id`, `userId`, `number`, `type` (`savings` o `checking`), `balance` (número en COP), `status` (`active` o `blocked`), `createdAt`.
-- **`transactions`**: `id`, `accountId`, `type` (`deposit`, `withdrawal`, `transfer_in`, `transfer_out`, `service_payment`), `amount` (positivo en COP; apertura en cero solo para el asiento semilla de apertura), `description`, `targetAccount` (número de cuenta o `null`), `balanceAfter`, `date` (ISO 8601).
+La API de desarrollo usa `api/db.json` y puede modificarlo al realizar registros u operaciones. Para volver a la semilla original, detén los servidores y restaura el archivo con Git:
 
-Cada cuenta pertenece a un usuario mediante `userId`. Los movimientos se consultan por `accountId`; para el historial de un usuario se obtienen sus cuentas y luego los movimientos de esas cuentas. `js/api.js` centraliza las funciones de lectura y escritura para que las vistas no usen `fetch` directamente.
+```bash
+git restore api/db.json
+```
 
-Demo cliente: `laura@demo.com` / `Demo1234*`. Demo administrador: `admin@bancaweb.demo` / `Admin1234*`. El servidor agrega de forma idempotente la cuenta administradora al iniciar, también cuando el volumen de Railway ya contiene una base de datos. El historial de la cuenta de ahorros de Laura tiene más de 10 movimientos ficticios para poder recorrer y revisar la paginación. Para validar el bloqueo de cuenta se puede usar `mateo@demo.com` / `Demo1234*` (tiene una cuenta bloqueada). El registro menor corresponde a `menor@demo.com`.
+Ese comando descarta cambios locales hechos en la base de demostración; conserva primero cualquier dato que necesites.
 
-## Convenciones de integración
+### Scripts disponibles
 
-1. Cada persona trabaja en su rama asignada. Después de que el equipo integre y publique esta base en `main`, incorporar sus cambios con `git fetch origin`, `git switch feature/nombre-rama` y `git merge origin/main`.
-2. Respetar el contrato de `db.json` descrito arriba. Si se agrega o cambia un campo/colección, comunicarlo al equipo y documentarlo aquí.
-3. No agregar `fetch` directamente en pantallas. Ampliar `js/api.js` con una función exportada reutilizable y reportar al equipo la firma acordada.
-4. Usar `readSession()` / `saveSession()` / `clearSession()` de `js/utils.js`; guardar en sesión solo identidad necesaria, nunca la contraseña.
-5. Mantener funciones comunes en `js/utils.js` y estilos de marca compartidos en `css/styles.css`. Avisar antes de cambiar un archivo compartido.
-6. Hacer commits pequeños y descriptivos y abrir Pull Request hacia `main` para revisión e integración.
+| Comando | Para qué sirve |
+|---|---|
+| `npm run dev` | Inicia juntos el sitio local y JSON Server de desarrollo. |
+| `npm run serve:web` | Sirve los archivos estáticos en el puerto 8080. |
+| `npm run serve:api` | Inicia JSON Server en el puerto 3000 con `api/db.json`. |
+| `npm run build:css` | Genera el CSS de Tailwind en `css/tailwind-built.css`. |
+| `npm --prefix api start` | Inicia el servidor API pensado para Railway y usa `PORT`. |
 
-### Funciones API acordadas
+Las dependencias directas están fijadas en los `package.json` y sus archivos de bloqueo. JSON Server es `0.17.4`; se conserva esa versión para que los filtros REST mantengan el comportamiento esperado.
 
-`js/api.js` exporta `getUsers`, `getUserById`, `createUser`, `updateUser`, `getAccounts`, `getAccountById`, `getAccountByNumber`, `createAccount`, `updateAccount`, `getTransactions`, `createTransaction`, `deleteTransaction`, `getAccountsByUser` y `getTransactionsByUser`. Cada persona puede agregar métodos allí para evitar duplicar llamadas HTTP.
+## Inicio de sesión de demostración
 
-## Operaciones con varias peticiones
+El acceso utiliza **correo y PIN de cuatro dígitos**. Los registros ficticios locales usan:
 
-JSON Server no tiene transacciones atómicas. Una transferencia debe validar primero titularidad, estado y saldo; luego actualizar saldo de origen y destino y registrar los dos movimientos (`transfer_out` y `transfer_in`). Si alguna petición falla después de otra, el flujo debe intentar compensar los cambios ya aplicados y mostrar un error claro. Este límite es propio de la API simulada y se documenta para la demo.
+| Perfil | Correo | PIN | Uso |
+|---|---|---:|---|
+| Cliente | `laura@demo.com` | `1234` | Dashboard, cuentas, movimientos, operaciones, historial y perfil. |
+| Cliente | `mateo@demo.com` | `1234` | Tiene una cuenta bloqueada para revisar las restricciones. |
+| Administrador | `admin@bancaweb.demo` | `5678` | Panel de administración. |
+| Registro menor de edad | `menor@demo.com` | `1234` | Solo sirve para demostrar el caso de edad mínima; no se crea mediante el registro público. |
 
-## Cambiar de backend
+El API local agrega al administrador si no existe. Si la base persistente contiene la contraseña larga anterior `Admin1234*`, el inicio de `api/server.js` la migra una sola vez al PIN documentado `5678`. Los datos de una base persistente externa no se reemplazan por la semilla local.
 
-Modificar únicamente `API_URL` en `js/config.js`. Las pantallas usan las funciones de `js/api.js`, por lo que no contienen direcciones del servidor.
+## Funcionalidad
 
-## Guía visual
+### Módulos requeridos
 
-La referencia es la experiencia móvil de Nequi adaptada a web: navegación breve, acciones directas, saldos destacados y movimientos claros. El prototipo usa morado profundo (`#200043`), fucsia (`#da0081`), lila claro (`#f3eafa`) y coral (`#ff5277`), con tipografía de sistema para mantener una carga ligera. La interfaz debe seguir siendo usable desde 360 px hasta escritorio. No se copian credenciales, logos oficiales ni datos reales.
+- **M1 — Autenticación:** registro con nombre, documento, fecha de nacimiento, correo, teléfono y PIN; valida campos, mayoría de edad y duplicados. Los menores reciben una indicación para acercarse a la oficina más cercana y no se envía una petición de registro. El inicio valida contra la API y dirige según el rol. El cierre de sesión solicita confirmación.
+- **M2 — Dashboard:** saldo total, cuentas propias, últimos cinco movimientos, accesos rápidos y gráfica mensual de ingresos y egresos.
+- **M3 — Cuentas:** listado, apertura de cuentas de ahorros o corriente, número generado automáticamente, consulta de detalle y bloqueo/desbloqueo.
+- **M4 — Operaciones:** depósitos, retiros, transferencias entre cuentas propias y transferencias a terceros. Valida montos, saldo, cuentas y bloqueos; pide confirmación y presenta comprobante.
+- **M5 — Historial:** movimientos de las cuentas del cliente autenticado; filtros combinables por cuenta, tipo y fechas; máximo diez movimientos por página; importes en COP; exportación a PDF, CSV y XLSX.
+- **M6 — Perfil:** consulta y edición de nombre, correo y teléfono. El documento y la fecha de nacimiento no se editan. El cambio de PIN valida el PIN actual, el formato y la confirmación.
 
-## Plan de ramas y sprints
+### Módulos opcionales
 
-- **Sprint 1:** configuración, identidad visual, API simulada y autenticación (M1).
-- **Sprint 2:** Dashboard (M2), Cuentas (M3) y Operaciones (M4).
-- **Sprint 3:** Historial (M5), Perfil (M6), pulido, documentación y entregables.
+- **Administración:** listado y búsqueda de clientes, bloqueo/desbloqueo y consulta global de movimientos con filtros.
+- **Pagos de servicios:** catálogo en la API, descuento de cuenta activa y registro de egreso.
+- **Bolsillos y metas:** objetivos y aportes por usuario; el seguimiento no mueve dinero de las cuentas.
+- **Simulador de crédito y CDT:** estimaciones ilustrativas calculadas en el navegador; no se guardan.
+- **Modo oscuro:** preferencia guardada en `localStorage`.
 
-El equipo conserva las capturas de Jira por sprint, prepara la demo y redacta la retrospectiva como entregables separados.
+## Arquitectura y organización
+
+```text
+api/
+  db.json                 Semilla con usuarios, cuentas, transacciones y catálogos
+  server.js               Servidor Node para Railway y semilla del administrador
+css/
+  styles.css              Tokens de marca, componentes propios y reglas responsive
+  tailwind.css            Entrada de Tailwind y estilos base de la aplicación
+  tailwind-built.css      CSS generado que consumen las páginas publicadas
+js/
+  api.js                  Única capa de peticiones HTTP
+  config.js               URL de API, sesión y formato regional
+  utils.js                Sesión, edad, fechas e importes compartidos
+  auth.js                 Validación, registro e inicio de sesión
+  guard.js                Control de acceso por sesión y rol en la interfaz
+  account-helpers.js      Funciones compartidas de cuentas y usuarios
+  account-detail.js       Redirección de compatibilidad al detalle actual
+  dashboard.js            Resumen y gráfica
+  accounts.js             Lista, apertura, detalle y estado de las cuentas
+  transactions.js         Validaciones, saldos, movimientos y comprobantes
+  history.js              Filtros, paginación y exportación
+  profile.js              Perfil y cambio de PIN
+  admin.js                Panel administrativo
+  services.js             Pago simulado de servicios
+  pockets.js              Metas de ahorro
+  simulator.js            Cálculos ilustrativos de crédito y CDT
+pages/                    Vistas HTML de los módulos
+assets/lucide.svg         Sprite local de iconos Lucide
+index.html                Landing público
+```
+
+El HTML aporta la estructura semántica. TailwindCSS es el sistema principal de utilidades para layout, espaciado, color y adaptación de pantalla. `css/styles.css` define tokens de marca y componentes específicos que complementan Tailwind. Los comentarios del CSS agrupan sus reglas por responsabilidad.
+
+Después de agregar clases Tailwind, ejecuta `npm run build:css`. `tailwind-built.css` es un artefacto generado que debe mantenerse junto con las páginas estáticas para que GitHub Pages pueda cargarlas. No se edita manualmente: los cambios se hacen en `css/tailwind.css`, `tailwind.config.cjs` o en las clases HTML y luego se recompila.
+
+## Stack tecnológico
+
+| Área | Herramienta | Uso en el proyecto |
+|---|---|---|
+| Estructura | HTML5 semántico | Formularios, navegación, tablas, secciones y contenido accesible. |
+| Estilos | TailwindCSS 3.4.17 y CSS | Diseño responsive, tokens de marca, tema y componentes compartidos. |
+| Lógica | JavaScript ES Modules | Módulos nativos, `async`/`await` y consumo de la API. No se usan React, Vue ni Angular. |
+| API simulada | JSON Server 0.17.4 | Recursos REST basados en `api/db.json`. |
+| Confirmaciones | SweetAlert2 11.26.26 | Confirmar acciones y presentar errores o resultados importantes. |
+| Animaciones | Animate.css 4.1.1 | Entrada y feedback visual; el movimiento se reduce si el sistema lo solicita. |
+| Gráficas | Chart.js 4.6.3 | Ingresos y egresos por mes en el dashboard. |
+| Fechas | Day.js 1.11.23 | Fechas locales, edad, rangos de filtros y periodos de la gráfica. |
+| Iconos | Lucide 1.90.0 | Sprite SVG local para evitar una biblioteca de iconos pesada en ejecución. |
+| Avisos | Notyf 3.10.0 | Notificaciones breves; hay una región accesible de respaldo. |
+| Exportación | jsPDF 2.5.2 y SheetJS 0.20.3 | Extractos PDF, CSV y XLSX. |
+| Control de versiones | Git y GitHub | Ramas de trabajo e integración del equipo. |
+| Gestión | Jira Software | Tablero, épicas y sprints del equipo. |
+
+Las bibliotecas de interfaz se cargan desde CDN con versiones fijadas en el HTML de las vistas que las usan.
+
+## Fechas e importes
+
+- El formato regional compartido es `es-CO` y la moneda es COP.
+- Los saldos y operaciones se muestran con separador colombiano de miles y sin decimales.
+- Los campos de dinero aplican puntos mientras se escribe y eliminan esos separadores antes de calcular o guardar.
+- Las fechas de movimiento se guardan en ISO 8601; las fechas de nacimiento y meta se almacenan como `YYYY-MM-DD`.
+- `js/utils.js` centraliza `formatDate`, `formatMoney`, `formatThousands`, `parseMoneyInput` y `bindThousandsInput`.
+- Todas las páginas usan el idioma `es-CO`; los controles de fecha mantienen el selector nativo del navegador, con estilos y foco unificados.
+
+## Modelo de datos
+
+| Recurso | Campos principales | Propósito |
+|---|---|---|
+| `users` | `id`, `name`, `document`, `birthDate`, `email`, `phone`, `password`, `role`, `status`, `createdAt` | Clientes y administrador de demostración. `password` contiene el PIN ficticio de cuatro cifras en esta versión. |
+| `accounts` | `id`, `userId`, `number`, `type`, `balance`, `status`, `createdAt` | Cuentas propias, tipo `savings`/`checking`, saldo entero en COP y estado. |
+| `transactions` | `id`, `accountId`, `type`, `amount`, `description`, `targetAccount`, `balanceAfter`, `date` | Depósitos, retiros, transferencias y pagos. Transferencias generan asiento de origen y destino. |
+| `services` | `id`, `name`, `category`, `referenceLabel` | Catálogo de servicios ficticios. |
+| `pockets` | `id`, `userId`, `name`, `targetAmount`, `savedAmount`, `dueDate`, `createdAt` | Metas separadas de los saldos de cuenta. |
+
+Los tipos actuales de movimiento son `deposit`, `withdrawal`, `transfer_in`, `transfer_out` y `service_payment`. Los importes de movimientos se guardan positivos; el tipo define si se trata de ingreso o egreso. La apertura de una cuenta puede tener un asiento semilla por valor cero.
+
+La semilla incluye cuatro usuarios, cinco cuentas y 22 transacciones. Cumple los mínimos del proyecto (tres usuarios, cinco cuentas y quince transacciones) e incluye movimientos suficientes para recorrer la paginación.
+
+## Cómo se conectan las vistas con la API
+
+La URL se decide en `js/config.js`: `localhost` y `127.0.0.1` usan `http://localhost:3000`; el sitio publicado usa la URL de Railway. `js/api.js` es la única capa con `fetch`; las páginas importan sus funciones. Para cambiar de backend, modifica únicamente la URL correspondiente en `js/config.js`.
+
+Funciones como `getAccountsByUser(userId)` y `getTransactionsByUser(userId)` resuelven los recursos relacionados. Las vistas de cliente usan esas funciones para limitar la presentación a las cuentas de su sesión. El panel de administración carga clientes y movimientos globales.
+
+### Límite de consistencia de JSON Server
+
+JSON Server no soporta transacciones atómicas. Una transferencia actualiza las cuentas y registra los movimientos con peticiones separadas. `transactions.js` conserva las acciones inversas y reintenta la compensación hasta tres veces si una petición intermedia falla. `services.js` compensa el saldo si no logra registrar el pago. Esta estrategia reduce inconsistencias para una demo; no reemplaza una transacción de base de datos real.
+
+## Seguridad y límites académicos
+
+Este repositorio es demostrativo, no una banca real. JSON Server no aplica permisos de servidor y el PIN se almacena en texto plano. La protección de sesión y rol ocurre en el navegador, por lo que puede modificarse desde las herramientas de desarrollo. Railway expone la API de demo y puede aceptar escrituras. **Usa solo la semilla ficticia; nunca cargues datos personales o bancarios reales.**
+
+El bloqueo de cuenta y usuario sirve para presentar el flujo académico. Un backend productivo debe autenticar y autorizar cada operación, guardar credenciales con hashing, auditar movimientos y aplicar atomicidad en el servidor.
+
+## Publicar en GitHub Pages y Railway
+
+### Frontend en GitHub Pages
+
+1. El repositorio debe publicar la rama configurada en **Settings → Pages**.
+2. Ejecuta `npm run build:css` y sube `css/tailwind-built.css` junto con las páginas.
+3. Las rutas de navegación son relativas al repositorio para que funcionen bajo `/BancaWeb/`.
+4. La página usa la API de Railway seleccionada por `js/config.js` al no estar en `localhost`.
+
+### API en Railway
+
+1. Conecta el repositorio en Railway y elige la rama integrada que se quiera desplegar.
+2. En el servicio configura **Root Directory** como `/api`.
+3. Deja que Railway instale dependencias y usa `npm start` como Start Command; no repitas el comando de inicio como Build Command.
+4. En **Networking** genera un dominio público y guarda la URL en `RAILWAY_API_URL` dentro de `js/config.js`.
+5. Railway proporciona `PORT`; `api/server.js` escucha en ese puerto y en `0.0.0.0`.
+6. Si se configura un Volume, el servidor guarda `db.json` en `RAILWAY_VOLUME_MOUNT_PATH` y copia allí la semilla solo la primera vez. Sin volumen, los datos del contenedor pueden perderse al volver a desplegar.
+
+Si el panel de Railway muestra servicio activo pero el navegador da error, revisa **Deploy Logs** y confirma que el dominio público apunta al puerto del proceso. Tras cambiar la URL del frontend, recompila CSS si también cambiaste clases Tailwind y vuelve a publicar GitHub Pages.
+
+## Validación local recomendada
+
+Desde la raíz:
+
+```bash
+npm run build:css
+node --check js/auth.js
+node --check js/transactions.js
+node --check js/history.js
+node --check js/admin.js
+npm ls --depth=0
+npm --prefix api ls --depth=0
+```
+
+Luego inicia `npm run dev` y revisa manualmente los flujos principales: registro válido y menor de edad, inicio/cierre de sesión, bloqueo de cuenta, depósito, retiro, ambas transferencias, filtros y paginación del historial, exportaciones, edición del perfil, bloqueo de usuario y pagos. Esta revisión manual es necesaria para validar el comportamiento visual y las interacciones en navegador.
+
+## Problemas frecuentes
+
+- **`EADDRINUSE` en 8080 o 3000:** ya hay un servidor usando el puerto. Detén la terminal anterior con `Ctrl+C` o identifica el proceso antes de iniciar otra instancia.
+- **`tailwindcss: not found` o `concurrently: not found`:** instala dependencias en la raíz con `npm install`; para JSON Server ejecuta también `npm --prefix api install`.
+- **La página abre pero no carga datos:** verifica `http://localhost:3000/users` en local o la URL de API en Railway, y revisa que `API_URL` apunte al entorno correcto.
+- **Los cambios de estilo no aparecen:** corre `npm run build:css`, confirma que `tailwind-built.css` está cargado después de generarse y recarga sin caché.
+- **La cuenta de demostración no inicia:** confirma correo y PIN en `api/db.json`; al cambiar la semilla hay que reiniciar JSON Server. Una base persistente de Railway conserva sus propios datos.
+
+## Identidad visual
+
+La referencia es una experiencia financiera móvil adaptada a web: navegación corta, saldos visibles y movimientos fáciles de recorrer. La paleta vive en `tailwind.config.cjs` (`nequi.*`) y en los tokens de `css/styles.css`:
+
+| Token | Color | Uso |
+|---|---|---|
+| Morado | `#200043` | Marca y navegación. |
+| Fucsia | `#da0081` | Acciones principales y énfasis. |
+| Lila | `#f3eafa` | Superficies suaves y selección. |
+| Coral | `#ff5277` | Acentos puntuales. |
+| Tipografía | Inter / sistema | Inter si está disponible; fallback del sistema para una carga ligera. |
+
+El símbolo propio `b` y el texto BancaWeb forman el logotipo del prototipo. No se reutiliza el logotipo oficial de Nequi. El diseño adapta la navegación a pantallas pequeñas y contempla `prefers-reduced-motion`.
+
+## Ramas y trabajo en equipo
+
+Las ramas por integrante se integran mediante Pull Request hacia `main`. Antes de empezar una tarea sobre una rama ya creada:
+
+```bash
+git fetch origin
+git switch nombre-de-rama
+git merge origin/main
+```
+
+Usa commits pequeños con Conventional Commits; conserva el tipo (`feat`, `fix`, `docs`, `style`, `refactor`, `chore`) y redacta la descripción en español. Evita compartir cambios de contratos de `db.json`, estilos globales o `js/api.js` sin avisar al equipo.
+
+## Entregables de seguimiento
+
+El código y la semilla se encuentran en GitHub. El proyecto y las capturas de Jira, el video de demo y la retrospectiva son entregables del equipo que se gestionan fuera de este repositorio; deben agregarse a la entrega del curso cuando estén disponibles. No se afirma en este README que existan capturas o video que no estén versionados aquí.
