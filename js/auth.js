@@ -1,5 +1,6 @@
 import { getUsers, createUser } from "./api.js"; // todas las peticiones HTTP pasan por api.js
 import { calculateAge, saveSession, clearSession } from "./utils.js"; // utilidades compartidas: solo se importan
+import { initPinInputs, PIN_LENGTH } from "./pin-input.js"; // casillas del PIN
 
 // js/auth.js
 // Lógica de autenticación (M1). Se carga en login.html y registro.html.
@@ -61,13 +62,11 @@ export function validatePhone(value) {
   return "";
 }
 
-// La contraseña NO se recorta con trim(): los espacios cuentan como caracteres.
-export function validatePassword(value) {
-  if (!value) return "Crea una contraseña.";
-  if (value.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
-  if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/\d/.test(value)) {
-    return "Incluye una mayúscula, una minúscula y un número.";
-  }
+// El PIN son exactamente PIN_LENGTH (4) dígitos numéricos. Ya no hay mayúsculas, minúsculas ni símbolos.
+// Se usa tanto al crearlo (registro) como al escribirlo (login).
+export function validatePin(value) {
+  if (!value) return `Ingresa tu PIN de ${PIN_LENGTH} dígitos.`;
+  if (value.length !== PIN_LENGTH || /\D/.test(value)) return `El PIN debe tener exactamente ${PIN_LENGTH} números.`;
   return "";
 }
 
@@ -78,7 +77,7 @@ const REGISTER_VALIDATORS = {
   birthDate: validateBirthDate,
   email: validateEmail,
   phone: validatePhone,
-  password: validatePassword
+  password: validatePin
 };
 
 /* ------------------------------------------------------------------
@@ -142,6 +141,11 @@ export function showFieldError(form, fieldName, message) {
   // Se usa style inline porque la regla .form-field input de styles.css tiene más
   // especificidad que una clase utilitaria de Tailwind y la anularía.
   input.style.borderColor = message ? "var(--danger)" : "";
+
+  // El PIN es un input oculto: sus casillas visibles se pintan igual
+  form.querySelectorAll(`[data-pin-for="${fieldName}"]`).forEach((box) => {
+    box.style.borderColor = message ? "var(--danger)" : "";
+  });
 }
 
 // Valida un solo campo con el mapa de validadores del formulario que corresponda.
@@ -152,13 +156,19 @@ export function validateField(form, validators, fieldName) {
   return message === "";
 }
 
+// Enfoca un campo. Si es un PIN (input oculto, que no se puede enfocar), enfoca su primera casilla.
+export function focusField(form, fieldName) {
+  const input = form.elements[fieldName];
+  (input.type === "hidden" ? form.querySelector(`[data-pin-for="${fieldName}"]`) : input).focus();
+}
+
 // Valida todos los campos del mapa. Si alguno falla, enfoca el primero con error.
 export function validateForm(form, validators) {
   const invalidFields = Object.keys(validators)
     .filter((fieldName) => !validateField(form, validators, fieldName));
 
   if (invalidFields.length > 0) {
-    form.elements[invalidFields[0]].focus();
+    focusField(form, invalidFields[0]);
     return false;
   }
   return true;
@@ -179,6 +189,7 @@ export function bindLiveValidation(form, validators) {
    3. FORMULARIO DE REGISTRO
 ------------------------------------------------------------------ */
 function initRegisterForm(form) {
+    initPinInputs(form); // activa las 4 casillas del PIN
     bindLiveValidation(form, REGISTER_VALIDATORS);
 
     form.elements.birthDate.max = todayISO(); // el calendario ya no deja elegir días futuros
