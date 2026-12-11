@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#200043">
   <script type="module" src="../js/guard.js"></script>
   <script src="../js/theme.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.26"></script>
   <script type="module" src="../js/transactions.js"></script>
   <title>Operaciones | BancaWeb</title>
   <link rel="stylesheet" href="../css/tailwind-built.css">
@@ -25,31 +25,31 @@
       <nav class="sidebar-nav" aria-label="Secciones">
         <a class="sidebar-link" href="./dashboard.html">
           <svg class="sidebar-icon" aria-hidden="true">
-            <use href="../assets/icons.svg#icon-house"></use>
+            <use href="../assets/lucide.svg#house"></use>
           </svg>
           <span>Inicio</span>
         </a>
         <a class="sidebar-link" href="./accounts.html">
           <svg class="sidebar-icon" aria-hidden="true">
-            <use href="../assets/icons.svg#icon-wallet-cards"></use>
+            <use href="../assets/lucide.svg#wallet-cards"></use>
           </svg>
           <span>Cuentas</span>
         </a>
         <a class="sidebar-link" href="./operations.html" aria-current="page">
           <svg class="sidebar-icon" aria-hidden="true">
-            <use href="../assets/icons.svg#icon-arrows-left-right"></use>
+            <use href="../assets/lucide.svg#arrow-left-right"></use>
           </svg>
           <span>Operaciones</span>
         </a>
         <a class="sidebar-link" href="./history.html">
           <svg class="sidebar-icon" aria-hidden="true">
-            <use href="../assets/icons.svg#icon-list"></use>
+            <use href="../assets/lucide.svg#list"></use>
           </svg>
           <span>Historial</span>
         </a>
         <a class="sidebar-link" href="./profile.html">
           <svg class="sidebar-icon" aria-hidden="true">
-            <use href="../assets/icons.svg#icon-user-round"></use>
+            <use href="../assets/lucide.svg#user-round"></use>
           </svg>
           <span>Perfil</span>
         </a>
@@ -57,14 +57,14 @@
     </aside>
     <main class="flex flex-col min-w-0 px-4 py-6 pb-24 md:px-6 md:pb-8 lg:px-10 lg:py-8">
       <header class="page-intro">
-        <p class="page-eyebrow">MOVIMIENTOS</p>
+        <p class="page-eyebrow">OPERACIONES</p>
         <h1>Operaciones</h1>
         <p>Realiza tus operaciones de forma sencilla.</p>
       </header>
       <div id="operation-menu" role="group" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 mb-6 [&[hidden]]:hidden"
         aria-label="Tipo de operación">
         <button
-          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
+          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition duration-200 hover:border-nequi-pink hover:shadow-lg hover:shadow-nequi-pink/10 motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.97] [&>svg]:transition-transform [&>svg]:duration-200 motion-safe:hover:[&>svg]:scale-110"
           type="button" data-op="deposit"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
             aria-hidden="true">
@@ -76,7 +76,7 @@
         </button>
 
         <button
-          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
+          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition duration-200 hover:border-nequi-pink hover:shadow-lg hover:shadow-nequi-pink/10 motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.97] [&>svg]:transition-transform [&>svg]:duration-200 motion-safe:hover:[&>svg]:scale-110"
           type="button" data-op="withdrawal"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
             aria-hidden="true">
@@ -87,7 +87,7 @@
           <span class="text-xs font-normal text-nequi-muted md:text-sm">Retira de tu cuenta</span>
         </button>
         <button
-          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
+          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition duration-200 hover:border-nequi-pink hover:shadow-lg hover:shadow-nequi-pink/10 motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.97] [&>svg]:transition-transform [&>svg]:duration-200 motion-safe:hover:[&>svg]:scale-110"
           type="button" data-op="transfer_third"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink"
             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
@@ -98,10 +98,10 @@
           <span class="text-xs font-normal text-nequi-muted md:text-sm">Con el número de su cuenta</span>
         </button>
         <button
-          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
+          class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition duration-200 hover:border-nequi-pink hover:shadow-lg hover:shadow-nequi-pink/10 motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.97] [&>svg]:transition-transform [&>svg]:duration-200 motion-safe:hover:[&>svg]:scale-110"
           type="button" data-op="transfer_own">
           <svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink" aria-hidden="true">
-            <use href="../assets/icons.svg#icon-arrows-left-right"></use>
+            <use href="../assets/lucide.svg#arrow-left-right"></use>
           </svg>
           Pasar entre mis cuentas
           <span class="text-xs font-normal text-nequi-muted md:text-sm">Transfiere dinero entre tus cuentas</span>
@@ -152,7 +152,7 @@
                 <select id="target-account" hidden></select>
               </div>
             </div>
-            <button id="submit-btn" type="submit" class="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white transition hover:bg-[#bd006f] disabled:cursor-not-allowed disabled:opacity-50">Continuar</button>
+            <button id="submit-btn" type="submit" class="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white transition hover:bg-[#bd006f] motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">Continuar</button>
           </form>
         </div>
       </section>

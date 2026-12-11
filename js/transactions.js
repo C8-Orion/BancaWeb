@@ -1,6 +1,5 @@
 // Traigo las funciones que necesito de otros archivos
-import { createTransaction, getAccountById, getAccountByNumber, getAccountsByUser, getUserById, updateAccount } from "./api.js";
-import { API_URL } from "./config.js";
+import { createTransaction, deleteTransaction, getAccountById, getAccountByNumber, getAccountsByUser, getUserById, updateAccount } from "./api.js";
 import { formatDate, formatMoney, isValidAmount, readSession } from "./utils.js";
 import { ACCOUNT_TYPES } from "./account-helpers.js";
 
@@ -81,6 +80,7 @@ async function pickAccount(select, title) {
         other.value = activeAccounts.find(account => String(account.id) !== value).id;
     }
     refreshChips();
+    pulse(select === sourceAccount ? sourceChip : targetChip);
 }
 
 sourceChip.addEventListener("click", () => pickAccount(sourceAccount, sourceLabel.textContent));
@@ -88,7 +88,17 @@ targetChip.addEventListener("click", () => pickAccount(targetAccount, "¿A qué 
 
 // Mientras escribe el monto le pongo los puntos de miles (50000 -> 50.000) para que se lea como plata
 amountInput.addEventListener("input", () => {
-    const digits = amountInput.value.replace(/\D/g, "").slice(0, 12);
+    const raw = amountInput.value.trim();
+    if (!/^[\d.]*$/.test(raw)) {
+        amountInput.setCustomValidity("Ingresa solo números y un monto mayor que cero.");
+        return;
+    }
+    const digits = raw.replace(/\D/g, "");
+    if (digits.length > 12) {
+        amountInput.setCustomValidity("El monto supera el máximo permitido.");
+        return;
+    }
+    amountInput.setCustomValidity("");
     amountInput.value = digits ? Number(digits).toLocaleString("es-CO") : "";
 });
 
@@ -113,10 +123,12 @@ targetNumber.addEventListener("input", async () => {
         if (!owner) {
             targetOwner.className = "min-h-5 text-sm font-semibold text-nequi-danger";
             targetOwner.textContent = "No encontramos esa cuenta.";
+            shake(targetOwner);
             return;
         }
         targetOwner.className = "min-h-5 text-sm font-semibold text-nequi-success";
         targetOwner.textContent = `✓ A nombre de ${shortName(owner.name)} · ${ACCOUNT_TYPES[account.type]}`;
+        pulse(targetOwner);
     } catch (error) {
         if (lookup === ownerLookup) targetOwner.textContent = "";
         console.error("No se pudo buscar la cuenta destino:", error);
@@ -175,7 +187,33 @@ function showMenu() {
     menu.hidden = false;
     screen.hidden = true;
     operationTitle.textContent = "";
-    slideIn(menu, -1);
+    showCards();
+}
+
+// Las tarjetas del menú entran una detrás de otra (efecto cascada)
+function showCards() {
+    if (reduceMotion.matches) return;
+    [...menu.children].forEach((card, index) => {
+        card.animate(
+            [{ opacity: 0, transform: "translateY(12px) scale(0.98)" }, { opacity: 1, transform: "none" }],
+            { duration: 320, delay: index * 60, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" }
+        );
+    });
+}
+
+// Un "pulso" corto para que se note que algo cambió (la cuenta elegida o el nombre del destino)
+function pulse(element) {
+    if (reduceMotion.matches) return;
+    element.animate([{ transform: "scale(0.97)", opacity: 0.6 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" });
+}
+
+// Sacudida suave cuando falta algo o hay un error en el formulario
+function shake(element) {
+    if (reduceMotion.matches) return;
+    element.animate(
+        [{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(-3px)" }, { transform: "translateX(0)" }],
+        { duration: 320, easing: "ease-in-out" }
+    );
 }
 
 // Entrada suave: aparece y se desliza un poco (1 = desde la derecha, -1 = desde la izquierda)
@@ -251,6 +289,9 @@ async function validate(source, amount) {
     }
     if (target) {
         if (String(target.id) === String(freshSource.id)) return { error: "La cuenta de destino tiene que ser distinta a la de origen." };
+        if (currentOp === "transfer_third" && String(target.userId) === String(session.id)) {
+            return { error: "Esa cuenta también es tuya. Usa “Pasar entre mis cuentas” para transferir a una cuenta propia." };
+        }
         if (target.status !== "active") return { error: "La cuenta de destino está bloqueada y no puede recibir plata." };
     }
     return { source: freshSource, target };
@@ -259,7 +300,10 @@ async function validate(source, amount) {
 // Cuando envían el formulario: valido, pido confirmación, guardo y muestro el comprobante
 form.addEventListener("submit", async (event) => {
     event.preventDefault(); // sin esto la página se recarga
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity()) {
+        shake(form);
+        return;
+    }
 
     const amount = readAmount();
     const selected = activeAccounts.find(account => String(account.id) === sourceAccount.value);
@@ -393,13 +437,6 @@ async function withRetry(action, tries = 3) {
     }
 }
 
-// Borra un movimiento (solo para deshacer una transferencia a medias).
-// Va aquí y no en api.js para no tocar archivos compartidos.
-async function deleteTransaction(id) {
-    const response = await fetch(`${API_URL}/transactions/${encodeURIComponent(id)}`, { method: "DELETE" });
-    if (!response.ok) throw new Error(`Error ${response.status}: no se pudo borrar el movimiento ${id}`);
-}
-
 // Código de 6 dígitos para retirar en cajero o sucursal (simulado)
 function withdrawalCode() {
     return String(Math.floor(Math.random() * 1_000_000)).padStart(6, "0");
@@ -433,6 +470,7 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
+showCards(); // cascada también al abrir la página
 loadAccounts().catch(error => {
     console.error("No se pudieron cargar las cuentas:", error);
     Swal.fire({ icon: "error", title: "No se pudieron cargar tus cuentas", text: "Revisa tu conexión y recarga la página.", confirmButtonColor: PINK });
