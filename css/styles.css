@@ -520,6 +520,43 @@ textarea {
   border-color: var(--brand-pink);
 }
 
+.auth-pin-group {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2.5vw, 12px);
+}
+
+.auth-pin-group input[type="hidden"] {
+  display: none;
+}
+
+.auth-pin-digit {
+  box-sizing: border-box;
+  width: clamp(48px, 15vw, 56px);
+  min-width: 0;
+  max-width: 56px;
+  height: 56px;
+  flex: 0 0 clamp(48px, 15vw, 56px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  outline: none;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.auth-pin-digit:focus {
+  border-color: var(--brand-pink);
+  box-shadow: 0 0 0 4px #da008126;
+}
+
 .muted {
   color: var(--muted);
 }
