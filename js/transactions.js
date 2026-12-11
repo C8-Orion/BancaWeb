@@ -81,6 +81,7 @@ async function pickAccount(select, title) {
         other.value = activeAccounts.find(account => String(account.id) !== value).id;
     }
     refreshChips();
+    pulse(select === sourceAccount ? sourceChip : targetChip);
 }
 
 sourceChip.addEventListener("click", () => pickAccount(sourceAccount, sourceLabel.textContent));
@@ -113,10 +114,12 @@ targetNumber.addEventListener("input", async () => {
         if (!owner) {
             targetOwner.className = "min-h-5 text-sm font-semibold text-nequi-danger";
             targetOwner.textContent = "No encontramos esa cuenta.";
+            shake(targetOwner);
             return;
         }
         targetOwner.className = "min-h-5 text-sm font-semibold text-nequi-success";
         targetOwner.textContent = `✓ A nombre de ${shortName(owner.name)} · ${ACCOUNT_TYPES[account.type]}`;
+        pulse(targetOwner);
     } catch (error) {
         if (lookup === ownerLookup) targetOwner.textContent = "";
         console.error("No se pudo buscar la cuenta destino:", error);
@@ -175,7 +178,33 @@ function showMenu() {
     menu.hidden = false;
     screen.hidden = true;
     operationTitle.textContent = "";
-    slideIn(menu, -1);
+    showCards();
+}
+
+// Las tarjetas del menú entran una detrás de otra (efecto cascada)
+function showCards() {
+    if (reduceMotion.matches) return;
+    [...menu.children].forEach((card, index) => {
+        card.animate(
+            [{ opacity: 0, transform: "translateY(12px) scale(0.98)" }, { opacity: 1, transform: "none" }],
+            { duration: 320, delay: index * 60, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" }
+        );
+    });
+}
+
+// Un "pulso" corto para que se note que algo cambió (la cuenta elegida o el nombre del destino)
+function pulse(element) {
+    if (reduceMotion.matches) return;
+    element.animate([{ transform: "scale(0.97)", opacity: 0.6 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" });
+}
+
+// Sacudida suave cuando falta algo o hay un error en el formulario
+function shake(element) {
+    if (reduceMotion.matches) return;
+    element.animate(
+        [{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(-3px)" }, { transform: "translateX(0)" }],
+        { duration: 320, easing: "ease-in-out" }
+    );
 }
 
 // Entrada suave: aparece y se desliza un poco (1 = desde la derecha, -1 = desde la izquierda)
@@ -259,7 +288,10 @@ async function validate(source, amount) {
 // Cuando envían el formulario: valido, pido confirmación, guardo y muestro el comprobante
 form.addEventListener("submit", async (event) => {
     event.preventDefault(); // sin esto la página se recarga
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity()) {
+        shake(form);
+        return;
+    }
 
     const amount = readAmount();
     const selected = activeAccounts.find(account => String(account.id) === sourceAccount.value);
@@ -433,6 +465,7 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
+showCards(); // cascada también al abrir la página
 loadAccounts().catch(error => {
     console.error("No se pudieron cargar las cuentas:", error);
     Swal.fire({ icon: "error", title: "No se pudieron cargar tus cuentas", text: "Revisa tu conexión y recarga la página.", confirmButtonColor: PINK });
