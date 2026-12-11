@@ -1,5 +1,6 @@
 import { createTransaction, getAccountsByUser, getServices, updateAccount } from "./api.js";
 import { ACCOUNT_TYPES, formatMoney, getUserId, verifyActiveUser } from "./account-helpers.js";
+import { notifySuccess } from "./notifications.js";
 
 const userId = getUserId();
 const form = document.querySelector("#service-payment-form");
@@ -73,7 +74,7 @@ form.addEventListener("submit", async (event) => {
     account.balance = newBalance;
     form.reset();
     referenceLabel.textContent = "Referencia del servicio";
-    await window.Swal?.fire({ icon: "success", title: "Pago registrado", text: `${service.name}: ${formatMoney(amount)}.`, confirmButtonColor: "#da0081" });
+    notifySuccess(`Pago registrado: ${service.name}, ${formatMoney(amount)}.`);
     renderAccounts();
   } catch (error) {
     console.error("No se pudo completar el pago:", error);
