@@ -24,8 +24,10 @@ La web queda en el puerto 8080 y la API simulada en el puerto 3000. JSON Server 
 
 ## Módulos opcionales
 
-- **Gráfica de ingresos y gastos:** Chart.js `4.6.3`, cargado desde jsDelivr en el dashboard. Agrupa movimientos de los últimos seis meses en ingresos y gastos.
-- **Exportación del extracto:** el historial descarga un CSV UTF-8 con los movimientos que coinciden con los filtros actuales.
+- **Gráfica de ingresos y gastos:** Chart.js `4.6.3`, cargado desde jsDelivr en el dashboard. Agrupa movimientos de los últimos seis meses en ingresos y gastos. Day.js `1.11.23` normaliza fechas de filtros, reportes, edad y gráfica usando la configuración local en español.
+- **Exportación del extracto:** el historial descarga PDF con jsPDF `2.5.2`, CSV UTF-8 y Excel `.xlsx` con SheetJS `0.20.3`, respetando los filtros activos.
+- **Avisos y confirmaciones:** SweetAlert2 `11.26.26` mantiene confirmaciones y errores que requieren atención; Notyf `3.10.0` muestra resultados breves como cambios guardados, acciones completadas y archivos descargados.
+- **Iconos y transiciones:** los iconos de Lucide `1.90.0` se sirven desde un sprite SVG local para evitar una descarga grande de JavaScript. Animate.css `4.1.1` aplica entradas suaves en las vistas de la aplicación; el landing limita el movimiento al celular y a las barras de su gráfica. Ambos respetan `prefers-reduced-motion`.
 - **Simulador de crédito y CDT:** calcula cuota fija con tasa efectiva anual y rendimiento compuesto por días; es ilustrativo y no persiste datos.
 - **Bolsillos y metas:** JSON Server persiste el objetivo, el avance registrado, el usuario y la fecha opcional. Los aportes son de demostración y no debitan cuentas ni generan transacciones.
 - **Pago de servicios:** el catálogo vive en `services` dentro de `db.json`. Un pago reduce una cuenta activa y crea un egreso `service_payment`; como JSON Server no soporta transacciones atómicas, el frontend intenta restaurar el saldo si falla la creación del movimiento.
@@ -62,7 +64,7 @@ pages/                  Vistas de cada módulo
 
 TailwindCSS es el sistema principal para layout, espaciado, tipografía, color y estados responsive. La paleta compartida está en `tailwind.config.cjs` bajo `nequi.*`; utilízala con clases como `bg-nequi-purple`, `text-nequi-ink` y `border-nequi-border`. `css/styles.css` queda para variables de marca y detalles visuales propios que no encajan bien en utilidades.
 
-Después de cambiar o agregar clases Tailwind, ejecuta `npm run build:css`. El CSS se genera minificado en `css/tailwind-built.css`; debe publicarse junto con el HTML para que GitHub Pages pueda cargar las utilidades. Las vistas cargan primero Tailwind y luego `styles.css` para que los ajustes específicos tengan prioridad.
+Después de cambiar o agregar clases Tailwind, ejecuta `npm run build:css`. El CSS se genera minificado en `css/tailwind-built.css`; debe publicarse junto con el HTML para que GitHub Pages pueda cargar las utilidades. Las vistas cargan primero Tailwind y luego `styles.css` para que los ajustes específicos tengan prioridad. Las bibliotecas del frontend se fijan a versiones concretas en las etiquetas CDN de las páginas que las utilizan; hace falta conexión a internet para cargarlas.
 
 ## Contrato de datos
 

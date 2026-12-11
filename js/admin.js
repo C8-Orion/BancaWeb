@@ -1,5 +1,6 @@
 import { getAccounts, getTransactions, getUserById, getUsers, updateUser } from "./api.js";
 import { clearSession, formatDate, formatMoney, readSession } from "./utils.js";
+import { notifySuccess } from "./notifications.js";
 
 const adminPanel = document.querySelector("#admin-panel");
 const clientList = document.querySelector("#client-list");
@@ -187,6 +188,7 @@ clientList.addEventListener("click", async (event) => {
     clients = clients.map((item) => String(item.id) === String(updated.id) ? updated : item);
     renderSummary();
     renderClients();
+    notifySuccess(blocking ? "Usuario bloqueado." : "Usuario desbloqueado.");
   } catch (error) {
     console.error("No se pudo cambiar el estado del usuario:", error);
     window.Swal.fire({ icon: "error", title: "No se pudo actualizar", text: "Revisa la conexión con la API e inténtalo de nuevo.", confirmButtonColor: "#da0081" });

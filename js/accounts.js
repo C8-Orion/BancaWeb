@@ -3,6 +3,7 @@ import {
   getUserId, verifyActiveUser, formatMoney, accountCard, transactionsTable, statusChip,
   sortByDate, showError, ACCOUNT_TYPES,
 } from "./account-helpers.js";
+import { notifySuccess } from "./notifications.js";
 
 const $ = (id) => document.getElementById(id);
 const userId = getUserId();
@@ -89,11 +90,7 @@ async function toggleStatus(account) {
     account.status = newStatus; // actualizamos también lo que está en pantalla
     await render();
     animate($("detail-card"), blocking ? "headShake" : "pulse");
-    Swal.fire({
-      icon: "success",
-      title: blocking ? "Cuenta bloqueada" : "Cuenta desbloqueada",
-      confirmButtonColor: "#da0081",
-    });
+    notifySuccess(blocking ? "Cuenta bloqueada." : "Cuenta desbloqueada.");
   } catch (error) {
     showError(error.message);
   }
@@ -126,12 +123,7 @@ async function openAccount() {
     });
     accounts.push(created);
     await render();
-    Swal.fire({
-      icon: "success",
-      title: "Cuenta creada",
-      text: "Tu número de cuenta es " + number,
-      confirmButtonColor: "#da0081",
-    });
+    notifySuccess(`Cuenta creada. Tu número de cuenta es ${number}.`);
   } catch (error) {
     showError(error.message);
   }
