@@ -1,16 +1,17 @@
-// js/profile.js
-// Perfil del usuario (M6).
-// BAN-16: cierre de sesión. BAN-30: datos personales. BAN-31 (contraseña) llega después.
-import { getUserById } from "./api.js";
-import { readSession, clearSession } from "./utils.js";
+import { getUserById, getUsers, updateUser } from "./api.js";
+import { readSession, saveSession, clearSession } from "./utils.js";
 // Se reutilizan el cierre de sesión y las validaciones del registro (no se duplica código)
 import {
-    confirmLogout, validateName, validateEmail, validatePhone, validateForm, bindLiveValidation
+    confirmLogout, validateName, validateEmail, validatePhone,
+    validateForm, bindLiveValidation, showFieldError, normalizeEmail
 } from "./auth.js";
 
 const profileStatus = document.querySelector("#profile-status");
 const profileContent = document.querySelector("#profile-content");
 const profileForm = document.querySelector("#profile-form");
+
+// Usuario tal como está en JSON Server. Sirve para comparar qué cambió y para saber a quién actualizar.
+let currentUser = null;
 
 // Solo los campos editables. El documento y la fecha de nacimiento son de solo lectura
 // y por eso no se validan ni se enviarán nunca al servidor.
@@ -50,6 +51,8 @@ async function loadProfile() {
             return;
         }
 
+        currentUser = user; // se guarda para detectar cambios y para el PATCH (el id sale de la sesión, no del formulario)
+
         fillProfileForm(user);
         profileStatus.hidden = true;   // oculta "Cargando tus datos…"
         profileContent.hidden = false; // muestra la tarjeta
@@ -60,15 +63,82 @@ async function loadProfile() {
     }
 }
 
+// Devuelve SOLO los campos editables que cambiaron respecto al usuario cargado.
+// El documento no está aquí a propósito: es de solo lectura y nunca se envía al servidor.
+function getChanges() {
+    const fields = profileForm.elements;
+    const candidate = {
+        name: fields.name.value.trim().replace(/\s+/g, " "), // quita espacios repetidos
+        email: normalizeEmail(fields.email.value),           // siempre en minúsculas
+        phone: fields.phone.value.trim()
+    };
+
+    return Object.fromEntries(
+        Object.entries(candidate).filter(([field, value]) => value !== currentUser[field])
+    );
+}
+
 // Validación en vivo: al salir de un campo se valida; mientras se corrige, el error se actualiza
 bindLiveValidation(profileForm, PROFILE_VALIDATORS);
 
-profileForm.addEventListener("submit", (event) => {
+profileForm.addEventListener("submit", async (event) => {
     event.preventDefault(); // evita la recarga de la página
+    if (!currentUser) return; // los datos aún no se han cargado
     if (!validateForm(profileForm, PROFILE_VALIDATORS)) return; // hay errores: no se continúa
 
-    // TEMPORAL: en el commit 5 aquí se comprueba el correo y se actualiza en JSON Server.
-    console.info("[perfil] cambios válidos");
+    // Si nada cambió, se avisa y no se hace ninguna petición
+    const changes = getChanges();
+    if (Object.keys(changes).length === 0) {
+        Swal.fire({
+            icon: "info",
+            title: "No hay cambios",
+            text: "Modifica tu nombre, correo o teléfono para guardar.",
+            confirmButtonColor: "#da0081" // --brand-pink
+        });
+        return;
+    }
+
+    const submitButton = profileForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true; // evita doble clic mientras se guarda
+
+    try {
+        // El correo nuevo no puede pertenecer a OTRO usuario. Se ignora al propio
+        // comparando ids como texto, porque JSON Server puede devolverlos como número o como texto.
+        if (changes.email) {
+            const sameEmail = await getUsers({ email: changes.email });
+            const takenByOther = sameEmail.some((user) => String(user.id) !== String(currentUser.id));
+
+            if (takenByOther) {
+                showFieldError(profileForm, "email", "Este correo ya está registrado por otro usuario.");
+                profileForm.elements.email.focus();
+                return; // el finally reactiva el botón
+            }
+        }
+
+        // PATCH solo con los campos que cambiaron (nunca el documento)
+        const updated = await updateUser(currentUser.id, changes);
+        currentUser = updated;
+        saveSession(updated);      // actualiza nombre y correo en la sesión guardada
+        fillProfileForm(updated);  // muestra los valores ya normalizados
+
+        Swal.fire({
+            icon: "success",
+            title: "¡Datos actualizados!",
+            text: "Tus cambios se guardaron correctamente.",
+            confirmButtonColor: "#da0081"
+        });
+    } catch (error) {
+        // Servidor caído o sin conexión: no se guardó nada
+        console.error(error);
+        Swal.fire({
+            icon: "error",
+            title: "No pudimos guardar los cambios",
+            text: "Verifica tu conexión e inténtalo de nuevo.",
+            confirmButtonColor: "#da0081"
+        });
+    } finally {
+        submitButton.disabled = false;
+    }
 });
 
 loadProfile();  // carga los datos del usuario al abrir la página
