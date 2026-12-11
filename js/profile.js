@@ -2,9 +2,10 @@ import { getUserById, getUsers, updateUser } from "./api.js";
 import { readSession, saveSession, clearSession } from "./utils.js";
 // Se reutilizan el cierre de sesión y las validaciones del registro (no se duplica código)
 import {
-    confirmLogout, validateName, validateEmail, validatePhone,
-    validateForm, bindLiveValidation, showFieldError, normalizeEmail
+  confirmLogout, validateName, validateEmail, validatePhone, validatePin,
+  validateForm, bindLiveValidation, showFieldError, focusField, normalizeEmail
 } from "./auth.js";
+import { initPinInputs, resetPin, PIN_LENGTH } from "./pin-input.js"; // casillas del PIN
 
 const profileStatus = document.querySelector("#profile-status");
 const profileContent = document.querySelector("#profile-content");
@@ -139,6 +140,56 @@ profileForm.addEventListener("submit", async (event) => {
     } finally {
         submitButton.disabled = false;
     }
+});
+
+/* ------------------------------------------------------------------
+   CAMBIO DE PIN (BAN-31)
+------------------------------------------------------------------ */
+const pinForm = document.querySelector("#pin-form");
+
+// Los tres campos son PIN de 4 dígitos (el formato lo valida validatePin, el mismo del registro)
+const PIN_VALIDATORS = {
+  currentPin: validatePin,
+  newPin: validatePin,
+  confirmPin: validatePin
+};
+
+initPinInputs(pinForm);                    // activa las casillas
+bindLiveValidation(pinForm, PIN_VALIDATORS); // el error se corrige en vivo al escribir
+
+// Al completar un PIN, el cursor pasa solo al siguiente grupo que siga incompleto
+pinForm.addEventListener("pin-complete", (event) => {
+  const groups = [...pinForm.querySelectorAll("[data-pin-group]")];
+  const next = groups[groups.indexOf(event.target) + 1];
+  if (next && next.querySelector('input[type="hidden"]').value.length < PIN_LENGTH) {
+    next.querySelector("[data-pin-digit]").focus();
+  }
+});
+
+// Reglas que comparan campos entre sí (las de formato ya pasaron). Devuelve true si todo está bien.
+function validatePinRules() {
+  const { currentPin, newPin, confirmPin } = pinForm.elements;
+
+  if (newPin.value === currentPin.value) {
+    showFieldError(pinForm, "newPin", "El nuevo PIN debe ser distinto del actual.");
+    focusField(pinForm, "newPin");
+    return false;
+  }
+  if (confirmPin.value !== newPin.value) {
+    showFieldError(pinForm, "confirmPin", "La confirmación no coincide con el nuevo PIN.");
+    focusField(pinForm, "confirmPin");
+    return false;
+  }
+  return true;
+}
+
+pinForm.addEventListener("submit", (event) => {
+  event.preventDefault(); // evita la recarga de la página
+  if (!validateForm(pinForm, PIN_VALIDATORS)) return; // formato incorrecto o campos vacíos
+  if (!validatePinRules()) return;                    // nuevo igual al actual o confirmación distinta
+
+  // TEMPORAL: en el commit 3 aquí se verifica el PIN actual y se actualiza en JSON Server.
+  console.info("[perfil] cambio de PIN válido");
 });
 
 loadProfile();  // carga los datos del usuario al abrir la página
