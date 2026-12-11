@@ -6,8 +6,8 @@
     <script src="../js/theme.js"></script>
 <meta name="theme-color" content="#200043">
   <title>Iniciar sesión | BancaWeb</title>
-  <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/tailwind-built.css">
+  <link rel="stylesheet" href="../css/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script type="module" src="../js/auth.js"></script>
 </head>
@@ -26,7 +26,7 @@
         Inicia sesión
       </h1>
       <p class="mt-2 text-sm text-[color:var(--muted)]">
-        Entra con tu correo y tu contraseña.
+        Entra con tu correo y tu PIN de 4 dígitos.
       </p>
 
       <!-- novalidate: los mensajes de error los controla auth.js -->
@@ -38,10 +38,22 @@
           <p data-error-for="email" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
         </div>
 
-        <div class="form-field">
-          <label for="password">Contraseña</label>
-          <!-- current-password: permite que el navegador ofrezca la contraseña guardada -->
-          <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <!-- PIN de 4 dígitos: al completarlo (escrito o pegado) el formulario se envía solo -->
+        <div class="mb-[17px] grid gap-[7px]" role="group" aria-labelledby="password-label">
+          <label id="password-label" for="password-1" class="text-[13px] font-bold text-[color:var(--ink)]">PIN de 4 dígitos</label>
+
+          <div data-pin-group class="auth-pin-group">
+            <input type="hidden" name="password">
+            <input id="password-1" data-pin-digit data-pin-for="password" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 1 del PIN"
+              class="auth-pin-digit">
+            <input data-pin-digit data-pin-for="password" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 2 del PIN"
+              class="auth-pin-digit">
+            <input data-pin-digit data-pin-for="password" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 3 del PIN"
+              class="auth-pin-digit">
+            <input data-pin-digit data-pin-for="password" type="password" inputmode="numeric" autocomplete="off" aria-label="Dígito 4 del PIN"
+              class="auth-pin-digit">
+          </div>
+
           <p data-error-for="password" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
         </div>
 
