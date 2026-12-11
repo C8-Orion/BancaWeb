@@ -1,6 +1,7 @@
 import { createPocket, getPockets, updatePocket } from "./api.js";
 import { getUserId, verifyActiveUser } from "./account-helpers.js";
 import { formatMoney } from "./utils.js";
+import { notifySuccess } from "./notifications.js";
 
 const userId = getUserId();
 const form = document.querySelector("#pocket-form");
@@ -25,7 +26,10 @@ function render() {
     const target = Number(pocket.targetAmount) || 0;
     const saved = Number(pocket.savedAmount) || 0;
     const progress = target > 0 ? Math.min(100, Math.round(saved / target * 100)) : 0;
-    const due = pocket.dueDate ? new Intl.DateTimeFormat("es-CO", { dateStyle: "long" }).format(new Date(`${pocket.dueDate}T12:00:00`)) : "Sin fecha límite";
+    const due = pocket.dueDate
+      ? window.dayjs?.(`${pocket.dueDate}T12:00:00`).locale("es").format("D [de] MMMM [de] YYYY")
+        || new Intl.DateTimeFormat("es-CO", { dateStyle: "long" }).format(new Date(`${pocket.dueDate}T12:00:00`))
+      : "Sin fecha límite";
     return `<article class="rounded-card border border-nequi-border bg-nequi-surface p-5 shadow-sm">
       <div class="flex items-start justify-between gap-3"><div><h3 class="m-0 text-base font-bold text-nequi-purple">${escapeHTML(pocket.name)}</h3><p class="mt-1 text-xs text-nequi-muted">${escapeHTML(due)}</p></div><span class="rounded-full bg-nequi-lilac px-2.5 py-1 text-xs font-bold text-nequi-purple">${progress}%</span></div>
       <div class="mt-5 flex items-end justify-between gap-3"><strong class="text-lg text-nequi-purple">${formatMoney(saved)}</strong><span class="text-xs text-nequi-muted">de ${formatMoney(target)}</span></div>
@@ -66,6 +70,7 @@ form.addEventListener("submit", async (event) => {
     pockets.unshift(pocket);
     form.reset();
     render();
+    notifySuccess("Meta de ahorro creada.");
   } catch (error) {
     console.error(error);
     window.Swal?.fire({ icon: "error", title: "No se pudo crear la meta", text: "Revisa la conexión e inténtalo de nuevo.", confirmButtonColor: "#da0081" });
@@ -89,6 +94,7 @@ list.addEventListener("submit", async (event) => {
     const updated = await updatePocket(pocket.id, { savedAmount });
     pockets = pockets.map((item) => String(item.id) === String(updated.id) ? updated : item);
     render();
+    notifySuccess("Aporte guardado en tu meta.");
   } catch (error) {
     console.error(error);
     window.Swal?.fire({ icon: "error", title: "No se pudo guardar el aporte", text: "Revisa la conexión e inténtalo de nuevo.", confirmButtonColor: "#da0081" });

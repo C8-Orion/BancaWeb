@@ -1,6 +1,7 @@
 import { getAccountsByUser, getTransactionsByUser } from "./api.js";
 import { verifyActiveUser } from "./account-helpers.js";
 import { formatDate, formatMoney, readSession } from "./utils.js";
+import { notifyError, notifySuccess } from "./notifications.js";
 
 const PAGE_SIZE = 10;
 const TYPE_LABELS = {
@@ -28,6 +29,7 @@ const nextButton = document.querySelector("#next-page");
 const clearButton = document.querySelector("#clear-filters");
 const exportButton = document.querySelector("#export-csv");
 const exportPdfButton = document.querySelector("#export-pdf");
+const exportXlsxButton = document.querySelector("#export-xlsx");
 
 let accounts = [];
 let transactions = [];
@@ -88,12 +90,17 @@ function transactionMatchesFilters(transaction) {
   const selectedType = typeFilter.value;
   const fromValue = fromFilter.value;
   const toValue = toFilter.value;
-  const transactionDate = new Date(transaction.date);
+  const transactionDate = window.dayjs?.(transaction.date);
+  if (transactionDate && !transactionDate.isValid()) return false;
+  const nativeTransactionDate = transactionDate ? null : new Date(transaction.date);
+  if (nativeTransactionDate && Number.isNaN(nativeTransactionDate.getTime())) return false;
 
   if (selectedAccount && String(transaction.accountId) !== selectedAccount) return false;
   if (selectedType && normalizedType(transaction) !== selectedType) return false;
-  if (fromValue && transactionDate < new Date(`${fromValue}T00:00:00`)) return false;
-  if (toValue && transactionDate > new Date(`${toValue}T23:59:59.999`)) return false;
+  if (fromValue && transactionDate && transactionDate.isBefore(window.dayjs(fromValue).startOf("day"))) return false;
+  if (toValue && transactionDate && transactionDate.isAfter(window.dayjs(toValue).endOf("day"))) return false;
+  if (fromValue && nativeTransactionDate && nativeTransactionDate < new Date(`${fromValue}T00:00:00`)) return false;
+  if (toValue && nativeTransactionDate && nativeTransactionDate > new Date(`${toValue}T23:59:59.999`)) return false;
   return true;
 }
 
@@ -148,14 +155,54 @@ function exportFilteredTransactions() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `bancaweb-movimientos-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.download = `bancaweb-movimientos-${window.dayjs?.().format("YYYY-MM-DD") || new Date().toISOString().slice(0, 10)}.csv`;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  notifySuccess(`Se descargó el CSV con ${rows.length} movimientos.`);
+}
+
+function safeSpreadsheetText(value) {
+  const text = String(value ?? "");
+  return /^[=+@\-\t\r]/.test(text) ? `'${text}` : text;
+}
+
+function exportFilteredTransactionsXlsx() {
+  const XLSX = window.XLSX;
+  if (!XLSX) {
+    notifyError("No se pudo cargar la exportación Excel. Recarga e inténtalo de nuevo.");
+    return;
+  }
+
+  const rows = filteredTransactions.map((transaction) => {
+    const type = normalizedType(transaction);
+    const account = accountForTransaction(transaction);
+    const isIncome = type === "deposit" || type === "transfer_in";
+    return [
+      pdfDate(transaction.date),
+      TYPE_LABELS[type] || TYPE_LABELS.other,
+      safeSpreadsheetText(transaction.description || TYPE_LABELS[type] || TYPE_LABELS.other),
+      account?.number || "",
+      isIncome ? "Ingreso" : "Egreso",
+      Number(transaction.amount) || 0
+    ];
+  });
+  const worksheet = XLSX.utils.aoa_to_sheet([
+    ["Fecha", "Movimiento", "Descripción", "Cuenta", "Dirección", "Monto (COP)"],
+    ...rows
+  ]);
+  worksheet["!cols"] = [{ wch: 22 }, { wch: 25 }, { wch: 42 }, { wch: 16 }, { wch: 14 }, { wch: 18 }];
+  worksheet["!autofilter"] = { ref: worksheet["!ref"] };
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Movimientos");
+  XLSX.writeFile(workbook, `bancaweb-extracto-${window.dayjs?.().format("YYYY-MM-DD") || new Date().toISOString().slice(0, 10)}.xlsx`);
+  notifySuccess(`Se descargó el Excel con ${rows.length} movimientos.`);
 }
 
 function pdfDate(value) {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
+  const date = window.dayjs?.(value);
+  if (date) return date.isValid() ? formatDate(value, { dateStyle: "medium", timeStyle: "short" }) : "Fecha no disponible";
+  const nativeDate = new Date(value);
+  return Number.isNaN(nativeDate.getTime())
     ? "Fecha no disponible"
     : formatDate(value, { dateStyle: "medium", timeStyle: "short" });
 }
@@ -252,7 +299,8 @@ function exportFilteredTransactionsPdf() {
     y += rowHeight;
   });
 
-  documentPdf.save(`bancaweb-extracto-${new Date().toISOString().slice(0, 10)}.pdf`);
+  documentPdf.save(`bancaweb-extracto-${window.dayjs?.().format("YYYY-MM-DD") || new Date().toISOString().slice(0, 10)}.pdf`);
+  notifySuccess(`Se descargó el PDF con ${filteredTransactions.length} movimientos.`);
 }
 
 function renderPage() {
@@ -270,6 +318,7 @@ function renderPage() {
   nextButton.disabled = currentPage >= totalPages;
   exportButton.disabled = filteredTransactions.length === 0;
   exportPdfButton.disabled = filteredTransactions.length === 0;
+  exportXlsxButton.disabled = filteredTransactions.length === 0;
   tableWrap.hidden = filteredTransactions.length === 0;
 
   if (filteredTransactions.length === 0) {
@@ -292,6 +341,7 @@ function applyFilters() {
     nextButton.disabled = true;
     exportButton.disabled = true;
     exportPdfButton.disabled = true;
+    exportXlsxButton.disabled = true;
     tableWrap.hidden = true;
     showFeedback("La fecha inicial debe ser anterior o igual a la fecha final.", { error: true });
     return;
@@ -345,5 +395,6 @@ nextButton.addEventListener("click", () => {
 });
 exportButton.addEventListener("click", exportFilteredTransactions);
 exportPdfButton.addEventListener("click", exportFilteredTransactionsPdf);
+exportXlsxButton.addEventListener("click", exportFilteredTransactionsXlsx);
 
 loadHistory();
