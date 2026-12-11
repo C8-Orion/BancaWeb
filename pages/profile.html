@@ -49,8 +49,52 @@
         <h1>Mi perfil</h1>
         <p>Consulta y administra tus datos personales.</p>
       </header>
-      <section class="page-placeholder" aria-live="polite">
-        <p>Esta sección está en preparación.</p>
+            <!-- Datos personales (BAN-30). Usa tokens nequi-* para adaptarse al modo oscuro -->
+      <section class="rounded-card border border-nequi-border bg-nequi-surface p-5 sm:p-6" aria-labelledby="data-title">
+        <h2 id="data-title" class="m-0 text-base font-extrabold text-nequi-purple">Datos personales</h2>
+
+        <!-- Estado de carga/error. profile.js lo oculta cuando los datos llegan -->
+        <p id="profile-status" class="mb-0 mt-3 text-sm text-nequi-muted" role="status">Cargando tus datos…</p>
+
+        <!-- El contenedor es el que se oculta: la clase "grid" del formulario
+             pisaría el atributo hidden si estuviera en el mismo elemento -->
+        <div id="profile-content" hidden>
+          <form id="profile-form" novalidate class="mt-5 grid gap-x-5 sm:grid-cols-2">
+
+            <div class="form-field sm:col-span-2">
+              <label for="name">Nombre completo</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+              <p data-error-for="name" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+            </div>
+
+            <!-- Campos de solo lectura: disabled no se envía ni se puede editar.
+                 El estilo en línea es porque .form-field input pisa los estilos nativos de disabled -->
+            <div class="form-field">
+              <label for="document">Número de documento</label>
+              <input id="document" name="document" type="text" disabled style="opacity:.65;cursor:not-allowed">
+              <p class="text-xs text-nequi-muted">El documento no se puede modificar.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="birthDate">Fecha de nacimiento</label>
+              <input id="birthDate" name="birthDate" type="date" disabled style="opacity:.65;cursor:not-allowed">
+            </div>
+
+            <div class="form-field">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <p data-error-for="email" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">Teléfono</label>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required>
+              <p data-error-for="phone" class="min-h-[1rem] text-xs text-[color:var(--danger)]" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" class="button button-primary mt-2 w-full sm:col-span-2">Guardar cambios</button>
+          </form>
+        </div>
       </section>
 
       <!-- Sesión (BAN-16). El resto del perfil se construye en BAN-30 -->
