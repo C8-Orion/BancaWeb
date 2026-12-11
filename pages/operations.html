@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#200043">
+  <script type="module" src="../js/guard.js"></script>
   <script src="../js/theme.js"></script>
   <script type="module" src="../js/transactions.js"></script>
   <title>Operaciones | BancaWeb</title>
@@ -58,7 +59,8 @@
         <h1>Operaciones</h1>
         <p>Realiza tus operaciones de forma sencilla.</p>
       </header>
-      <div id="operation-menu" role="group" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 mb-6 [&[hidden]]:hidden" aria-label="Tipo de operación">
+      <div id="operation-menu" role="group" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 mb-6 [&[hidden]]:hidden"
+        aria-label="Tipo de operación">
         <button
           class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
           type="button" data-op="deposit"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink" viewBox="0 0 24 24"
@@ -70,7 +72,7 @@
           </svg>Meter plata
           <span class="text-xs font-normal text-nequi-muted md:text-sm">Recarga tu cuenta</span>
         </button>
-          
+
         <button
           class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
           type="button" data-op="withdrawal"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink" viewBox="0 0 24 24"
@@ -80,8 +82,8 @@
             <path d="m6 9 6-6 6 6" />
             <path d="M19 21H5" />
           </svg>Sacar plata
-                  <span class="text-xs font-normal text-nequi-muted md:text-sm">Retira de tu cuenta</span>
-</button>
+          <span class="text-xs font-normal text-nequi-muted md:text-sm">Retira de tu cuenta</span>
+        </button>
         <button
           class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
           type="button" data-op="transfer_third"><svg class="h-6 w-6 md:h-12 md:w-12 text-nequi-pink"
@@ -91,8 +93,8 @@
               d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
             <path d="m21.854 2.147-10.94 10.939" />
           </svg> Enviar a otra persona
-                  <span class="text-xs font-normal text-nequi-muted md:text-sm">Con el número de su cuenta</span>
-</button>
+          <span class="text-xs font-normal text-nequi-muted md:text-sm">Con el número de su cuenta</span>
+        </button>
         <button
           class="flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border border-nequi-border bg-white p-4 text-sm md:text-xl font-bold text-nequi-purple transition hover:border-nequi-pink"
           type="button" data-op="transfer_own">
@@ -106,6 +108,15 @@
       <section id="operation-screen" hidden>
         <button id="back-btn" type="button">volver</button>
         <h2 id="operation-title"></h2>
+        <form id="operation-form">
+          <label for="source-account">Cuenta</label>
+          <select required id="source-account">
+            <option value="">Selecciona una cuenta</option>
+          </select>
+          <label for="amount">Monto</label>
+          <input type="text" id="amount" inputmode="numeric" pattern="[0-9]*" placeholder="0" required />
+          <button id="submit-btn" type="submit">Continuar</button>
+        </form>
       </section>
     </main>
   </div>
