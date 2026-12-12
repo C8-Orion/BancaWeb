@@ -20,6 +20,8 @@ const sourceChip = document.getElementById("source-chip");
 const targetChip = document.getElementById("target-chip");
 const targetOwner = document.getElementById("target-owner");
 const submitBtn = document.getElementById("submit-btn");
+const amountError = document.getElementById("amount-error");
+const targetNumberError = document.getElementById("target-number-error");
 
 // Nombre que ve el usuario para cada operación (las claves son los data-op de las tarjetas)
 const operationNames = {
@@ -169,6 +171,7 @@ function showOperation(op) {
 // Vuelve al menú y deja el formulario limpio
 function showMenu() {
     form.reset();
+    clearFieldErrors();
     targetOwner.textContent = "";
     currentOp = null;
     menu.hidden = false;
@@ -286,10 +289,71 @@ async function validate(source, amount) {
     return { source: freshSource, target };
 }
 
+// Avisos propios en lugar del globo nativo del navegador ("Please fill out this field"):
+// cada operación dice exactamente qué falta, igual que en el registro y el login.
+const AMOUNT_REQUIRED_MESSAGES = {
+    deposit: "Ingresa cuánta plata quieres meter.",
+    withdrawal: "Ingresa cuánta plata quieres sacar.",
+    transfer_third: "Ingresa cuánta plata quieres enviar.",
+    transfer_own: "Ingresa cuánta plata quieres pasar.",
+};
+
+// Muestra (o limpia, con "") el aviso de un campo: texto debajo, borde rojo y aria-invalid
+function showFieldError(field, errorElement, message) {
+    errorElement.textContent = message;
+    errorElement.hidden = !message;
+    field.setAttribute("aria-invalid", message ? "true" : "false");
+    field.style.borderColor = message ? "var(--danger)" : "";
+}
+
+function clearFieldErrors() {
+    showFieldError(amountInput, amountError, "");
+    showFieldError(targetNumber, targetNumberError, "");
+}
+
+// Revisa los campos obligatorios con las reglas del propio navegador (required y pattern),
+// pero mostrando nuestros mensajes. Devuelve true si todo está completo.
+function validateFields() {
+    clearFieldErrors();
+    let firstInvalid = null;
+
+    let amountMessage = "";
+    if (amountInput.validity.valueMissing) {
+        amountMessage = AMOUNT_REQUIRED_MESSAGES[currentOp] ?? "Ingresa cuánta plata quieres mover.";
+    } else if (amountInput.validity.customError) {
+        amountMessage = amountInput.validationMessage; // límite de dígitos que pone bindThousandsInput
+    }
+    if (amountMessage) {
+        showFieldError(amountInput, amountError, amountMessage);
+        firstInvalid = amountInput;
+    }
+
+    if (currentOp === "transfer_third") {
+        let targetMessage = "";
+        if (targetNumber.validity.valueMissing) targetMessage = "Ingresa el número de cuenta de destino.";
+        else if (targetNumber.validity.patternMismatch) targetMessage = "El número de cuenta debe tener 10 dígitos.";
+        if (targetMessage) {
+            showFieldError(targetNumber, targetNumberError, targetMessage);
+            if (!firstInvalid) firstInvalid = targetNumber;
+        }
+    }
+
+    if (firstInvalid) {
+        firstInvalid.focus();
+        return false;
+    }
+    // Respaldo: cualquier otra regla del formulario sigue bloqueando como antes
+    return form.checkValidity();
+}
+
+// Al escribir, el aviso de ese campo desaparece
+amountInput.addEventListener("input", () => showFieldError(amountInput, amountError, ""));
+targetNumber.addEventListener("input", () => showFieldError(targetNumber, targetNumberError, ""));
+
 // Cuando envían el formulario: valido, pido confirmación, guardo y muestro el comprobante
 form.addEventListener("submit", async (event) => {
     event.preventDefault(); // sin esto la página se recarga
-    if (!form.reportValidity()) {
+    if (!validateFields()) {
         shake(form);
         return;
     }
