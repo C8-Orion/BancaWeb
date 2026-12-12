@@ -112,14 +112,16 @@
         <button id="back-btn" type="button" class="mb-4 inline-flex min-h-11 items-center gap-1 rounded-xl px-2 text-sm font-bold text-nequi-pink transition hover:bg-nequi-pink/10">← Volver</button>
         <div class="rounded-card border border-nequi-border bg-nequi-surface p-5 shadow-sm md:p-7">
           <h2 id="operation-title" class="mb-5 text-xl font-extrabold text-nequi-purple md:text-2xl"></h2>
-          <form id="operation-form" class="grid gap-4">
+          <!-- novalidate: apaga el globo nativo del navegador; los avisos los controla transactions.js -->
+          <form id="operation-form" class="grid gap-4" novalidate>
             <div class="grid justify-items-center gap-1 rounded-xl bg-nequi-lilac px-4 py-5 text-nequi-purple">
               <label for="amount" class="text-sm font-bold text-nequi-purple">¿Cuánta plata?</label>
               <div class="flex items-baseline justify-center gap-1">
                 <span class="text-3xl font-extrabold" aria-hidden="true">$</span>
-                <input type="text" id="amount" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="0" required class="w-[9ch] bg-transparent text-center text-4xl font-extrabold placeholder:text-nequi-purple/30 focus:outline-none" />
+                <input type="text" id="amount" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="0" required aria-describedby="amount-error" class="w-[9ch] bg-transparent text-center text-4xl font-extrabold placeholder:text-nequi-purple/30 focus:outline-none" />
               </div>
               <p class="text-xs font-semibold opacity-70">Pesos colombianos (COP)</p>
+              <p id="amount-error" class="text-center text-sm font-semibold text-nequi-danger" role="alert" hidden></p>
             </div>
             <div class="grid gap-1.5">
               <label id="source-label" for="source-chip" class="text-sm font-bold text-nequi-purple">Cuenta</label>
@@ -138,8 +140,9 @@
             <div id="third-fields" class="grid gap-4 [&[hidden]]:hidden" hidden>
               <div class="grid gap-1.5">
                 <label for="target-number" class="text-sm font-bold text-nequi-purple">Número de cuenta destino</label>
-                <input id="target-number" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Ej: 4002234567" autocomplete="off" aria-describedby="target-owner" class="min-h-11 w-full rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20">
+                <input id="target-number" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Ej: 4002234567" autocomplete="off" aria-describedby="target-owner target-number-error" class="min-h-11 w-full rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20">
                 <p id="target-owner" class="min-h-5 text-sm font-semibold" aria-live="polite"></p>
+                <p id="target-number-error" class="text-sm font-semibold text-nequi-danger" role="alert" hidden></p>
               </div>
               <div class="grid gap-1.5">
                 <label for="transfer-message" class="text-sm font-bold text-nequi-purple">Mensaje (opcional)</label>
