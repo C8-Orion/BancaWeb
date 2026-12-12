@@ -22,7 +22,8 @@ const adminUser = {
   birthDate: "1990-01-01",
   email: adminEmail,
   phone: "3000000000",
-  password: "Admin1234*",
+  // El formulario actual valida un PIN de cuatro dígitos para todos los roles.
+  password: "5678",
   role: "admin",
   status: "active",
   createdAt: "2026-12-10T00:00:00.000Z"
@@ -32,6 +33,9 @@ if (!seededAdmin) {
   const users = router.db.get("users").value() || [];
   const nextId = users.reduce((maximum, user) => Math.max(maximum, Number(user.id) || 0), 0) + 1;
   router.db.get("users").push({ ...adminUser, id: nextId }).write();
+} else if (seededAdmin.password === "Admin1234*") {
+  // Migra una sola vez la clave larga de la primera versión al PIN documentado.
+  router.db.get("users").find({ email: adminEmail }).assign({ password: adminUser.password }).write();
 }
 
 server.use(jsonServer.defaults());

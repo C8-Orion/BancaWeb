@@ -1,6 +1,7 @@
+// Módulo opcional: metas persistidas por usuario, sin mover dinero de las cuentas.
 import { createPocket, getPockets, updatePocket } from "./api.js";
 import { getUserId, verifyActiveUser } from "./account-helpers.js";
-import { formatMoney } from "./utils.js";
+import { bindThousandsInput, formatDate, formatMoney, parseMoneyInput } from "./utils.js";
 import { notifySuccess } from "./notifications.js";
 
 const userId = getUserId();
@@ -9,12 +10,16 @@ const list = document.querySelector("#pocket-list");
 const count = document.querySelector("#pocket-count");
 let pockets = [];
 
+// Igual que en Operaciones, los pesos se ven con puntos y se guardan como enteros.
+bindThousandsInput(form.elements.targetAmount, 12);
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
 }
 
+// Dibuja metas, fechas y porcentaje de avance; los aportes se enlazan después del render.
 function render() {
   count.textContent = pockets.length === 1 ? "1 meta de ahorro" : `${pockets.length} metas de ahorro`;
   if (pockets.length === 0) {
@@ -27,18 +32,20 @@ function render() {
     const saved = Number(pocket.savedAmount) || 0;
     const progress = target > 0 ? Math.min(100, Math.round(saved / target * 100)) : 0;
     const due = pocket.dueDate
-      ? window.dayjs?.(`${pocket.dueDate}T12:00:00`).locale("es").format("D [de] MMMM [de] YYYY")
-        || new Intl.DateTimeFormat("es-CO", { dateStyle: "long" }).format(new Date(`${pocket.dueDate}T12:00:00`))
+      ? formatDate(pocket.dueDate, { dateStyle: "long" })
       : "Sin fecha límite";
     return `<article class="rounded-card border border-nequi-border bg-nequi-surface p-5 shadow-sm">
       <div class="flex items-start justify-between gap-3"><div><h3 class="m-0 text-base font-bold text-nequi-purple">${escapeHTML(pocket.name)}</h3><p class="mt-1 text-xs text-nequi-muted">${escapeHTML(due)}</p></div><span class="rounded-full bg-nequi-lilac px-2.5 py-1 text-xs font-bold text-nequi-purple">${progress}%</span></div>
       <div class="mt-5 flex items-end justify-between gap-3"><strong class="text-lg text-nequi-purple">${formatMoney(saved)}</strong><span class="text-xs text-nequi-muted">de ${formatMoney(target)}</span></div>
       <div class="mt-2 h-2 overflow-hidden rounded-full bg-nequi-page"><div class="h-full rounded-full bg-nequi-pink transition-all" style="width:${progress}%"></div></div>
-      <form class="contribution-form mt-5 flex gap-2" data-pocket-id="${escapeHTML(pocket.id)}"><label class="sr-only" for="contribution-${escapeHTML(pocket.id)}">Aporte para ${escapeHTML(pocket.name)}</label><input class="min-h-10 min-w-0 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="contribution-${escapeHTML(pocket.id)}" name="amount" type="number" min="1000" max="2000000000" step="1000" placeholder="Aporte en COP" required><button class="rounded-lg bg-nequi-purple px-3 text-xs font-bold text-white hover:bg-[#35006d]" type="submit">Aportar</button></form>
+      <form class="contribution-form mt-5 flex gap-2" data-pocket-id="${escapeHTML(pocket.id)}"><label class="sr-only" for="contribution-${escapeHTML(pocket.id)}">Aporte para ${escapeHTML(pocket.name)}</label><input class="min-h-10 min-w-0 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="contribution-${escapeHTML(pocket.id)}" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="Aporte en COP" required><button class="rounded-lg bg-nequi-purple px-3 text-xs font-bold text-white hover:bg-[#35006d]" type="submit">Aportar</button></form>
     </article>`;
   }).join("");
+
+  list.querySelectorAll('.contribution-form input[name="amount"]').forEach((input) => bindThousandsInput(input, 12));
 }
 
+// Consulta únicamente las metas del cliente actual.
 async function load() {
   if (!userId) return;
   try {
@@ -56,13 +63,19 @@ async function load() {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
+  const targetAmount = parseMoneyInput(form.elements.targetAmount.value);
+  if (targetAmount < 10000 || targetAmount > 2000000000) {
+    await window.Swal?.fire({ icon: "warning", title: "Revisa el objetivo", text: "El monto objetivo debe estar entre $ 10.000 y $ 2.000.000.000.", confirmButtonColor: "#da0081" });
+    return;
+  }
+  if (!await verifyActiveUser(userId)) return;
   const button = form.querySelector("button[type=submit]");
   button.disabled = true;
   try {
     const pocket = await createPocket({
       userId,
       name: form.elements.name.value.trim(),
-      targetAmount: Number(form.elements.targetAmount.value),
+      targetAmount,
       savedAmount: 0,
       dueDate: form.elements.dueDate.value || null,
       createdAt: new Date().toISOString()
@@ -85,12 +98,22 @@ list.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!contributionForm.reportValidity()) return;
   const pocket = pockets.find((item) => String(item.id) === contributionForm.dataset.pocketId);
-  const amount = Number(contributionForm.elements.amount.value);
+  const amount = parseMoneyInput(contributionForm.elements.amount.value);
   if (!pocket || !Number.isFinite(amount) || amount < 1000) return;
+  if (amount > 2000000000) {
+    await window.Swal?.fire({ icon: "warning", title: "Monto fuera del límite", text: "El aporte máximo es de $ 2.000.000.000.", confirmButtonColor: "#da0081" });
+    return;
+  }
+  const remaining = Number(pocket.targetAmount) - Number(pocket.savedAmount);
+  if (amount > remaining) {
+    await window.Swal?.fire({ icon: "info", title: "Ajusta el aporte", text: `A tu meta le faltan ${formatMoney(remaining)}.`, confirmButtonColor: "#da0081" });
+    return;
+  }
+  if (!await verifyActiveUser(userId)) return;
   const button = contributionForm.querySelector("button[type=submit]");
   button.disabled = true;
   try {
-    const savedAmount = Math.min(Number(pocket.targetAmount), Number(pocket.savedAmount) + amount);
+    const savedAmount = Number(pocket.savedAmount) + amount;
     const updated = await updatePocket(pocket.id, { savedAmount });
     pockets = pockets.map((item) => String(item.id) === String(updated.id) ? updated : item);
     render();

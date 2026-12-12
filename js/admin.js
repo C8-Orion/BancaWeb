@@ -1,3 +1,4 @@
+// Módulo opcional de administración: clientes, estados y transacciones globales.
 import { getAccounts, getTransactions, getUserById, getUsers, updateUser } from "./api.js";
 import { clearSession, formatDate, formatMoney, readSession } from "./utils.js";
 import { notifySuccess } from "./notifications.js";
@@ -54,6 +55,7 @@ function normalizedTransactionType(transaction) {
   return type;
 }
 
+// Actualiza las tarjetas de resumen a partir del último conjunto descargado.
 function renderSummary() {
   const activeCount = clients.filter((client) => client.status !== "blocked").length;
   document.querySelector("#stat-clients").textContent = clients.length;
@@ -62,6 +64,7 @@ function renderSummary() {
   document.querySelector("#stat-transactions").textContent = transactions.length;
 }
 
+// Aplica búsqueda y estado; los valores visibles se escapan antes de formar HTML.
 function renderClients() {
   const normalized = search.value.trim().toLowerCase();
   const selectedStatus = clientStatusFilter.value;
@@ -121,6 +124,7 @@ function transactionMatchesFilters(transaction) {
   return true;
 }
 
+// Combina los filtros del panel y presenta solo las filas coincidentes.
 function renderTransactions() {
   if (transactionDateFrom.value && transactionDateTo.value && transactionDateFrom.value > transactionDateTo.value) {
     transactionCount.textContent = `0 de ${transactions.length} transacciones`;
@@ -205,6 +209,7 @@ sidebarLinks.forEach((link) => link.addEventListener("click", () => {
   link.setAttribute("aria-current", "page");
 }));
 
+// Verifica el rol en el servidor antes de mostrar información administrativa.
 async function init() {
   const session = readSession();
   if (!session?.id) {
@@ -237,6 +242,7 @@ async function init() {
   }
 }
 
+// Actualiza clientes, cuentas y movimientos sin solapar dos refrescos.
 async function refreshData() {
   if (refreshing) return;
   refreshing = true;

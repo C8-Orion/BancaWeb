@@ -1,3 +1,4 @@
+// Control compartido de modo claro/oscuro y ubicación responsive del botón.
 (function () {
   const STORAGE_KEY = "bancaweb-theme";
 
