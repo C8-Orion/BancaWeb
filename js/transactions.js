@@ -1,7 +1,7 @@
 // Traigo las funciones que necesito de otros archivos
 import { createTransaction, deleteTransaction, getAccountById, getAccountByNumber, getAccountsByUser, getUserById, updateAccount } from "./api.js";
-import { formatDate, formatMoney, isValidAmount, readSession } from "./utils.js";
-import { ACCOUNT_TYPES } from "./account-helpers.js";
+import { bindThousandsInput, formatDate, formatMoney, isValidAmount, parseMoneyInput, readSession } from "./utils.js";
+import { ACCOUNT_TYPES, verifyActiveUser } from "./account-helpers.js";
 
 // Guardo las partes de la página que voy a usar
 const menu = document.getElementById("operation-menu");
@@ -87,24 +87,11 @@ sourceChip.addEventListener("click", () => pickAccount(sourceAccount, sourceLabe
 targetChip.addEventListener("click", () => pickAccount(targetAccount, "¿A qué cuenta llega?"));
 
 // Mientras escribe el monto le pongo los puntos de miles (50000 -> 50.000) para que se lea como plata
-amountInput.addEventListener("input", () => {
-    const raw = amountInput.value.trim();
-    if (!/^[\d.]*$/.test(raw)) {
-        amountInput.setCustomValidity("Ingresa solo números y un monto mayor que cero.");
-        return;
-    }
-    const digits = raw.replace(/\D/g, "");
-    if (digits.length > 12) {
-        amountInput.setCustomValidity("El monto supera el máximo permitido.");
-        return;
-    }
-    amountInput.setCustomValidity("");
-    amountInput.value = digits ? Number(digits).toLocaleString("es-CO") : "";
-});
+bindThousandsInput(amountInput, 12);
 
 // Saco el número limpio del monto (sin puntos)
 function readAmount() {
-    return Number(amountInput.value.replace(/\D/g, ""));
+    return parseMoneyInput(amountInput.value);
 }
 
 // Como en Nequi: al completar los 10 dígitos busco la cuenta y muestro a nombre de quién está
@@ -270,6 +257,8 @@ backBtn.addEventListener("click", showMenu);
 
 // Revisa que la operación se pueda hacer; si algo falla devuelve el mensaje de error
 async function validate(source, amount) {
+    // El usuario puede haber sido bloqueado desde otra sesión mientras esta página seguía abierta.
+    if (!await verifyActiveUser(session.id)) return { error: "La sesión ya no está activa." };
     if (!isValidAmount(amount)) return { error: "Escribe un monto mayor a 0." };
 
     // Traigo la cuenta fresca de la API: el saldo pudo cambiar desde que cargó la página

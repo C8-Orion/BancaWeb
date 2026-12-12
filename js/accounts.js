@@ -1,3 +1,4 @@
+// M3 — Lista las cuentas propias y muestra el detalle seleccionado en el hash.
 import { getAccountsByUser, getAccounts, createAccount, updateAccount, getTransactions } from "./api.js";
 import {
   getUserId, verifyActiveUser, formatMoney, accountCard, transactionsTable, statusChip,
@@ -25,6 +26,7 @@ function animate(element, name) {
 }
 
 // Muestra el listado, o el detalle si la URL es accounts.html#3
+// Alterna entre lista y detalle sin cargar cuentas que pertenezcan a otra persona.
 async function render() {
   const id = Number(window.location.hash.slice(1));
   // Se busca solo entre las cuentas del usuario: no se puede ver una ajena
@@ -83,6 +85,7 @@ async function toggleStatus(account) {
     confirmButtonColor: "#da0081",
   });
   if (!result.isConfirmed) return; // canceló: no se cambia nada
+  if (!await verifyActiveUser(userId)) return;
 
   try {
     const newStatus = blocking ? "blocked" : "active";
@@ -97,6 +100,7 @@ async function toggleStatus(account) {
 }
 
 // Abrir una cuenta nueva
+// Crea una cuenta activa con saldo inicial cero y un número libre de diez dígitos.
 async function openAccount() {
   const result = await Swal.fire({
     title: "Abrir cuenta nueva",
@@ -110,6 +114,7 @@ async function openAccount() {
     inputValidator: (value) => (value ? undefined : "Elige un tipo de cuenta"),
   });
   if (!result.isConfirmed) return;
+  if (!await verifyActiveUser(userId)) return;
 
   try {
     const number = generateNumber(await getAccounts());

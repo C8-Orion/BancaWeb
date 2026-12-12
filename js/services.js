@@ -1,6 +1,8 @@
+// Módulo opcional: pagos de servicios con saldo y movimiento asociados.
 import { createTransaction, getAccountsByUser, getServices, updateAccount } from "./api.js";
 import { ACCOUNT_TYPES, formatMoney, getUserId, verifyActiveUser } from "./account-helpers.js";
 import { notifySuccess } from "./notifications.js";
+import { bindThousandsInput, parseMoneyInput } from "./utils.js";
 
 const userId = getUserId();
 const form = document.querySelector("#service-payment-form");
@@ -12,12 +14,16 @@ const payButton = document.querySelector("#pay-button");
 let services = [];
 let accounts = [];
 
+// El valor se muestra con separador de miles, pero se envía a la API como número.
+bindThousandsInput(form.elements.amount, 12);
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
 }
 
+// Presenta el catálogo de la API y escapa sus datos antes de insertarlos en la vista.
 function renderCatalog() {
   serviceSelect.innerHTML = `<option value="">Selecciona un servicio</option>` + services.map((service) =>
     `<option value="${escapeHTML(service.id)}">${escapeHTML(service.name)}</option>`
@@ -41,18 +47,23 @@ serviceSelect.addEventListener("change", () => {
   referenceLabel.textContent = service ? service.referenceLabel : "Referencia del servicio";
 });
 
+// Actualiza primero el saldo y compensa ese cambio si falla el registro del movimiento.
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
   const service = services.find((item) => String(item.id) === serviceSelect.value);
   const account = accounts.find((item) => String(item.id) === accountSelect.value);
-  const amount = Number(form.elements.amount.value);
+  const amount = parseMoneyInput(form.elements.amount.value);
   const reference = form.elements.reference.value.trim();
-  if (!service || !account || account.status !== "active" || !Number.isFinite(amount) || amount < 1000) return;
+  if (!service || !account || account.status !== "active" || !Number.isFinite(amount) || amount < 1000 || amount > 2000000000) {
+    await window.Swal?.fire({ icon: "warning", title: "Revisa el valor", text: "Ingresa un valor entre $ 1.000 y $ 2.000.000.000.", confirmButtonColor: "#da0081" });
+    return;
+  }
   if (amount > Number(account.balance)) {
     window.Swal?.fire({ icon: "warning", title: "Saldo insuficiente", text: "El valor del pago supera el saldo disponible de esta cuenta.", confirmButtonColor: "#da0081" });
     return;
   }
+  if (!await verifyActiveUser(userId)) return;
 
   payButton.disabled = true;
   payButton.textContent = "Procesando…";
