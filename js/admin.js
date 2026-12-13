@@ -18,6 +18,10 @@ const transactionDateTo = document.querySelector("#transaction-date-to");
 const transactionFeedback = document.querySelector("#transaction-feedback");
 const sidebarLinks = document.querySelectorAll(".admin-sidebar .sidebar-link[href^='#']");
 
+const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+transactionDateFrom.max = localToday;
+transactionDateTo.max = localToday;
+
 let clients = [];
 let transactions = [];
 let accounts = [];
