@@ -15,6 +15,10 @@ if (volumePath && !fs.existsSync(databasePath)) {
 }
 
 const router = jsonServer.router(databasePath);
+// Las bases persistentes previas a este módulo no contienen la colección nueva.
+if (!router.db.has("closeRequests").value()) {
+  router.db.set("closeRequests", []).write();
+}
 const adminEmail = "admin@bancaweb.demo";
 const adminUser = {
   name: "Administración BancaWeb",
