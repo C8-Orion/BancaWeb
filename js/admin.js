@@ -3,6 +3,7 @@ import { getAccounts, getAccountById, getCloseRequests, getTransactions, getUser
 import { clearSession, formatDate, formatMoney, readSession } from "./utils.js";
 import { notifySuccess } from "./notifications.js";
 
+const TRANSACTION_PAGE_SIZE = 10;
 const adminPanel = document.querySelector("#admin-panel");
 const clientList = document.querySelector("#client-list");
 const transactionList = document.querySelector("#transaction-list");
@@ -18,6 +19,9 @@ const transactionTypeFilter = document.querySelector("#transaction-type-filter")
 const transactionDateFrom = document.querySelector("#transaction-date-from");
 const transactionDateTo = document.querySelector("#transaction-date-to");
 const transactionFeedback = document.querySelector("#transaction-feedback");
+const transactionPageSummary = document.querySelector("#transaction-page-summary");
+const previousTransactionPage = document.querySelector("#previous-transaction-page");
+const nextTransactionPage = document.querySelector("#next-transaction-page");
 const sidebarLinks = document.querySelectorAll(".admin-sidebar .sidebar-link[href^='#']");
 
 const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -29,6 +33,7 @@ let transactions = [];
 let accounts = [];
 let closeRequests = [];
 let refreshing = false;
+let transactionPage = 1;
 
 const labels = {
   deposit: "Depósito",
@@ -196,8 +201,12 @@ function transactionMatchesFilters(transaction) {
 // Combina los filtros del panel y presenta solo las filas coincidentes.
 function renderTransactions() {
   if (transactionDateFrom.value && transactionDateTo.value && transactionDateFrom.value > transactionDateTo.value) {
+    transactionPage = 1;
     transactionCount.textContent = `0 de ${transactions.length} transacciones`;
     transactionList.innerHTML = "";
+    transactionPageSummary.textContent = "Página 1 de 1";
+    previousTransactionPage.disabled = true;
+    nextTransactionPage.disabled = true;
     showTransactionFeedback("La fecha inicial debe ser anterior o igual a la fecha final.", true);
     return;
   }
@@ -207,6 +216,13 @@ function renderTransactions() {
     .sort((a, b) => new Date(b.date) - new Date(a.date));
   transactionCount.textContent = `${visible.length} de ${transactions.length} transacciones`;
   transactionFeedback.hidden = true;
+  const totalPages = Math.max(1, Math.ceil(visible.length / TRANSACTION_PAGE_SIZE));
+  transactionPage = Math.min(transactionPage, totalPages);
+  const start = (transactionPage - 1) * TRANSACTION_PAGE_SIZE;
+  const pageTransactions = visible.slice(start, start + TRANSACTION_PAGE_SIZE);
+  transactionPageSummary.textContent = `Página ${transactionPage} de ${totalPages}`;
+  previousTransactionPage.disabled = transactionPage <= 1;
+  nextTransactionPage.disabled = transactionPage >= totalPages;
 
   if (visible.length === 0) {
     transactionList.innerHTML = "";
@@ -216,7 +232,7 @@ function renderTransactions() {
     return;
   }
 
-  transactionList.innerHTML = visible.map((transaction) => {
+  transactionList.innerHTML = pageTransactions.map((transaction) => {
     const account = accountForTransaction(transaction);
     const client = clientForTransaction(transaction);
     const type = normalizedTransactionType(transaction);
@@ -271,8 +287,20 @@ clientList.addEventListener("click", async (event) => {
 
 search.addEventListener("input", renderClients);
 clientStatusFilter.addEventListener("change", renderClients);
-transactionFilters.addEventListener("change", renderTransactions);
+transactionFilters.addEventListener("change", () => {
+  transactionPage = 1;
+  renderTransactions();
+});
 transactionFilters.addEventListener("submit", (event) => event.preventDefault());
+previousTransactionPage.addEventListener("click", () => {
+  if (transactionPage <= 1) return;
+  transactionPage -= 1;
+  renderTransactions();
+});
+nextTransactionPage.addEventListener("click", () => {
+  transactionPage += 1;
+  renderTransactions();
+});
 sidebarLinks.forEach((link) => link.addEventListener("click", () => {
   sidebarLinks.forEach((item) => item.removeAttribute("aria-current"));
   link.setAttribute("aria-current", "page");
