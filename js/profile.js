@@ -5,7 +5,7 @@ import { readSession, saveSession } from "./utils.js";
 import { notifySuccess } from "./notifications.js";
 // Se reutilizan el cierre de sesión y las validaciones del registro (no se duplica código)
 import {
-  confirmLogout, validateName, validateEmail, validatePhone, validatePin,
+  confirmLogout, validateName, validateEmail, validatePhone, validateBirthDate, isAdult, validatePin,
   validateForm, bindLiveValidation, showFieldError, focusField, normalizeEmail
 } from "./auth.js";
 import { initPinInputs, resetPin, PIN_LENGTH } from "./pin-input.js"; // casillas del PIN
@@ -21,6 +21,7 @@ let currentUser = null;
 // y por eso no se validan ni se enviarán nunca al servidor.
 const PROFILE_VALIDATORS = {
     name: validateName,
+    birthDate: (value) => validateBirthDate(value) || (isAdult(value) ? "" : "Debes tener al menos 18 años para mantener una cuenta."),
     email: validateEmail,
     phone: validatePhone
 };
@@ -32,7 +33,7 @@ document.querySelector("#logout-button")?.addEventListener("click", confirmLogou
 function fillProfileForm(user) {
     profileForm.elements.name.value = user.name;
     profileForm.elements.document.value = user.document;   // solo lectura
-    profileForm.elements.birthDate.value = user.birthDate; // solo lectura
+    profileForm.elements.birthDate.value = user.birthDate;
     profileForm.elements.email.value = user.email;
     profileForm.elements.phone.value = user.phone;
 }
@@ -68,6 +69,7 @@ function getChanges() {
     const fields = profileForm.elements;
     const candidate = {
         name: fields.name.value.trim().replace(/\s+/g, " "), // quita espacios repetidos
+        birthDate: fields.birthDate.value,
         email: normalizeEmail(fields.email.value),           // siempre en minúsculas
         phone: fields.phone.value.trim()
     };
@@ -79,6 +81,7 @@ function getChanges() {
 
 // Validación en vivo: al salir de un campo se valida; mientras se corrige, el error se actualiza
 bindLiveValidation(profileForm, PROFILE_VALIDATORS);
+profileForm.elements.birthDate.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
 profileForm.addEventListener("submit", async (event) => {
     event.preventDefault(); // evita la recarga de la página

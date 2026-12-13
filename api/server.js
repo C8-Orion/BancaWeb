@@ -14,6 +14,12 @@ if (volumePath && !fs.existsSync(databasePath)) {
   fs.copyFileSync(seedPath, databasePath);
 }
 
+// Migra la base antes de crear el router para que JSON Server registre la ruta nueva.
+const database = JSON.parse(fs.readFileSync(databasePath, "utf8"));
+if (!Object.prototype.hasOwnProperty.call(database, "closeRequests")) {
+  database.closeRequests = [];
+  fs.writeFileSync(databasePath, `${JSON.stringify(database, null, 2)}\n`);
+}
 const router = jsonServer.router(databasePath);
 const adminEmail = "admin@bancaweb.demo";
 const adminUser = {

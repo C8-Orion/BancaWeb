@@ -81,16 +81,16 @@ El API local agrega al administrador si no existe. Si la base persistente contie
 
 - **M1 — Autenticación:** registro con nombre, documento, fecha de nacimiento, correo, teléfono y PIN; valida campos, mayoría de edad y duplicados. Los menores reciben una indicación para acercarse a la oficina más cercana y no se envía una petición de registro. El inicio valida contra la API y dirige según el rol. El cierre de sesión solicita confirmación.
 - **M2 — Dashboard:** saldo total, cuentas propias, últimos cinco movimientos, accesos rápidos y gráfica mensual de ingresos y egresos.
-- **M3 — Cuentas:** listado, apertura de cuentas de ahorros o corriente, número generado automáticamente, consulta de detalle y bloqueo/desbloqueo.
+- **M3 — Cuentas:** listado, apertura de cuentas de ahorros o corriente, número generado automáticamente, consulta de detalle, bloqueo/desbloqueo y solicitud de cierre con aprobación administrativa. El cierre requiere saldo cero y conserva el historial.
 - **M4 — Operaciones:** depósitos, retiros, transferencias entre cuentas propias y transferencias a terceros. Valida montos, saldo, cuentas y bloqueos; pide confirmación y presenta comprobante.
 - **M5 — Historial:** movimientos de las cuentas del cliente autenticado; filtros combinables por cuenta, tipo y fechas; máximo diez movimientos por página; importes en COP; exportación a PDF, CSV y XLSX.
-- **M6 — Perfil:** consulta y edición de nombre, correo y teléfono. El documento y la fecha de nacimiento no se editan. El cambio de PIN valida el PIN actual, el formato y la confirmación.
+- **M6 — Perfil:** consulta y edición de nombre, fecha de nacimiento, correo y teléfono (la fecha no puede ser futura ni dejar al titular como menor de edad). El documento no se edita. El cambio de PIN valida el PIN actual, el formato y la confirmación.
 
 ### Módulos opcionales
 
-- **Administración:** listado y búsqueda de clientes, bloqueo/desbloqueo y consulta global de movimientos con filtros.
+- **Administración:** listado y búsqueda de clientes, bloqueo/desbloqueo, revisión de solicitudes de cierre y consulta global de movimientos con filtros.
 - **Pagos de servicios:** catálogo en la API, descuento de cuenta activa y registro de egreso.
-- **Bolsillos y metas:** objetivos y aportes por usuario; el seguimiento no mueve dinero de las cuentas.
+- **Bolsillos y metas:** objetivos por usuario con fecha futura; los aportes descuentan una cuenta activa, los retiros devuelven dinero a una cuenta y ambos registran movimiento. Al borrar una meta, su saldo se devuelve antes de eliminarla.
 - **Simulador de crédito y CDT:** estimaciones ilustrativas calculadas en el navegador; no se guardan.
 - **Modo oscuro:** preferencia guardada en `localStorage`.
 
@@ -98,7 +98,7 @@ El API local agrega al administrador si no existe. Si la base persistente contie
 
 ```text
 api/
-  db.json                 Semilla con usuarios, cuentas, transacciones y catálogos
+  db.json                 Semilla con usuarios, cuentas, transacciones, metas y catálogo
   server.js               Servidor Node para Railway y semilla del administrador
 css/
   styles.css              Tokens de marca, componentes propios y reglas responsive
@@ -167,7 +167,8 @@ Las bibliotecas de interfaz se cargan desde CDN con versiones fijadas en el HTML
 | `accounts` | `id`, `userId`, `number`, `type`, `balance`, `status`, `createdAt` | Cuentas propias, tipo `savings`/`checking`, saldo entero en COP y estado. |
 | `transactions` | `id`, `accountId`, `type`, `amount`, `description`, `targetAccount`, `balanceAfter`, `date` | Depósitos, retiros, transferencias y pagos. Transferencias generan asiento de origen y destino. |
 | `services` | `id`, `name`, `category`, `referenceLabel` | Catálogo de servicios ficticios. |
-| `pockets` | `id`, `userId`, `name`, `targetAmount`, `savedAmount`, `dueDate`, `createdAt` | Metas separadas de los saldos de cuenta. |
+| `pockets` | `id`, `userId`, `name`, `targetAmount`, `savedAmount`, `dueDate`, `createdAt` | Metas con saldo separado, fondeado y retirado desde cuentas propias. La fecha objetivo, si se indica, debe ser futura. |
+| `closeRequests` | `id`, `accountId`, `userId`, `status`, `previousStatus`, `requestedAt`, `resolvedAt` | Solicitudes de cierre pendientes, aprobadas o rechazadas; el administrador cierra cuentas sin borrar su historial. |
 
 Los tipos actuales de movimiento son `deposit`, `withdrawal`, `transfer_in`, `transfer_out` y `service_payment`. Los importes de movimientos se guardan positivos; el tipo define si se trata de ingreso o egreso. La apertura de una cuenta puede tener un asiento semilla por valor cero.
 
@@ -181,7 +182,7 @@ Funciones como `getAccountsByUser(userId)` y `getTransactionsByUser(userId)` res
 
 ### Límite de consistencia de JSON Server
 
-JSON Server no soporta transacciones atómicas. Una transferencia actualiza las cuentas y registra los movimientos con peticiones separadas. `transactions.js` conserva las acciones inversas y reintenta la compensación hasta tres veces si una petición intermedia falla. `services.js` compensa el saldo si no logra registrar el pago. Esta estrategia reduce inconsistencias para una demo; no reemplaza una transacción de base de datos real.
+JSON Server no soporta transacciones atómicas. Una transferencia actualiza las cuentas y registra los movimientos con peticiones separadas. `transactions.js`, `services.js` y `pockets.js` intentan compensar cambios previos si una petición posterior falla. Esta estrategia reduce inconsistencias para una demo; no reemplaza una transacción de base de datos real.
 
 ## Seguridad y límites académicos
 

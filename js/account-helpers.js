@@ -88,9 +88,14 @@ export function showError(message) {
 
 // Chip de estado con utilidades de Tailwind
 export function statusChip(account) {
-  const blocked = account.status === "blocked";
-  const color = blocked ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700";
-  return `<span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${color}">${blocked ? "Bloqueada" : "Activa"}</span>`;
+  const statuses = {
+    active: ["Activa", "bg-emerald-50 text-emerald-700"],
+    blocked: ["Bloqueada", "bg-red-50 text-red-700"],
+    close_requested: ["Cierre solicitado", "bg-amber-50 text-amber-800"],
+    closed: ["Cerrada", "bg-nequi-page text-nequi-muted"]
+  };
+  const [label, color] = statuses[account.status] || ["Estado desconocido", "bg-nequi-page text-nequi-muted"];
+  return `<span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${color}">${label}</span>`;
 }
 
 // Tarjeta de una cuenta (se usa con accounts.map(accountCard))
