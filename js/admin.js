@@ -1,5 +1,5 @@
 // Módulo opcional de administración: clientes, estados y transacciones globales.
-import { getAccounts, getTransactions, getUserById, getUsers, updateUser } from "./api.js";
+import { getAccounts, getAccountById, getCloseRequests, getTransactions, getUserById, getUsers, updateAccount, updateCloseRequest, updateUser } from "./api.js";
 import { clearSession, formatDate, formatMoney, readSession } from "./utils.js";
 import { notifySuccess } from "./notifications.js";
 
@@ -7,6 +7,8 @@ const adminPanel = document.querySelector("#admin-panel");
 const clientList = document.querySelector("#client-list");
 const transactionList = document.querySelector("#transaction-list");
 const clientCount = document.querySelector("#client-count");
+const closeRequestList = document.querySelector("#close-request-list");
+const closeRequestCount = document.querySelector("#close-request-count");
 const transactionCount = document.querySelector("#transaction-count");
 const search = document.querySelector("#client-search");
 const clientStatusFilter = document.querySelector("#client-status-filter");
@@ -25,6 +27,7 @@ transactionDateTo.max = localToday;
 let clients = [];
 let transactions = [];
 let accounts = [];
+let closeRequests = [];
 let refreshing = false;
 
 const labels = {
@@ -93,6 +96,68 @@ function renderClients() {
     </article>`;
   }).join("");
 }
+
+function renderCloseRequests() {
+  const pending = closeRequests.filter((request) => request.status === "pending");
+  closeRequestCount.textContent = `${pending.length} pendientes · ${closeRequests.length} en total`;
+  if (pending.length === 0) {
+    closeRequestList.innerHTML = `<p class="rounded-xl bg-nequi-page p-4 text-sm text-nequi-muted md:col-span-2 xl:col-span-3">No hay solicitudes de cierre pendientes.</p>`;
+    return;
+  }
+  closeRequestList.innerHTML = pending.map((request) => {
+    const account = accounts.find((item) => String(item.id) === String(request.accountId));
+    const client = clients.find((item) => String(item.id) === String(request.userId));
+    const number = account?.number ? `••${String(account.number).slice(-4)}` : "Cuenta no disponible";
+    const date = request.requestedAt ? formatDate(request.requestedAt, { dateStyle: "medium", timeStyle: "short" }) : "Fecha no disponible";
+    return `<article class="rounded-xl border border-nequi-border p-4">
+      <div class="flex items-start justify-between gap-2"><div><h3 class="m-0 text-sm font-bold text-nequi-purple">${escapeHTML(client?.name || "Cliente no disponible")}</h3><p class="mt-1 text-xs text-nequi-muted">Cuenta ${escapeHTML(number)} · ${escapeHTML(date)}</p></div><span class="rounded-full bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-800">Pendiente</span></div>
+      <p class="mt-3 text-xs text-nequi-muted">Saldo: ${escapeHTML(formatMoney(account?.balance ?? 0))}. Al aprobar, la cuenta quedará cerrada y conservará su historial.</p>
+      <div class="mt-3 flex flex-wrap gap-2"><button class="min-h-9 rounded-lg bg-nequi-pink px-3 text-xs font-bold text-white hover:bg-[#bd006f]" type="button" data-close-request="${escapeHTML(request.id)}" data-decision="approved">Aprobar cierre</button><button class="min-h-9 rounded-lg border border-nequi-border px-3 text-xs font-bold text-nequi-purple hover:border-nequi-pink" type="button" data-close-request="${escapeHTML(request.id)}" data-decision="rejected">Rechazar</button></div>
+    </article>`;
+  }).join("");
+}
+
+closeRequestList.addEventListener("click", async (event) => {
+  const button = event.target.closest("button[data-close-request]");
+  if (!button) return;
+  const request = closeRequests.find((item) => String(item.id) === button.dataset.closeRequest && item.status === "pending");
+  if (!request) return;
+  const approving = button.dataset.decision === "approved";
+  const account = accounts.find((item) => String(item.id) === String(request.accountId));
+  const answer = await window.Swal.fire({
+    icon: approving ? "warning" : "question",
+    title: approving ? "¿Aprobar el cierre?" : "¿Rechazar la solicitud?",
+    text: approving ? "La cuenta quedará cerrada y su historial se conservará." : "La cuenta volverá al estado que tenía antes de la solicitud.",
+    showCancelButton: true, confirmButtonText: approving ? "Cerrar cuenta" : "Rechazar", cancelButtonText: "Cancelar", confirmButtonColor: approving ? "#c23b52" : "#da0081"
+  });
+  if (!answer.isConfirmed || !account) return;
+  if (approving && Number(account.balance) !== 0) {
+    await window.Swal.fire({ icon: "error", title: "La cuenta todavía tiene saldo", text: "El cierre requiere saldo cero. Rechaza la solicitud para que el cliente pueda disponer de su dinero.", confirmButtonColor: "#da0081" });
+    return;
+  }
+
+  button.disabled = true;
+  const previousStatus = account.status;
+  try {
+    const freshAccount = await getAccountById(account.id);
+    if (freshAccount.status !== "close_requested") throw new Error("La cuenta ya no tiene una solicitud pendiente.");
+    if (approving && Number(freshAccount.balance) !== 0) throw new Error("La cuenta todavía tiene saldo. El cierre requiere saldo cero.");
+    const accountStatus = approving ? "closed" : (request.previousStatus || "active");
+    await updateAccount(account.id, { status: accountStatus });
+    try {
+      await updateCloseRequest(request.id, { status: approving ? "approved" : "rejected", resolvedAt: new Date().toISOString() });
+    } catch (error) {
+      await updateAccount(account.id, { status: previousStatus }).catch((rollbackError) => console.error("No se pudo revertir el estado de la cuenta:", rollbackError));
+      throw error;
+    }
+    await refreshData();
+    notifySuccess(approving ? "Cuenta cerrada; el historial se conserva." : "Solicitud rechazada; la cuenta recuperó su estado anterior.");
+  } catch (error) {
+    console.error("No se pudo resolver la solicitud de cierre:", error);
+    await window.Swal.fire({ icon: "error", title: "No se pudo actualizar la solicitud", text: error.message || "Revisa la conexión e inténtalo de nuevo.", confirmButtonColor: "#da0081" });
+    button.disabled = false;
+  }
+});
 
 function populateTransactionClientFilter() {
   const previousValue = transactionClientFilter.value;
@@ -251,20 +316,24 @@ async function refreshData() {
   if (refreshing) return;
   refreshing = true;
   try {
-    const [users, allAccounts, allTransactions] = await Promise.all([getUsers(), getAccounts(), getTransactions()]);
+    const [users, allAccounts, allTransactions, allCloseRequests] = await Promise.all([getUsers(), getAccounts(), getTransactions(), getCloseRequests()]);
     clients = users.filter((user) => user.role === "client");
     accounts = allAccounts;
     transactions = allTransactions;
+    closeRequests = allCloseRequests;
     renderSummary();
     populateTransactionClientFilter();
     renderClients();
+    renderCloseRequests();
     renderTransactions();
   } catch (error) {
     console.error("No se pudo cargar el panel de administración:", error);
     clientCount.textContent = "No se pudo cargar la información";
     transactionCount.textContent = "No se pudo cargar la información";
+    closeRequestCount.textContent = "No se pudieron cargar las solicitudes";
     clientList.innerHTML = `<p class="text-sm text-red-700" role="alert">Verifica que la API esté disponible e intenta recargar.</p>`;
     transactionList.innerHTML = "";
+    closeRequestList.innerHTML = "";
     showTransactionFeedback("No se pudieron cargar las transacciones. Verifica la conexión con la API.", true);
   } finally {
     refreshing = false;

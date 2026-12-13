@@ -1,5 +1,5 @@
 // M3 — Lista las cuentas propias y muestra el detalle seleccionado en el hash.
-import { getAccountsByUser, getAccounts, createAccount, updateAccount, getTransactions } from "./api.js";
+import { getAccountsByUser, getAccounts, createAccount, updateAccount, getTransactions, getCloseRequests, createCloseRequest } from "./api.js";
 import {
   getUserId, verifyActiveUser, formatMoney, accountCard, transactionsTable, statusChip,
   sortByDate, showError, ACCOUNT_TYPES,
@@ -43,6 +43,8 @@ async function render() {
   }
 
   const blocked = account.status === "blocked";
+  const canChangeStatus = ["active", "blocked"].includes(account.status);
+  const canRequestClosure = canChangeStatus;
   $("detail").innerHTML = `
     <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
       <div>
@@ -52,20 +54,69 @@ async function render() {
       </div>
       <div class="flex flex-col items-start gap-3 sm:items-end">
         ${statusChip(account)}
-        <button type="button" id="toggle-status" class="inline-flex min-h-10 items-center justify-center rounded-xl px-4 text-sm font-bold transition ${blocked ? "bg-nequi-pink text-white hover:bg-[#bd006f]" : "border border-nequi-pink bg-white text-nequi-pink hover:bg-nequi-lilac"}">
-          ${blocked ? "Desbloquear cuenta" : "Bloquear cuenta"}
-        </button>
+        ${canChangeStatus ? `<button type="button" id="toggle-status" class="inline-flex min-h-10 items-center justify-center rounded-xl px-4 text-sm font-bold transition ${blocked ? "bg-nequi-pink text-white hover:bg-[#bd006f]" : "border border-nequi-pink bg-white text-nequi-pink hover:bg-nequi-lilac"}">${blocked ? "Desbloquear cuenta" : "Bloquear cuenta"}</button>` : ""}
+        ${canRequestClosure ? `<button type="button" id="request-closure" class="inline-flex min-h-10 items-center justify-center rounded-xl border border-nequi-border px-4 text-sm font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink">Solicitar cierre</button>` : ""}
       </div>
     </div>
     ${blocked ? `<div class="history-feedback error mt-4" role="status">
-      Esta cuenta está bloqueada: no permite depósitos, retiros ni transferencias.</div>` : ""}`;
-  $("toggle-status").addEventListener("click", () => toggleStatus(account));
+      Esta cuenta está bloqueada: no permite depósitos, retiros ni transferencias.</div>` : ""}
+    ${account.status === "close_requested" ? `<div class="history-feedback mt-4" role="status">Tu solicitud de cierre está pendiente de revisión. La cuenta no permite nuevas operaciones mientras se revisa.</div>` : ""}
+    ${account.status === "closed" ? `<div class="history-feedback mt-4" role="status">Esta cuenta está cerrada y se conserva solo para consulta del historial.</div>` : ""}`;
+  $("toggle-status")?.addEventListener("click", () => toggleStatus(account));
+  $("request-closure")?.addEventListener("click", () => requestClosure(account));
 
   try {
     const transactions = sortByDate(await getTransactions({ accountId: account.id }));
     $("detail-transactions").innerHTML = transactionsTable(transactions, accounts);
   } catch (error) {
     showError(error.message);
+  }
+}
+
+async function requestClosure(account) {
+  if (Number(account.balance) !== 0) {
+    await Swal.fire({ icon: "info", title: "Saldo pendiente", text: `Para solicitar el cierre, primero deja el saldo en cero. Saldo actual: ${formatMoney(account.balance)}.`, confirmButtonColor: "#da0081" });
+    return;
+  }
+  if (!await verifyActiveUser(userId)) return;
+  try {
+    const existingRequests = await getCloseRequests({ accountId: account.id, status: "pending" });
+    if (existingRequests.length) {
+      await Swal.fire({ icon: "info", title: "Solicitud en revisión", text: "Ya existe una solicitud pendiente para esta cuenta.", confirmButtonColor: "#da0081" });
+      return;
+    }
+  } catch (error) {
+    showError("No se pudo consultar si ya existe una solicitud pendiente");
+    return;
+  }
+  const result = await Swal.fire({
+    icon: "warning", title: "¿Solicitar cierre de cuenta?",
+    text: "La cuenta quedará sin operaciones mientras un administrador revisa la solicitud. Tu historial se conservará.",
+    showCancelButton: true, confirmButtonText: "Enviar solicitud", cancelButtonText: "Cancelar", confirmButtonColor: "#da0081"
+  });
+  if (!result.isConfirmed) return;
+
+  try {
+    const freshAccount = await getAccountById(account.id);
+    if (String(freshAccount.userId) !== String(userId) || !["active", "blocked"].includes(freshAccount.status)) {
+      throw new Error("La cuenta ya cambió de estado y no se puede solicitar su cierre.");
+    }
+    if (Number(freshAccount.balance) !== 0) {
+      throw new Error(`El saldo cambió. Debes dejarlo en cero antes de continuar: ${formatMoney(freshAccount.balance)}.`);
+    }
+    await updateAccount(account.id, { status: "close_requested" });
+    try {
+      await createCloseRequest({ accountId: account.id, userId, status: "pending", previousStatus: freshAccount.status, requestedAt: new Date().toISOString() });
+    } catch (error) {
+      await updateAccount(account.id, { status: freshAccount.status }).catch((rollbackError) => console.error("No se pudo restablecer el estado de la cuenta:", rollbackError));
+      throw error;
+    }
+    account.status = "close_requested";
+    await render();
+    notifySuccess("Solicitud de cierre enviada para revisión.");
+  } catch (error) {
+    console.error("No se pudo enviar la solicitud de cierre:", error);
+    showError("No se pudo enviar la solicitud de cierre");
   }
 }
 

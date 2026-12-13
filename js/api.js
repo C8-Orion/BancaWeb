@@ -36,6 +36,10 @@ export const getPockets = (filters) => request(`/pockets${queryString(filters)}`
 export const createPocket = (pocket) => request("/pockets", { method: "POST", body: JSON.stringify(pocket) });
 export const updatePocket = (id, changes) => request(`/pockets/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(changes) });
 export const deletePocket = (id) => request(`/pockets/${encodeURIComponent(id)}`, { method: "DELETE" });
+export const getCloseRequests = (filters) => request(`/closeRequests${queryString(filters)}`);
+export const createCloseRequest = (closeRequest) => request("/closeRequests", { method: "POST", body: JSON.stringify(closeRequest) });
+export const updateCloseRequest = (id, changes) => request(`/closeRequests/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(changes) });
+export const deleteCloseRequest = (id) => request(`/closeRequests/${encodeURIComponent(id)}`, { method: "DELETE" });
 export const getServices = () => request("/services");
 
 // Cuentas propias y búsqueda de cuenta destino por número.
