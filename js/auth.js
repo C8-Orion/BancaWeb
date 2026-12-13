@@ -281,11 +281,6 @@ export async function authenticate(email, password) {
   return user && user.password === password ? user : null;
 }
 
-// Escribe (o limpia, con "") el mensaje de error general del formulario
-function setFormError(form, message) {
-  form.querySelector("[data-form-error]").textContent = message;
-}
-
 function initLoginForm(form) {
   initPinInputs(form); // activa las 4 casillas del PIN
   bindLiveValidation(form, LOGIN_VALIDATORS);
@@ -300,7 +295,6 @@ function initLoginForm(form) {
     const submitButton = form.querySelector('button[type="submit"]');
     if (submitButton.disabled) return; // ya hay un intento en curso: evita enviar dos veces
 
-    setFormError(form, ""); // limpia el error general del intento anterior
     if (!validateForm(form, LOGIN_VALIDATORS)) return;
 
     submitButton.disabled = true; // evita doble clic mientras se consulta
@@ -310,15 +304,25 @@ function initLoginForm(form) {
       const user = await authenticate(form.elements.email.value, form.elements.password.value);
 
       if (!user) {
-        setFormError(form, "Correo o PIN incorrectos.");
         resetPin(form, "password"); // por seguridad se borra el PIN y el cursor vuelve a la primera casilla
+        await Swal.fire({
+          icon: "error",
+          title: "No pudimos iniciar sesión",
+          text: "Revisa el correo y el PIN de 4 dígitos e inténtalo de nuevo.",
+          confirmButtonColor: "#da0081"
+        });
         return; // el finally reactiva el botón
       }
 
       // Cuenta bloqueada por el administrador (campo status).
       // Se revisa DESPUÉS de validar el PIN: así no se revela si un correo existe.
       if (user.status === "blocked") {
-        setFormError(form, "Tu usuario está bloqueado. Comunícate con soporte.");
+        await Swal.fire({
+          icon: "error",
+          title: "Usuario bloqueado",
+          text: "Comunícate con soporte para recibir ayuda.",
+          confirmButtonColor: "#da0081"
+        });
         return; // el finally reactiva el botón
       }
 
