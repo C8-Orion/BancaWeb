@@ -1300,7 +1300,7 @@ input[type="date"]:focus-visible {
   }
 
   50% {
-    translate: 0 -6px;
+    translate: 0 -14px;
   }
 }
 
@@ -1835,7 +1835,7 @@ input[type="date"]:focus-visible {
   border-radius: 5px 5px 0 0;
   background: linear-gradient(180deg, #ed1591, #a00073);
   transform-origin: center bottom;
-  animation: landing-chart-breathe 2s ease-in-out infinite alternate;
+  animation: landing-chart-breathe 1.35s ease-in-out infinite alternate;
 
   from {
     transform: scaleY(.80);
@@ -1844,7 +1844,7 @@ input[type="date"]:focus-visible {
 
 @keyframes landing-chart-breathe {
   from {
-    transform: scaleY(.94);
+    transform: scaleY(.72);
   }
 
   to {
@@ -2749,6 +2749,17 @@ input[type="date"]:focus-visible {
   box-shadow: 0 5px 18px #1a003044;
 }
 
+.theme-toggle-page {
+  width: auto;
+  min-height: 40px;
+  margin: 0 0 1rem auto;
+  padding: 0 12px;
+  align-self: flex-end;
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--brand-purple);
+}
+
 .theme-toggle:focus-visible,
 .sidebar-link:focus-visible {
   outline: 3px solid #ff8fd2;
@@ -2956,7 +2967,8 @@ input[type="date"]:focus-visible {
 
 /* 12. Variantes de modo oscuro para vistas autenticadas y landing. */
 :root.dark .theme-toggle,
-:root.dark .theme-toggle-floating {
+:root.dark .theme-toggle-floating,
+:root.dark .theme-toggle-page {
   color: #f3eafa;
 }
 

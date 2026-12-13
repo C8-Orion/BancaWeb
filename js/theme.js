@@ -36,10 +36,17 @@
         button.classList.remove("landing-theme-toggle");
         button.classList.remove("theme-toggle-floating");
         brand.insertAdjacentElement("afterend", button);
-      } else {
+      } else if (sidebar) {
         button.classList.remove("landing-theme-toggle");
-        button.classList.add("theme-toggle-floating");
-        document.body.append(button);
+        button.classList.remove("theme-toggle-floating");
+        button.classList.add("theme-toggle-page");
+        const main = document.querySelector("main");
+        if (main) main.prepend(button);
+      } else {
+        button.classList.remove("landing-theme-toggle", "theme-toggle-floating");
+        button.classList.add("theme-toggle-page");
+        const main = document.querySelector("main");
+        if (main) main.prepend(button);
       }
     }
 
