@@ -526,9 +526,38 @@ textarea {
 /* 04. Fechas: conserva el selector nativo y unifica contraste y foco. */
 input[type="date"] {
   min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--surface);
   color: var(--ink);
   color-scheme: light;
   accent-color: var(--brand-pink);
+}
+
+select:not([multiple]) {
+  min-height: 44px;
+  padding-right: 42px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23766d7e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  appearance: none;
+}
+
+select:not([multiple]):focus-visible {
+  outline: 3px solid #da008126;
+  border-color: var(--brand-pink);
+}
+
+select:disabled,
+input[type="date"]:disabled {
+  cursor: not-allowed;
+  opacity: .65;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
@@ -546,6 +575,64 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 input[type="date"]:focus-visible {
   outline: 3px solid #da008126;
   border-color: var(--brand-pink);
+}
+
+/* Los selectores de SweetAlert conservan el mismo lenguaje visual de los formularios. */
+.swal2-popup {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.swal2-popup .swal2-title {
+  color: var(--brand-purple);
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+.swal2-popup .swal2-html-container {
+  color: var(--muted);
+}
+
+.swal2-popup .swal2-select,
+.swal2-popup .swal2-input {
+  width: min(calc(100% - 2rem), 28rem);
+  min-height: 46px;
+  margin: 1rem auto .25rem;
+  padding: 10px 42px 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  background-color: var(--surface);
+  font: inherit;
+  box-shadow: none;
+}
+
+.swal2-popup .swal2-select:focus,
+.swal2-popup .swal2-input:focus {
+  border-color: var(--brand-pink);
+  outline: 3px solid #da008126;
+  box-shadow: none;
+}
+
+:root.dark .swal2-popup {
+  background: var(--surface);
+}
+
+:root.dark .swal2-popup .swal2-title {
+  color: var(--ink);
+}
+
+:root.dark .swal2-popup .swal2-select,
+:root.dark .swal2-popup .swal2-input {
+  border-color: var(--border);
+  color: var(--ink);
+  background-color: #2b2232;
+}
+
+:root.dark select:not([multiple]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c2b8ca' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
 }
 
 /* 05. Acceso: casillas del PIN y estados de validación. */
@@ -1203,6 +1290,19 @@ input[type="date"]:focus-visible {
 
 .landing-button-light:hover {
   background: #ffe6f5;
+}
+
+:root.dark .landing-button-light {
+  border: 1px solid #594565;
+  background: #30243a;
+  color: #f7f1fb;
+  box-shadow: 0 8px 22px #10081740;
+}
+
+:root.dark .landing-button-light:hover {
+  border-color: #80628f;
+  background: #41304d;
+  color: #fff;
 }
 
 .landing-button-pink {
