@@ -1286,10 +1286,6 @@ input[type="date"]:focus-visible {
   box-shadow: 0 34px 90px #0b001a80;
   transform: rotate(4deg);
   animation: landing-phone-float 4.5s ease-in-out infinite;
-
-  50% {
-    translate: 0 -12px;
-  }
 }
 
 @keyframes landing-phone-float {
@@ -1836,10 +1832,6 @@ input[type="date"]:focus-visible {
   background: linear-gradient(180deg, #ed1591, #a00073);
   transform-origin: center bottom;
   animation: landing-chart-breathe 1.35s ease-in-out infinite alternate;
-
-  from {
-    transform: scaleY(.80);
-  }
 }
 
 @keyframes landing-chart-breathe {
