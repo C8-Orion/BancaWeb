@@ -32,6 +32,10 @@ const exportButton = document.querySelector("#export-csv");
 const exportPdfButton = document.querySelector("#export-pdf");
 const exportXlsxButton = document.querySelector("#export-xlsx");
 
+const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+fromFilter.max = localToday;
+toFilter.max = localToday;
+
 let accounts = [];
 let transactions = [];
 let filteredTransactions = [];
