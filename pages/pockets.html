@@ -49,7 +49,7 @@
         <a class="mb-3 inline-block text-sm font-semibold text-nequi-purple no-underline hover:text-nequi-pink" href="./dashboard.html">← Volver al resumen</a>
         <p class="mb-2 text-[11px] font-extrabold tracking-[1.4px] text-nequi-pink">AHORRO A TU RITMO</p>
         <h1 class="m-0 text-2xl font-bold text-nequi-purple md:text-3xl">Bolsillos y metas</h1>
-        <p class="mt-2 max-w-2xl text-sm text-nequi-muted">Crea objetivos, registra aportes y sigue tu avance. Los aportes son un simulador de metas y no mueven el saldo de tus cuentas.</p>
+        <p class="mt-2 max-w-2xl text-sm text-nequi-muted">Crea objetivos y mueve dinero entre tus cuentas activas y cada bolsillo. Los movimientos también quedan en tu historial.</p>
       </header>
 
       <section class="mb-6 rounded-card border border-nequi-border bg-nequi-surface p-5 shadow-sm md:p-6" aria-labelledby="new-pocket-title">
@@ -57,7 +57,7 @@
         <form id="pocket-form" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div class="grid gap-1.5 sm:col-span-2"><label class="text-xs font-bold" for="pocket-name">Nombre de la meta</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="pocket-name" name="name" maxlength="48" placeholder="Viaje, computador…" required></div>
           <div class="grid gap-1.5"><label class="text-xs font-bold" for="pocket-target">Monto objetivo (COP)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="pocket-target" name="targetAmount" type="text" inputmode="numeric" autocomplete="off" data-money-input placeholder="Ej. 1.000.000" required></div>
-          <div class="grid gap-1.5"><label class="text-xs font-bold" for="pocket-date">Fecha objetivo (opcional)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="pocket-date" name="dueDate" type="date"></div>
+          <div class="grid gap-1.5"><label class="text-xs font-bold" for="pocket-date">Fecha objetivo (opcional)</label><input class="min-h-11 rounded-xl border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none focus:ring-2 focus:ring-nequi-pink/20" id="pocket-date" name="dueDate" type="date" aria-describedby="pocket-date-help"><span class="text-xs text-nequi-muted" id="pocket-date-help">Debe ser posterior a hoy.</span></div>
           <div class="sm:col-span-2 lg:col-span-4"><button class="min-h-11 rounded-xl bg-nequi-pink px-5 text-sm font-bold text-white transition hover:bg-[#bd006f]" type="submit">Crear bolsillo</button></div>
         </form>
       </section>

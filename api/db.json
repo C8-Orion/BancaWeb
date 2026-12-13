@@ -6,6 +6,7 @@
     { "id": 4, "name": "Administración BancaWeb", "document": "9000000000", "birthDate": "1990-01-01", "email": "admin@bancaweb.demo", "phone": "3000000000", "password": "5678", "role": "admin", "status": "active", "createdAt": "2026-12-10T00:00:00.000Z" }
   ],
   "pockets": [],
+  "closeRequests": [],
   "services": [
     { "id": "energia", "name": "Energía Hogar", "category": "Servicios públicos", "referenceLabel": "Número de contrato" },
     { "id": "agua", "name": "Acueducto y Aseo", "category": "Servicios públicos", "referenceLabel": "Número de cuenta" },
