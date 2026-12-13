@@ -88,6 +88,13 @@
         </div>
         <p id="transaction-feedback" class="mb-3 rounded-xl bg-nequi-page px-4 py-3 text-sm text-nequi-muted" role="status" aria-live="polite" hidden></p>
         <div class="w-full overflow-x-auto"><table class="w-full min-w-[900px] border-collapse text-left"><thead class="text-nequi-muted"><tr><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase" scope="col">Fecha</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase" scope="col">Cliente</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase" scope="col">Cuenta</th><th class="border-b border-nequi-border px-3 py-3 text-[10px] font-bold uppercase" scope="col">Movimiento</th><th class="border-b border-nequi-border px-3 py-3 text-right text-[10px] font-bold uppercase" scope="col">Monto</th></tr></thead><tbody id="transaction-list"></tbody></table></div>
+        <nav class="mt-4 flex flex-col gap-3 border-t border-nequi-border pt-4 text-xs text-nequi-muted sm:flex-row sm:items-center sm:justify-between" aria-label="Paginación de transacciones">
+          <span id="transaction-page-summary" aria-live="polite">Página 1 de 1</span>
+          <div class="flex gap-2">
+            <button class="min-h-9 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none" id="previous-transaction-page" type="button" disabled aria-label="Página anterior de transacciones">← Anterior</button>
+            <button class="min-h-9 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-xs font-bold text-nequi-purple transition hover:border-nequi-pink hover:text-nequi-pink disabled:cursor-not-allowed disabled:opacity-50 sm:flex-none" id="next-transaction-page" type="button" disabled aria-label="Página siguiente de transacciones">Siguiente →</button>
+          </div>
+        </nav>
       </section>
     </main>
   </div>

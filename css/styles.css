@@ -523,7 +523,53 @@ textarea {
   border-color: var(--brand-pink);
 }
 
+/* Los accesos del dashboard tienen el mismo peso visual y un estado activo al interactuar. */
+.dashboard-quick-action {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--brand-purple);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+.dashboard-quick-action:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-pink);
+  background: var(--brand-lilac);
+  color: var(--brand-pink);
+}
+
+.dashboard-quick-action:focus-visible {
+  outline: 3px solid #da008140;
+  outline-offset: 2px;
+}
+
+:root.dark .dashboard-quick-action {
+  border-color: var(--border);
+  background: #2b2232;
+  color: var(--ink);
+}
+
+:root.dark .dashboard-quick-action:hover {
+  border-color: var(--brand-pink);
+  background: #41334d;
+  color: #ff8acb;
+}
+
 /* 04. Fechas: conserva el selector nativo y unifica contraste y foco. */
+#pocket-form input {
+  min-height: 46px;
+}
+
 input[type="date"] {
   min-height: 46px;
   padding: 10px 13px;

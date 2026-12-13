@@ -27,6 +27,12 @@ function localISODate(date = new Date()) {
   return local.toISOString().slice(0, 10);
 }
 
+function nextLocalISODate() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  return localISODate(tomorrow);
+}
+
 function refreshAccounts() {
   return getAccountsByUser(userId).then((items) => {
     accounts = items.filter((account) => account.status === "active");
@@ -90,13 +96,14 @@ async function load() {
   }
 }
 
-form.elements.dueDate.min = localISODate(new Date(Date.now() + 86400000));
+form.elements.dueDate.min = nextLocalISODate();
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  form.elements.dueDate.min = nextLocalISODate();
   if (!form.reportValidity()) return;
   const dueDate = form.elements.dueDate.value;
-  if (dueDate && dueDate <= localISODate()) {
-    await Swal.fire({ icon: "warning", title: "Elige una fecha futura", text: "La fecha objetivo debe ser posterior a hoy.", confirmButtonColor: "#da0081" });
+  if (dueDate && dueDate < form.elements.dueDate.min) {
+    await Swal.fire({ icon: "warning", title: "Fecha no disponible", text: "Selecciona una fecha válida para tu meta.", confirmButtonColor: "#da0081" });
     form.elements.dueDate.focus();
     return;
   }
