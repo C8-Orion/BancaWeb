@@ -524,7 +524,13 @@ function escapeHtml(text) {
 }
 
 showCards(); // cascada también al abrir la página
-loadAccounts().catch(error => {
+loadAccounts().then(() => {
+    const requestedOperation = new URLSearchParams(window.location.search).get("operation");
+    const allowedOperations = new Set(["deposit", "withdrawal", "transfer_third", "transfer_own"]);
+    if (allowedOperations.has(requestedOperation)) {
+        menu.querySelector(`[data-op="${requestedOperation}"]`)?.click();
+    }
+}).catch(error => {
     console.error("No se pudieron cargar las cuentas:", error);
     Swal.fire({ icon: "error", title: "No se pudieron cargar tus cuentas", text: "Revisa tu conexión y recarga la página.", confirmButtonColor: PINK });
 });
