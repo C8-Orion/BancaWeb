@@ -29,21 +29,18 @@
 
     function placeButton() {
       if (landingHeader) {
-        button.classList.remove("theme-toggle-floating");
         button.classList.add("landing-theme-toggle");
         landingHeader.append(button);
       } else if (sidebar && brand && !mobile.matches) {
         button.classList.remove("landing-theme-toggle");
-        button.classList.remove("theme-toggle-floating");
         brand.insertAdjacentElement("afterend", button);
       } else if (sidebar) {
         button.classList.remove("landing-theme-toggle");
-        button.classList.remove("theme-toggle-floating");
         button.classList.add("theme-toggle-page");
         const main = document.querySelector("main");
         if (main) main.prepend(button);
       } else {
-        button.classList.remove("landing-theme-toggle", "theme-toggle-floating");
+        button.classList.remove("landing-theme-toggle");
         button.classList.add("theme-toggle-page");
         const main = document.querySelector("main");
         if (main) main.prepend(button);
