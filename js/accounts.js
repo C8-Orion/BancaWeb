@@ -1,5 +1,5 @@
 // M3 — Lista las cuentas propias y muestra el detalle seleccionado en el hash.
-import { getAccountsByUser, getAccounts, createAccount, updateAccount, getTransactions, getCloseRequests, createCloseRequest } from "./api.js";
+import { getAccountsByUser, getAccounts, getAccountById, createAccount, updateAccount, getTransactions, getCloseRequests, createCloseRequest } from "./api.js";
 import {
   getUserId, verifyActiveUser, formatMoney, accountCard, transactionsTable, statusChip,
   sortByDate, showError, ACCOUNT_TYPES,
