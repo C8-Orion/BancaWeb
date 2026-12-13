@@ -14,11 +14,13 @@ if (volumePath && !fs.existsSync(databasePath)) {
   fs.copyFileSync(seedPath, databasePath);
 }
 
-const router = jsonServer.router(databasePath);
-// Las bases persistentes previas a este módulo no contienen la colección nueva.
-if (!router.db.has("closeRequests").value()) {
-  router.db.set("closeRequests", []).write();
+// Migra la base antes de crear el router para que JSON Server registre la ruta nueva.
+const database = JSON.parse(fs.readFileSync(databasePath, "utf8"));
+if (!Object.prototype.hasOwnProperty.call(database, "closeRequests")) {
+  database.closeRequests = [];
+  fs.writeFileSync(databasePath, `${JSON.stringify(database, null, 2)}\n`);
 }
+const router = jsonServer.router(databasePath);
 const adminEmail = "admin@bancaweb.demo";
 const adminUser = {
   name: "Administración BancaWeb",
