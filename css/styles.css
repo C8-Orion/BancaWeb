@@ -524,6 +524,10 @@ textarea {
 }
 
 /* 04. Fechas: conserva el selector nativo y unifica contraste y foco. */
+#pocket-form input {
+  min-height: 46px;
+}
+
 input[type="date"] {
   min-height: 46px;
   padding: 10px 13px;
