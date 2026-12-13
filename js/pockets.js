@@ -35,6 +35,7 @@ function refreshAccounts() {
 }
 
 function accountOptions(selectedId = "") {
+  if (accounts.length === 0) return `<option value="">No tienes cuentas activas</option>`;
   return accounts.map((account) =>
     `<option value="${escapeHTML(account.id)}" ${String(account.id) === String(selectedId) ? "selected" : ""}>${escapeHTML(account.type === "checking" ? "Corriente" : "Ahorros")} · ••${escapeHTML(String(account.number).slice(-4))} · ${formatMoney(account.balance)}</option>`
   ).join("");
@@ -56,15 +57,16 @@ function render() {
       <div class="flex items-start justify-between gap-3"><div class="min-w-0"><h3 class="m-0 break-words text-base font-bold text-nequi-purple">${escapeHTML(pocket.name)}</h3><p class="mt-1 text-xs text-nequi-muted">${escapeHTML(due)}</p></div><span class="shrink-0 rounded-full bg-nequi-lilac px-2.5 py-1 text-xs font-bold text-nequi-purple">${progress}%</span></div>
       <div class="mt-5 flex items-end justify-between gap-3"><strong class="text-lg text-nequi-purple">${formatMoney(saved)}</strong><span class="text-right text-xs text-nequi-muted">de ${formatMoney(target)}</span></div>
       <div class="mt-2 h-2 overflow-hidden rounded-full bg-nequi-page" role="progressbar" aria-label="Avance de ${escapeHTML(pocket.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><div class="h-full rounded-full bg-nequi-pink transition-all" style="width:${progress}%"></div></div>
+      ${accounts.length === 0 ? `<p class="mt-4 rounded-xl bg-nequi-page p-3 text-xs text-nequi-muted">Abre o desbloquea una cuenta para mover dinero a tus bolsillos.</p>` : ""}
       <form class="pocket-movement-form mt-5 grid gap-2" data-action="add" data-pocket-id="${escapeHTML(pocket.id)}">
         <label class="text-xs font-bold" for="add-account-${escapeHTML(pocket.id)}">Cuenta de origen</label>
-        <select class="min-h-10 min-w-0 rounded-lg border border-nequi-border bg-white px-2 text-xs" id="add-account-${escapeHTML(pocket.id)}" name="accountId" required>${accountOptions()}</select>
-        <div class="flex min-w-0 gap-2"><label class="sr-only" for="add-amount-${escapeHTML(pocket.id)}">Monto para ${escapeHTML(pocket.name)}</label><input class="min-h-10 min-w-0 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="add-amount-${escapeHTML(pocket.id)}" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="Aporte en COP" data-money-input required><button class="min-h-10 shrink-0 rounded-lg bg-nequi-purple px-3 text-xs font-bold text-white hover:bg-[#35006d]" type="submit">Aportar</button></div>
+        <select class="min-h-10 min-w-0 rounded-lg border border-nequi-border bg-white px-2 text-xs" id="add-account-${escapeHTML(pocket.id)}" name="accountId" required ${accounts.length === 0 ? "disabled" : ""}>${accountOptions()}</select>
+        <div class="flex min-w-0 gap-2"><label class="sr-only" for="add-amount-${escapeHTML(pocket.id)}">Monto para ${escapeHTML(pocket.name)}</label><input class="min-h-10 min-w-0 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="add-amount-${escapeHTML(pocket.id)}" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="Aporte en COP" data-money-input required ${accounts.length === 0 ? "disabled" : ""}><button class="min-h-10 shrink-0 rounded-lg bg-nequi-purple px-3 text-xs font-bold text-white hover:bg-[#35006d]" type="submit" ${accounts.length === 0 ? "disabled" : ""}>Aportar</button></div>
       </form>
       <form class="pocket-movement-form mt-3 grid gap-2" data-action="withdraw" data-pocket-id="${escapeHTML(pocket.id)}">
         <label class="text-xs font-bold" for="withdraw-account-${escapeHTML(pocket.id)}">Cuenta de destino</label>
-        <select class="min-h-10 min-w-0 rounded-lg border border-nequi-border bg-white px-2 text-xs" id="withdraw-account-${escapeHTML(pocket.id)}" name="accountId" required>${accountOptions()}</select>
-        <div class="flex min-w-0 gap-2"><label class="sr-only" for="withdraw-amount-${escapeHTML(pocket.id)}">Monto para retirar de ${escapeHTML(pocket.name)}</label><input class="min-h-10 min-w-0 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="withdraw-amount-${escapeHTML(pocket.id)}" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="Retiro en COP" data-money-input required><button class="min-h-10 shrink-0 rounded-lg border border-nequi-border px-3 text-xs font-bold text-nequi-purple hover:border-nequi-pink" type="submit">Retirar</button></div>
+        <select class="min-h-10 min-w-0 rounded-lg border border-nequi-border bg-white px-2 text-xs" id="withdraw-account-${escapeHTML(pocket.id)}" name="accountId" required ${accounts.length === 0 ? "disabled" : ""}>${accountOptions()}</select>
+        <div class="flex min-w-0 gap-2"><label class="sr-only" for="withdraw-amount-${escapeHTML(pocket.id)}">Monto para retirar de ${escapeHTML(pocket.name)}</label><input class="min-h-10 min-w-0 flex-1 rounded-lg border border-nequi-border bg-white px-3 text-sm focus:border-nequi-pink focus:outline-none" id="withdraw-amount-${escapeHTML(pocket.id)}" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="Retiro en COP" data-money-input required ${accounts.length === 0 ? "disabled" : ""}><button class="min-h-10 shrink-0 rounded-lg border border-nequi-border px-3 text-xs font-bold text-nequi-purple hover:border-nequi-pink" type="submit" ${accounts.length === 0 ? "disabled" : ""}>Retirar</button></div>
       </form>
       <button class="mt-4 min-h-10 self-start rounded-lg px-3 text-xs font-bold text-nequi-danger hover:bg-red-50" type="button" data-delete-pocket="${escapeHTML(pocket.id)}">Eliminar bolsillo</button>
     </article>`;
@@ -123,31 +125,33 @@ form.addEventListener("submit", async (event) => {
 async function moveMoney(pocket, accountId, amount, direction) {
   if (!Number.isSafeInteger(amount) || amount < 1000 || amount > 2000000000) throw new Error("El monto debe estar entre $ 1.000 y $ 2.000.000.000.");
   if (!await verifyActiveUser(userId)) throw new Error("Tu sesión ya no está activa.");
+  const [freshPocket] = await getPockets({ id: pocket.id, userId });
+  if (!freshPocket) throw new Error("Este bolsillo ya no está disponible.");
   const account = await getAccountById(accountId);
   if (String(account.userId) !== String(userId) || account.status !== "active") throw new Error("Elige una cuenta propia que esté activa.");
 
-  const savedBefore = Number(pocket.savedAmount) || 0;
+  const savedBefore = Number(freshPocket.savedAmount) || 0;
   const balanceBefore = Number(account.balance) || 0;
-  if (direction === "add" && amount > Number(pocket.targetAmount) - savedBefore) throw new Error(`A tu meta le faltan ${formatMoney(Number(pocket.targetAmount) - savedBefore)}.`);
+  if (direction === "add" && amount > Number(freshPocket.targetAmount) - savedBefore) throw new Error(`A tu meta le faltan ${formatMoney(Number(freshPocket.targetAmount) - savedBefore)}.`);
   if (direction === "add" && amount > balanceBefore) throw new Error(`Saldo insuficiente. Tienes ${formatMoney(balanceBefore)} disponibles.`);
   if (direction === "withdraw" && amount > savedBefore) throw new Error(`El bolsillo tiene ${formatMoney(savedBefore)} disponibles.`);
 
   const savedAfter = direction === "add" ? savedBefore + amount : savedBefore - amount;
   const balanceAfter = direction === "add" ? balanceBefore - amount : balanceBefore + amount;
   const transactionType = direction === "add" ? "withdrawal" : "deposit";
-  const description = direction === "add" ? `Aporte al bolsillo: ${pocket.name}` : `Retiro del bolsillo: ${pocket.name}`;
+  const description = direction === "add" ? `Aporte al bolsillo: ${freshPocket.name}` : `Retiro del bolsillo: ${freshPocket.name}`;
   let accountChanged = false;
   let pocketChanged = false;
   let transaction = null;
   try {
     await updateAccount(account.id, { balance: balanceAfter });
     accountChanged = true;
-    await updatePocket(pocket.id, { savedAmount: savedAfter });
+    await updatePocket(freshPocket.id, { savedAmount: savedAfter });
     pocketChanged = true;
-    transaction = await createTransaction({ accountId: account.id, type: transactionType, amount, description, targetAccount: `Bolsillo: ${pocket.name}`, balanceAfter, date: new Date().toISOString() });
+    transaction = await createTransaction({ accountId: account.id, type: transactionType, amount, description, targetAccount: `Bolsillo: ${freshPocket.name}`, balanceAfter, date: new Date().toISOString() });
   } catch (error) {
     if (transaction?.id) await deleteTransaction(transaction.id).catch((rollbackError) => console.error("No se pudo revertir el movimiento del bolsillo:", rollbackError));
-    if (pocketChanged) await updatePocket(pocket.id, { savedAmount: savedBefore }).catch((rollbackError) => console.error("No se pudo revertir el saldo del bolsillo:", rollbackError));
+    if (pocketChanged) await updatePocket(freshPocket.id, { savedAmount: savedBefore }).catch((rollbackError) => console.error("No se pudo revertir el saldo del bolsillo:", rollbackError));
     if (accountChanged) await updateAccount(account.id, { balance: balanceBefore }).catch((rollbackError) => console.error("No se pudo revertir el saldo de la cuenta:", rollbackError));
     throw error;
   }
